@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Weighted Sums Miss the Budgets That Matter: code and data"
+type: software
+license: MIT
+authors:
+  - family-names: Dharmawan
+    given-names: Sie Hendrata
+    affiliation: Dartmouth College
+  - family-names: Chin
+    given-names: Peter
+    affiliation: Dartmouth College
+preferred-citation:
+  type: article
+  title: "Weighted Sums Miss the Budgets That Matter: Unsupported Pareto Points and Learned Solvers under Hard Budgets"
+  authors:
+    - family-names: Dharmawan
+      given-names: Sie Hendrata
+      affiliation: Dartmouth College
+    - family-names: Chin
+      given-names: Peter
+      affiliation: Dartmouth College
+  year: 2026
+  month: 12
+  journal: "arXiv preprint"
