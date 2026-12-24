@@ -1,0 +1,13 @@
+sigma<=11: PC=272 Susp=11 proved=True (207s)
+sigma<=10: PC=336 Susp=10 proved=True (464s)
+sigma<=9: PC=352 Susp=9 proved=True (711s)
+sigma<=8: PC=379 Susp=7 proved=True (979s)
+sigma<=6: PC=406 Susp=6 proved=True (1113s)
+sigma<=5: PC=407 Susp=5 proved=True (1355s)
+sigma<=4: PC=435 Susp=4 proved=True (1436s)
+sigma<=3: PC=465 Susp=2 proved=True (1500s)
+sigma<=1: PC=496 Susp=1 proved=True (1533s)
+sigma<=0: PC=528 Susp=0 proved=True (1534s)
+done 1534s
+Pareto values with Susp <= 11 : [(272, 11), (336, 10), (352, 9), (379, 7), (406, 6), (407, 5), (435, 4), (465, 2), (496, 1), (528, 0)] all proved: True
+agrees with karate_low.json: True

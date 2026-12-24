@@ -1,0 +1,16 @@
+high piece: 99 Pareto values with Susp >= 56, stored partitions re-evaluated on the host: ok
+exact low piece: [(272, 11.0), (336, 10.0), (352, 9.0), (379, 7.0), (406, 6.0), (407, 5.0), (435, 4.0), (465, 2.0), (496, 1.0), (528, 0.0)]
+supported among low piece: [(272, 11.0), (465, 2.0), (496, 1.0), (528, 0.0)]
+budget Susp<= 0: optimum PC 528, sweep PC >= 528, regret >= 0/561 = 0.0%
+budget Susp<= 1: optimum PC 496, sweep PC >= 496, regret >= 0/561 = 0.0%
+budget Susp<= 2: optimum PC 465, sweep PC >= 465, regret >= 0/561 = 0.0%
+budget Susp<= 3: optimum PC 465, sweep PC >= 465, regret >= 0/561 = 0.0%
+budget Susp<= 4: optimum PC 435, sweep PC >= 465, regret >= 30/561 = 5.3%
+budget Susp<= 5: optimum PC 407, sweep PC >= 465, regret >= 58/561 = 10.3%
+budget Susp<= 6: optimum PC 406, sweep PC >= 465, regret >= 59/561 = 10.5%
+budget Susp<= 7: optimum PC 379, sweep PC >= 465, regret >= 86/561 = 15.3%
+budget Susp<= 8: optimum PC 379, sweep PC >= 465, regret >= 86/561 = 15.3%
+budget Susp<= 9: optimum PC 352, sweep PC >= 465, regret >= 113/561 = 20.1%
+budget Susp<=10: optimum PC 336, sweep PC >= 465, regret >= 129/561 = 23.0%
+budget Susp<=11: optimum PC 272, sweep PC >= 272, regret >= 0/561 = 0.0%
+certified lower bound on worst stealth regret: 23.0% at budget 10

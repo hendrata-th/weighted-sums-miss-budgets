@@ -1,0 +1,6 @@
+sigma<=2: PC=465 Susp=2 proved=True (55s)
+sigma<=1: PC=496 Susp=1 proved=True (87s)
+sigma<=0: PC=528 Susp=0 proved=True (88s)
+done 88s
+Pareto values with Susp <= 2 : [(465, 2), (496, 1), (528, 0)] all proved: True
+agrees with karate_low.json: True

@@ -1,0 +1,14 @@
+karate host: 34 vertices, 78 edges
+same edge set as networkx.karate_club_graph(): True
+attack u: (PC, Susp) = (465, 2), l = 9 PC + 193 Susp = 4571
+   blue components: [11], [16], [20], a block of 31 ; red degrees >= 2: {16: 2, 20: 2}
+attack v: (PC, Susp) = (272, 11), l = 9 PC + 193 Susp = 4571
+   blue components: a block of 17, a block of 17 ; red degrees >= 2: {0: 2, 2: 4, 8: 2, 33: 3}
+attack w: (PC, Susp) = (336, 10), l = 9 PC + 193 Susp = 4954
+   blue components: [22], [24, 25], [4, 5, 6, 10, 16], a block of 26 ; red degrees >= 2: {0: 4, 22: 2, 24: 2, 25: 2, 31: 2}
+Mr. Hi faction: [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 16, 17, 19, 21]
+the two blocks of v are the two factions with members 8 and 9 exchanged: True
+model: pair variables 561 path variables 528 rows 18480 (plus the budget row)
+status 0 (Optimization terminated successfully. (HiGHS Status 7: Optimal)); optimum 4571.000000; dual bound 4571.000000000021; 48s
+optimal attack re-evaluated on the graph: (PC, Susp) = (465, 2), l = 4571; red edges [(0, 11), (5, 16), (6, 16), (26, 29), (26, 33)]
+certificate: OK  (W) True  (M) True;  regret >= (465 - 336)/561 = 129/561 = 23.0%
