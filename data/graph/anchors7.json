@@ -1,0 +1,104 @@
+{
+ "case30": {
+  "N": 30,
+  "pc_top": 98,
+  "susp_top": 0.0,
+  "source": "round 6 grid_ref (stealthsolve penalised sweep)"
+ },
+ "case39": {
+  "N": 39,
+  "pc_top": 76,
+  "susp_top": 0.0,
+  "source": "round 6 grid_ref (stealthsolve penalised sweep)"
+ },
+ "case57": {
+  "N": 57,
+  "pc_top": 210,
+  "susp_top": 0.0,
+  "source": "round 6 grid_ref (stealthsolve penalised sweep)"
+ },
+ "case118": {
+  "N": 118,
+  "pc_top": 1951,
+  "susp_top": 0.0,
+  "source": "round 6 grid_ref (stealthsolve penalised sweep)"
+ },
+ "case300": {
+  "N": 300,
+  "pc_top": 12423,
+  "susp_top": 8.0,
+  "source": "round 6 grid_ref (stealthsolve penalised sweep)"
+ },
+ "karate": {
+  "N": 34,
+  "pc_top": 528,
+  "susp_top": 0.0,
+  "source": "round 6 grid_ref (stealthsolve penalised sweep)"
+ },
+ "lesmis": {
+  "N": 77,
+  "pc_top": 2347,
+  "susp_top": 0.0,
+  "source": "round 6 grid_ref (stealthsolve penalised sweep)"
+ },
+ "er_case118_0": {
+  "N": 118,
+  "pc_top": 2524,
+  "susp_top": 0.0,
+  "source": "grid_hosts.py anchor (same sweep), computed while packaging"
+ },
+ "er_case118_1": {
+  "N": 118,
+  "pc_top": 2619,
+  "susp_top": 0.0,
+  "source": "grid_hosts.py anchor (same sweep), computed while packaging"
+ },
+ "er_case300_0": {
+  "N": 300,
+  "pc_top": 24103,
+  "susp_top": 0.0,
+  "source": "grid_hosts.py anchor (same sweep), computed while packaging"
+ },
+ "er_case300_1": {
+  "N": 300,
+  "pc_top": 22804,
+  "susp_top": 0.0,
+  "source": "grid_hosts.py anchor (same sweep), computed while packaging"
+ },
+ "er_case30_0": {
+  "N": 30,
+  "pc_top": 118,
+  "susp_top": 0.0,
+  "source": "grid_hosts.py anchor (same sweep), computed while packaging"
+ },
+ "er_case30_1": {
+  "N": 30,
+  "pc_top": 114,
+  "susp_top": 0.0,
+  "source": "grid_hosts.py anchor (same sweep), computed while packaging"
+ },
+ "er_case39_0": {
+  "N": 39,
+  "pc_top": 112,
+  "susp_top": 0.0,
+  "source": "grid_hosts.py anchor (same sweep), computed while packaging"
+ },
+ "er_case39_1": {
+  "N": 39,
+  "pc_top": 123,
+  "susp_top": 0.0,
+  "source": "grid_hosts.py anchor (same sweep), computed while packaging"
+ },
+ "er_case57_0": {
+  "N": 57,
+  "pc_top": 432,
+  "susp_top": 0.0,
+  "source": "grid_hosts.py anchor (same sweep), computed while packaging"
+ },
+ "er_case57_1": {
+  "N": 57,
+  "pc_top": 410,
+  "susp_top": 0.0,
+  "source": "grid_hosts.py anchor (same sweep), computed while packaging"
+ }
+}
