@@ -1,0 +1,1 @@
+Theorem 12(1): max |numerical min - formula| over 8 values of q: 2.5e-14

@@ -1,0 +1,7 @@
+8 practical st 0.5357 (formula 0.5357)  dm 0.2143 (formula 0.1607)
+20 practical st 0.5211 (formula 0.5211)  dm 0.2132 (formula 0.2132)
+60 practical st 0.5079 (formula 0.5079)  dm 0.2376 (formula 0.2376)
+100 practical st 0.5048 (formula 0.5048)  dm 0.2425 (formula 0.2425)
+200 practical st 0.5025 (formula 0.5025)  dm 0.2463 (formula 0.2463)
+mismatches: [(8, 0.5357, 0.5357, 0.2143, 0.1607)]
+N = 200 in percent: stealth 50.246%, damage 24.626%

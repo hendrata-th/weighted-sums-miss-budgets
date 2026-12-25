@@ -1,0 +1,10 @@
+identity holds for general k: True
+k=2: ratio = 1/(6*u - 1), min 1/2 (= (k-1)/2? True), scallop height 1/243
+k=3: ratio = 1/(6*u - 1), min 1 (= (k-1)/2? True), scallop height 1/486
+k=4: ratio = 3/(20*u - 3), min 3/2 (= (k-1)/2? True), scallop height 1/900
+k=5: ratio = 2/(15*u - 2), min 2 (= (k-1)/2? True), scallop height 4/6075
+k=6: ratio = 5/(42*u - 5), min 5/2 (= (k-1)/2? True), scallop height 5/11907
+k=7: ratio = 3/(28*u - 3), min 3 (= (k-1)/2? True), scallop height 1/3528
+k=8: ratio = 7/(72*u - 7), min 7/2 (= (k-1)/2? True), scallop height 7/34992
+k=9: ratio = 4/(45*u - 4), min 4 (= (k-1)/2? True), scallop height 8/54675
+k=10: ratio = 9/(110*u - 9), min 9/2 (= (k-1)/2? True), scallop height 1/9075

@@ -1,0 +1,2 @@
+k=2 scallop: q from 0.33333333333333337 to 0.5  max height above chord 0.004115226329732602  concave: True
+HV loss limit (supported staircase vs front): 0.03828240368501469

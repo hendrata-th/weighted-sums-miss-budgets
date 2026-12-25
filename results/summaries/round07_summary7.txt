@@ -1,0 +1,435 @@
+
+=== Item 1: round 4's large hosts (E4) against stronger reference fronts (cumulative levels r4, +e1, +e2, +e3)
+    generous sweep (oracle_ws) worst st / dm in % at each level; then, at the strongest level: practical sweep (ext),
+    stealthsolve's own penalised sweep, reference size and unsupported share, block-search CPU minutes per effort
+     0 er  p=0.5   N=50  | r4    19.7/ 18.7  +e1   29.4/ 12.1  +e2   30.8/  9.8  +e3   30.8/ 10.2 | ext  30.8/ 10.2 pen  49.7/ 28.4 | ref 182 uns 85% | cpu min e1 0 e2 0 e3 1
+     1 er  p=0.5   N=50  | r4    12.4/ 15.7  +e1   11.8/  9.0  +e2   11.8/  9.6  +e3   11.8/  9.6 | ext  11.8/  9.6 pen  35.0/ 29.0 | ref 216 uns 85% | cpu min e1 0 e2 0 e3 1
+     2 er  p=0.8   N=50  | r4    25.1/ 14.4  +e1   25.1/ 11.7  +e2   25.1/ 11.7  +e3   25.1/  8.8 | ext  25.1/  8.8 pen  51.0/ 50.3 | ref 203 uns 82% | cpu min e1 0 e2 0 e3 1
+     3 er  p=0.8   N=50  | r4    12.5/  9.9  +e1   11.0/  8.8  +e2   13.0/ 12.3  +e3   11.4/  6.6 | ext  11.4/  6.6 pen  50.7/ 49.6 | ref 194 uns 80% | cpu min e1 0 e2 0 e3 1
+     4 er  p=0.5   N=100 | r4    16.2/ 16.4  +e1   14.7/  6.5  +e2   14.7/  6.5  +e3   14.7/  6.6 | ext  14.7/  6.6 pen  29.5/ 31.2 | ref 360 uns 88% | cpu min e1 0 e2 2 e3 7
+     5 er  p=0.5   N=100 | r4    17.6/ 20.1  +e1   19.7/  7.3  +e2   11.5/  8.9  +e3   11.5/  6.2 | ext  11.5/  6.2 pen  38.8/ 30.4 | ref 339 uns 89% | cpu min e1 0 e2 2 e3 7
+     6 er  p=0.8   N=100 | r4    16.5/ 17.2  +e1   12.9/ 13.0  +e2   10.7/ 10.9  +e3   12.4/ 12.5 | ext  12.4/ 12.5 pen  50.5/ 49.3 | ref 406 uns 87% | cpu min e1 1 e2 3 e3 9
+     7 er  p=0.8   N=100 | r4    25.7/ 23.6  +e1   16.7/ 16.5  +e2   16.7/ 14.0  +e3   16.7/ 12.8 | ext  16.7/ 12.8 pen  50.5/ 48.8 | ref 425 uns 88% | cpu min e1 1 e2 3 e3 9
+     8 er  p=0.5   N=200 | r4    25.1/ 14.0  +e1   11.0/ 10.7  +e2    8.9/  9.4  +e3    7.9/  9.5 | ext   7.9/  9.5 pen  48.1/ 33.4 | ref 599 uns 91% | cpu min e1 7 e2 34 e3 111
+     9 er  p=0.5   N=200 | r4    34.9/ 14.8  +e1   11.2/ 10.0  +e2   13.1/ 12.6  +e3   14.0/ 13.9 | ext  14.0/ 13.9 pen  50.3/ 33.5 | ref 584 uns 91% | cpu min e1 7 e2 35 e3 111
+    10 er  p=0.8   N=200 | r4    26.5/ 22.6  +e1   15.9/ 16.9  +e2   16.7/ 17.7  +e3   16.7/ 17.7 | ext  16.7/ 17.7 pen  50.3/ 48.0 | ref 688 uns 94% | cpu min e1 9 e2 47 e3 156
+    11 er  p=0.8   N=200 | r4    36.1/ 22.8  +e1   16.7/ 17.6  +e2   16.7/ 17.7  +e3   16.0/ 17.0 | ext  16.0/ 17.0 pen  50.3/ 47.9 | ref 706 uns 94% | cpu min e1 9 e2 47 e3 155
+    12 sbm weak    N=100 | r4    37.6/ 15.6  +e1   39.8/ 13.7  +e2   39.8/ 13.7  +e3   39.8/ 13.7 | ext  39.8/ 13.7 pen  47.6/ 32.9 | ref 324 uns 92% | cpu min e1 0 e2 2 e3 7
+    13 sbm weak    N=100 | r4    46.2/ 15.0  +e1   46.4/ 15.0  +e2   46.4/ 15.0  +e3   46.4/ 15.0 | ext  46.4/ 15.0 pen  50.3/ 32.8 | ref 329 uns 90% | cpu min e1 0 e2 2 e3 7
+    14 sbm strong  N=100 | r4    14.7/ 18.0  +e1   14.7/ 18.0  +e2   15.3/ 18.0  +e3   15.3/ 18.0 | ext  15.3/ 18.0 pen  24.6/ 35.9 | ref 418 uns 93% | cpu min e1 0 e2 2 e3 7
+    15 sbm strong  N=100 | r4    16.4/ 19.4  +e1   16.4/ 19.4  +e2   16.4/ 19.4  +e3   16.4/ 19.4 | ext  16.4/ 19.4 pen  24.6/ 34.4 | ref 392 uns 93% | cpu min e1 0 e2 2 e3 7
+    16 sbm weak    N=200 | r4    40.0/ 15.4  +e1   44.4/ 15.3  +e2   44.4/ 15.3  +e3   44.4/ 15.3 | ext  44.4/ 15.3 pen  45.4/ 39.7 | ref 531 uns 93% | cpu min e1 6 e2 32 e3 103
+    17 sbm weak    N=200 | r4    41.0/ 18.9  +e1   45.1/ 15.9  +e2   45.1/ 15.9  +e3   45.1/ 15.9 | ext  45.1/ 15.9 pen  45.1/ 40.5 | ref 540 uns 94% | cpu min e1 7 e2 32 e3 104
+    18 sbm strong  N=200 | r4    20.0/ 24.0  +e1   16.9/ 20.1  +e2   16.9/ 20.1  +e3   16.9/ 20.1 | ext  16.9/ 20.1 pen  25.1/ 39.9 | ref 497 uns 94% | cpu min e1 6 e2 30 e3 101
+    19 sbm strong  N=200 | r4    14.9/ 17.7  +e1   14.9/ 18.0  +e2   15.2/ 18.1  +e3   15.2/ 18.1 | ext  15.2/ 18.1 pen  24.8/ 39.2 | ref 472 uns 94% | cpu min e1 6 e2 27 e3 94
+    learned archives per cell, at r4 and at the strongest level (mean over hosts and seeds; b = pairs beating the ws sweep both ways)
+    er  p=0.5   N=50  | bigNF-bud 4.3/6.8 b10/10 | bigNF-bud* 4.4/7.3 b10/10 | bigNF-pen 3.9/6.3 b10/10 | bigNF-pen* 4.0/7.0 b10/10 | big-bud 4.4/6.9 b10/10 | big-bud* 4.5/7.3 b10/10 | big-pen 3.7/6.3 b10/10 | big-pen* 3.9/6.8 b10/10 | big-tch 5.0/7.7 b10/10 | big-tch* 5.2/8.1 b8/10 | big-ws 16.3/14.2 b2/10 | big-ws* 16.6/15.3 b1/10
+    er  p=0.5   N=100 | bigNF-bud 4.8/7.1 b10/10 | bigNF-bud* 5.2/8.8 b0/10 | bigNF-pen 3.9/7.0 b10/10 | bigNF-pen* 4.5/8.4 b0/10 | big-bud 4.8/7.6 b10/10 | big-bud* 5.2/9.0 b0/10 | big-pen 4.0/6.7 b10/10 | big-pen* 4.5/8.4 b0/10 | big-tch 5.6/8.5 b10/10 | big-tch* 6.6/10.0 b0/10 | big-ws 24.0/25.7 b0/10 | big-ws* 24.7/28.5 b0/10
+    er  p=0.5   N=200 | bigNF-bud 5.4/7.7 b10/10 | bigNF-bud* 6.2/9.5 b8/10 | bigNF-pen 4.3/7.2 b10/10 | bigNF-pen* 5.4/9.7 b8/10 | big-bud 7.3/10.6 b9/10 | big-bud* 8.3/12.4 b5/10 | big-pen 7.6/12.2 b8/10 | big-pen* 8.6/14.6 b3/10 | big-tch 12.1/14.1 b6/10 | big-tch* 14.0/15.9 b3/10 | big-ws 36.9/50.7 b0/10 | big-ws* 37.4/52.5 b0/10
+    er  p=0.8   N=50  | bigNF-bud 3.3/4.7 b10/10 | bigNF-bud* 3.6/5.0 b10/10 | bigNF-pen 3.1/4.0 b10/10 | bigNF-pen* 3.2/4.6 b10/10 | big-bud 3.3/4.6 b10/10 | big-bud* 3.5/5.0 b10/10 | big-pen 3.0/4.0 b10/10 | big-pen* 3.1/4.3 b10/10 | big-tch 4.1/5.6 b10/10 | big-tch* 4.8/6.5 b9/10 | big-ws 18.3/24.5 b0/10 | big-ws* 18.3/25.7 b0/10
+    er  p=0.8   N=100 | bigNF-bud 3.3/4.6 b10/10 | bigNF-bud* 3.7/5.8 b10/10 | bigNF-pen 2.9/4.3 b10/10 | bigNF-pen* 3.2/5.2 b10/10 | big-bud 4.0/5.5 b10/10 | big-bud* 4.5/6.4 b10/10 | big-pen 3.2/5.2 b10/10 | big-pen* 3.5/6.1 b10/10 | big-tch 6.0/7.3 b10/10 | big-tch* 6.9/8.5 b10/10 | big-ws 28.4/40.6 b0/10 | big-ws* 29.4/42.2 b0/10
+    er  p=0.8   N=200 | bigNF-bud 4.2/4.7 b10/10 | bigNF-bud* 4.9/6.7 b10/10 | bigNF-pen 3.2/5.1 b10/10 | bigNF-pen* 4.0/6.6 b10/10 | big-bud 8.2/8.9 b10/10 | big-bud* 8.9/10.3 b8/10 | big-pen 7.4/11.3 b10/10 | big-pen* 8.8/13.1 b8/10 | big-tch 11.2/12.8 b10/10 | big-tch* 12.7/14.3 b6/10 | big-ws 58.6/68.7 b0/10 | big-ws* 59.1/69.2 b0/10
+    sbm strong  N=100 | bigNF-bud 3.8/7.9 b10/10 | bigNF-bud* 4.3/9.4 b10/10 | bigNF-pen 3.8/7.4 b10/10 | bigNF-pen* 3.9/8.3 b10/10 | big-bud 4.0/8.3 b10/10 | big-bud* 4.3/9.8 b10/10 | big-pen 3.6/7.0 b10/10 | big-pen* 3.8/8.1 b10/10 | big-tch 11.3/9.2 b8/10 | big-tch* 11.9/10.4 b8/10 | big-ws 7.8/14.2 b8/10 | big-ws* 8.4/15.5 b8/10
+    sbm strong  N=200 | bigNF-bud 6.0/10.9 b10/10 | bigNF-bud* 6.4/13.3 b10/10 | bigNF-pen 4.3/9.9 b10/10 | bigNF-pen* 4.8/11.8 b10/10 | big-bud 17.5/17.3 b6/10 | big-bud* 17.9/18.4 b5/10 | big-pen 6.5/14.5 b7/10 | big-pen* 7.2/16.1 b7/10 | big-tch 30.5/19.4 b3/10 | big-tch* 30.6/20.4 b3/10 | big-ws 18.9/36.3 b3/10 | big-ws* 19.6/37.5 b1/10
+    sbm weak    N=100 | bigNF-bud 7.2/8.1 b10/10 | bigNF-bud* 7.2/9.6 b10/10 | bigNF-pen 6.6/7.7 b10/10 | bigNF-pen* 6.7/9.3 b10/10 | big-bud 7.8/8.5 b10/10 | big-bud* 7.8/9.8 b10/10 | big-pen 6.7/7.4 b10/10 | big-pen* 6.7/9.1 b10/10 | big-tch 8.3/9.5 b10/10 | big-tch* 8.7/11.0 b10/10 | big-ws 23.7/26.3 b0/10 | big-ws* 24.1/29.0 b0/10
+    sbm weak    N=200 | bigNF-bud 10.9/9.1 b10/10 | bigNF-bud* 10.9/10.6 b10/10 | bigNF-pen 10.6/8.5 b10/10 | bigNF-pen* 10.6/10.2 b10/10 | big-bud 12.4/12.6 b9/10 | big-bud* 12.5/14.3 b5/10 | big-pen 11.4/12.9 b8/10 | big-pen* 11.8/14.0 b8/10 | big-tch 16.3/16.0 b6/10 | big-tch* 17.3/17.2 b6/10 | big-ws 32.3/45.0 b0/10 | big-ws* 33.6/46.2 b0/10
+    (* = strongest reference)
+    prediction E1a: on the ER N = 200 hosts the generous sweep's worst stealth regret drops by more than 5 points from the round-4 reference to the strongest, on >= 3 of 4 hosts: host 8 25.1 -> 7.9; host 9 34.9 -> 14.0; host 10 26.5 -> 16.7; host 11 36.1 -> 16.0 -> HELD
+    prediction E1b: at the strongest reference the bigNF bud and pen archives each beat the generous sweep both ways on >= 8/10 (host, seed) pairs in each ER N = 200 cell: p=0.5 bigNF-bud 8/10, p=0.5 bigNF-pen 8/10, p=0.8 bigNF-bud 10/10, p=0.8 bigNF-pen 10/10 -> HELD
+    prediction E1c: the bigNF bud/pen archives' worst regrets (mean over seeds) rise by less than 2 points from r4 to +e3 on every ER N = 200 host, in both directions: 8 bigNF-bud +1.7, 8 bigNF-pen +2.7, 9 bigNF-bud +1.7, 9 bigNF-pen +2.1, 10 bigNF-bud +2.0, 10 bigNF-pen +1.7, 11 bigNF-bud +2.0, 11 bigNF-pen +1.3 -> NOT HELD
+    prediction E1d: the reference has settled: from +e2 to +e3 the sweep's worst stealth regret moves by at most 2 points on >= 3 of 4 ER N = 200 hosts (else report E4 as a range): 1.0, 0.9, 0.0, 0.8 -> HELD
+
+=== Item 2: real networks and their sparse random look-alikes, f(k) = k. 'exact' = MIP front (proved); 'envelope' = best known
+    host            N  edges ref       pts  uns  front PC range | budgets on the front: r6 / r7m | sweep st(rng)/dm | practical st(rng)/dm
+    case30          30    41 exact       46   11%   22.5% of pairs   | 10 / 26 of 41 (chi 0.360) |   6.1/  1.0    |  10.2/ 18.0
+    case39          39    46 exact       42    7%   10.1% of pairs   |  5 / 25 of 41 (chi 0.164) |   2.7/  2.4    |  10.7/ 17.1
+    case57          57    78 exact       71   21%   13.1% of pairs   |  6 / 25 of 41 (chi 0.211) |   5.3/  1.8    |   5.3/ 11.8
+    case118        118   179 envelope    71   51%   18.8% of pairs   |  8 / 17 of 41 (chi 0.452) |   4.3/ 12.0    |   5.8/ 12.0
+    case300        300   409 envelope    84   70%   28.7% of pairs   | 12 / 26 of 41 (chi 0.443) |  16.9/ 18.6    |  16.9/ 18.6
+    karate          34    78 envelope   130   68%   94.1% of pairs   | 38 / 38 of 41 (chi 1.000) |  24.4/  4.0    |  24.4/  4.7
+    lesmis          77   254 envelope   327   82%   80.2% of pairs   | 33 / 33 of 41 (chi 1.000) |   7.1/  7.9    |   7.1/  7.9
+    er_case30_0     30    41 exact       53   30%   27.1% of pairs   | 11 / 26 of 41 (chi 0.434) |  16.1/  6.7    |  16.1/ 10.8
+    er_case30_1     30    41 exact       49   35%   26.2% of pairs   | 11 / 26 of 41 (chi 0.419) |  16.7/  5.3    |  16.7/  7.9
+    er_case39_0     39    46 exact       52   27%   15.1% of pairs   |  7 / 26 of 41 (chi 0.242) |   4.5/  1.9    |   6.2/  9.3
+    er_case39_1     39    46 exact       47   17%   16.6% of pairs   |  7 / 26 of 41 (chi 0.266) |   7.3/  2.2    |   7.3/ 17.2
+    er_case57_0     57    78 envelope    92   28%   27.1% of pairs   | 11 / 26 of 41 (chi 0.433) |   7.9/  2.8    |   7.9/ 11.2
+    er_case57_1     57    78 envelope    89   33%   21.4% of pairs   |  9 / 21 of 41 (chi 0.411) |   7.3/  4.3    |  10.2/ 17.0
+    er_case118_0   118   179 envelope    74   64%   33.2% of pairs   | 14 / 23 of 41 (chi 0.585) |  10.9/ 11.1    |  10.9/ 11.1
+    er_case118_1   118   179 envelope    68   53%   37.9% of pairs   | 16 / 26 of 41 (chi 0.607) |   9.5/  7.5    |   9.5/  7.5
+    er_case300_0   300   409 envelope    94   74%   44.1% of pairs   | 18 / 21 of 41 (chi 0.860) |  13.6/  8.8    |  13.6/  8.8
+    er_case300_1   300   409 envelope    86   70%   36.0% of pairs   | 15 / 18 of 41 (chi 0.814) |  11.2/ 10.0    |  11.2/ 10.0
+    round-3/6 nets, archive, budgets on [0, 1] (r6) vs on the front's range (r7m); st in range units; b = beats ws / beats practical
+      case30        bigNF-bud-t12000   r6   st 69.0[64.3,70.4]    dm 20.4[19.0,21.0]  b 0/5 / 0/5
+      case30        bigNF-pen-t12000   r6   st 79.4[61.2,88.8]    dm 20.4[19.0,22.0]  b 0/5 / 0/5
+      case30        sparse-bud-t12000  r6   st 71.6[56.1,106.1]   dm 10.8[9.0,13.0]   b 0/5 / 0/5
+      case30        sparse-pen-t12000  r6   st 55.1[37.8,62.2]    dm 16.4[11.0,24.0]  b 0/5 / 0/5
+      case30        bigNF-bud-t12000   r7m  st 49.0[40.8,58.2]    dm 19.2[17.0,20.0]  b 0/5 / 0/5
+      case30        bigNF-pen-t12000   r7m  st 51.6[46.9,54.1]    dm 18.6[18.0,20.0]  b 0/5 / 0/5
+      case30        sparse-bud-t12000  r7m  st 47.6[42.9,54.1]    dm 10.2[8.0,12.0]   b 0/5 / 0/5
+      case30        sparse-pen-t12000  r7m  st 42.9[33.7,52.0]    dm 13.6[9.0,24.0]   b 0/5 / 0/5
+      case39        bigNF-bud-t12000   r6   st 198.1[160.0,320.0] dm 19.3[18.3,22.0]  b 0/5 / 0/5
+      case39        bigNF-pen-t12000   r6   st 342.4[158.7,424.0] dm 22.0[20.7,23.2]  b 0/5 / 0/5
+      case39        sparse-bud-t12000  r6   st 205.1[114.7,285.3] dm 19.3[17.1,23.2]  b 0/5 / 0/5
+      case39        sparse-pen-t12000  r6   st 142.7[68.0,320.0]  dm 19.5[15.9,26.8]  b 0/5 / 0/5
+      case39        bigNF-bud-t12000   r7m  st 75.5[54.7,105.3]   dm 18.3[17.1,20.7]  b 0/5 / 0/5
+      case39        bigNF-pen-t12000   r7m  st 96.3[78.7,110.7]   dm 17.1[14.6,19.5]  b 0/5 / 0/5
+      case39        sparse-bud-t12000  r7m  st 96.5[44.0,142.7]   dm 15.4[14.6,18.3]  b 0/5 / 0/5
+      case39        sparse-pen-t12000  r7m  st 101.9[53.3,133.3]  dm 15.6[13.4,19.5]  b 0/5 / 0/5
+      case57        bigNF-bud-t12000   r6   st 209.4[168.4,238.8] dm 32.8[31.2,36.5]  b 0/5 / 0/5
+      case57        bigNF-pen-t12000   r6   st 242.9[232.5,257.9] dm 38.7[27.1,58.2]  b 0/5 / 0/5
+      case57        sparse-bud-t12000  r6   st 226.1[135.4,296.7] dm 33.3[28.8,37.1]  b 0/5 / 0/5
+      case57        sparse-pen-t12000  r6   st 257.0[198.1,296.7] dm 27.2[22.9,37.1]  b 0/5 / 0/5
+      case57        bigNF-bud-t12000   r7m  st 108.8[90.0,131.6]  dm 28.7[27.1,30.6]  b 0/5 / 0/5
+      case57        bigNF-pen-t12000   r7m  st 135.1[109.1,155.0] dm 37.1[25.3,58.2]  b 0/5 / 0/5
+      case57        sparse-bud-t12000  r7m  st 82.3[61.7,111.0]   dm 29.2[21.2,37.1]  b 0/5 / 0/5
+      case57        sparse-pen-t12000  r7m  st 77.9[60.3,95.2]    dm 23.9[21.8,28.8]  b 0/5 / 0/5
+      case118       bigNF-bud-t12000   r6   st 226.5[217.1,250.0] dm 38.5[34.8,42.4]  b 0/5 / 0/5
+      case118       bigNF-pen-t12000   r6   st 245.5[236.0,264.4] dm 46.2[39.1,66.8]  b 0/5 / 0/5
+      case118       sparse-bud-t12000  r6   st 229.0[210.2,245.4] dm 46.4[41.1,50.3]  b 0/5 / 0/5
+      case118       sparse-pen-t12000  r6   st 229.9[217.8,238.2] dm 43.5[37.5,50.9]  b 0/5 / 0/5
+      case118       bigNF-bud-t12000   r7m  st 134.3[115.1,150.8] dm 36.5[35.0,38.3]  b 0/5 / 0/5
+      case118       bigNF-pen-t12000   r7m  st 136.5[131.6,141.6] dm 42.7[34.6,66.8]  b 0/5 / 0/5
+      case118       sparse-bud-t12000  r7m  st 152.1[139.3,162.8] dm 33.8[32.0,36.1]  b 0/5 / 0/5
+      case118       sparse-pen-t12000  r7m  st 121.8[88.5,152.1]  dm 32.3[30.1,36.1]  b 0/5 / 0/5
+      case300       bigNF-bud-t12000   r6   st 137.0[131.2,147.9] dm 40.8[38.6,46.1]  b 0/5 / 0/5
+      case300       bigNF-pen-t12000   r6   st 141.0[132.6,146.3] dm 45.1[38.8,52.6]  b 0/5 / 0/5
+      case300       sparse-bud-t12000  r6   st 93.5[76.4,117.2]   dm 40.2[35.2,45.4]  b 0/5 / 0/5
+      case300       sparse-pen-t12000  r6   st 99.5[73.2,118.9]   dm 44.0[41.2,46.4]  b 0/5 / 0/5
+      case300       bigNF-bud-t12000   r7m  st 71.0[65.2,78.1]    dm 34.8[32.1,40.4]  b 0/5 / 0/5
+      case300       bigNF-pen-t12000   r7m  st 70.8[66.8,76.6]    dm 39.1[35.9,41.2]  b 0/5 / 0/5
+      case300       sparse-bud-t12000  r7m  st 73.2[65.6,81.9]    dm 32.0[27.3,36.9]  b 0/5 / 0/5
+      case300       sparse-pen-t12000  r7m  st 66.2[58.2,73.6]    dm 31.5[29.4,35.1]  b 0/5 / 0/5
+      karate        bigNF-bud-t12000   r6   st 15.0[13.3,17.0]    dm 16.8[14.0,18.4]  b 0/5 / 0/5
+      karate        bigNF-pen-t12000   r6   st 15.6[13.3,17.0]    dm 16.9[14.4,18.6]  b 0/5 / 0/5
+      karate        sparse-bud-t12000  r6   st 15.6[13.3,22.9]    dm 14.1[11.4,15.5]  b 0/5 / 0/5
+      karate        sparse-pen-t12000  r6   st 13.6[13.3,15.2]    dm 15.1[12.5,18.2]  b 0/5 / 0/5
+      karate        bigNF-bud-t12000   r7m  st 15.0[13.3,17.0]    dm 16.8[14.0,18.4]  b 0/5 / 0/5
+      karate        bigNF-pen-t12000   r7m  st 15.6[13.3,17.0]    dm 16.9[14.4,18.6]  b 0/5 / 0/5
+      karate        sparse-bud-t12000  r7m  st 15.6[13.3,22.9]    dm 14.1[11.4,15.5]  b 0/5 / 0/5
+      karate        sparse-pen-t12000  r7m  st 13.6[13.3,15.2]    dm 15.1[12.5,18.2]  b 0/5 / 0/5
+      lesmis        bigNF-bud-t12000   r6   st 11.8[9.9,15.5]     dm 17.4[12.6,20.8]  b 0/5 / 0/5
+      lesmis        bigNF-pen-t12000   r6   st 16.2[13.4,17.8]    dm 21.5[15.2,30.0]  b 0/5 / 0/5
+      lesmis        sparse-bud-t12000  r6   st 16.4[11.8,25.1]    dm 17.7[12.8,21.9]  b 0/5 / 0/5
+      lesmis        sparse-pen-t12000  r6   st 11.4[9.7,15.0]     dm 21.5[19.8,22.7]  b 0/5 / 0/5
+      lesmis        bigNF-bud-t12000   r7m  st 11.8[9.9,15.5]     dm 17.4[12.6,20.8]  b 0/5 / 0/5
+      lesmis        bigNF-pen-t12000   r7m  st 16.2[13.4,17.8]    dm 21.5[15.2,30.0]  b 0/5 / 0/5
+      lesmis        sparse-bud-t12000  r7m  st 16.4[11.8,25.1]    dm 17.7[12.8,21.9]  b 0/5 / 0/5
+      lesmis        sparse-pen-t12000  r7m  st 11.4[9.7,15.0]     dm 21.5[19.8,22.7]  b 0/5 / 0/5
+      er_case30_0   bigNF-bud-t12000   r6   st 18.1[16.9,20.3]    dm 16.0[14.2,18.3]  b 0/5 / 0/5
+      er_case30_0   bigNF-pen-t12000   r6   st 19.2[16.9,22.0]    dm 18.3[12.5,35.0]  b 0/5 / 0/5
+      er_case30_0   sparse-bud-t12000  r6   st 15.6[10.2,22.0]    dm 14.2[10.8,16.7]  b 0/5 / 0/5
+      er_case30_0   sparse-pen-t12000  r6   st 10.8[10.2,11.0]    dm 11.8[7.5,15.0]   b 0/5 / 1/5
+      er_case30_0   bigNF-bud-t12000   r7m  st 17.5[16.1,19.5]    dm 12.8[11.7,15.0]  b 0/5 / 0/5
+      er_case30_0   bigNF-pen-t12000   r7m  st 18.5[15.3,22.0]    dm 16.8[10.8,35.0]  b 0/5 / 0/5
+      er_case30_0   sparse-bud-t12000  r7m  st 13.4[10.2,22.9]    dm 13.2[9.2,16.7]   b 0/5 / 1/5
+      er_case30_0   sparse-pen-t12000  r7m  st 12.4[10.2,18.6]    dm 9.5[6.7,13.3]    b 0/5 / 2/5
+      er_case30_1   bigNF-bud-t12000   r6   st 65.1[58.8,74.6]    dm 20.0[17.5,24.6]  b 0/5 / 0/5
+      er_case30_1   bigNF-pen-t12000   r6   st 68.2[58.8,74.6]    dm 19.5[17.5,23.7]  b 0/5 / 0/5
+      er_case30_1   sparse-bud-t12000  r6   st 58.8[58.8,58.8]    dm 16.3[13.2,19.3]  b 0/5 / 0/5
+      er_case30_1   sparse-pen-t12000  r6   st 58.8[58.8,58.8]    dm 17.4[14.0,21.9]  b 0/5 / 0/5
+      er_case30_1   bigNF-bud-t12000   r7m  st 56.1[56.1,56.1]    dm 16.7[14.9,17.5]  b 0/5 / 0/5
+      er_case30_1   bigNF-pen-t12000   r7m  st 57.2[56.1,58.8]    dm 17.2[14.9,18.4]  b 0/5 / 0/5
+      er_case30_1   sparse-bud-t12000  r7m  st 57.2[56.1,58.8]    dm 16.5[13.2,18.4]  b 0/5 / 0/5
+      er_case30_1   sparse-pen-t12000  r7m  st 57.7[56.1,58.8]    dm 15.1[11.4,17.5]  b 0/5 / 0/5
+      er_case39_0   bigNF-bud-t12000   r6   st 92.0[83.0,104.5]   dm 24.9[21.5,29.9]  b 0/5 / 0/5
+      er_case39_0   bigNF-pen-t12000   r6   st 93.4[87.5,114.3]   dm 28.4[23.4,36.4]  b 0/5 / 0/5
+      er_case39_0   sparse-bud-t12000  r6   st 85.0[67.9,109.8]   dm 24.1[19.6,31.8]  b 0/5 / 0/5
+      er_case39_0   sparse-pen-t12000  r6   st 70.5[41.1,113.4]   dm 27.1[21.5,31.8]  b 0/5 / 0/5
+      er_case39_0   bigNF-bud-t12000   r7m  st 48.8[35.7,59.8]    dm 19.8[16.8,21.5]  b 0/5 / 0/5
+      er_case39_0   bigNF-pen-t12000   r7m  st 54.6[42.9,63.4]    dm 22.8[17.8,36.4]  b 0/5 / 0/5
+      er_case39_0   sparse-bud-t12000  r7m  st 52.5[29.5,67.0]    dm 18.9[12.1,31.8]  b 0/5 / 0/5
+      er_case39_0   sparse-pen-t12000  r7m  st 61.1[55.4,67.9]    dm 19.6[15.9,22.4]  b 0/5 / 0/5
+      er_case39_1   bigNF-bud-t12000   r6   st 52.7[39.0,61.0]    dm 26.7[24.7,31.2]  b 0/5 / 0/5
+      er_case39_1   bigNF-pen-t12000   r6   st 47.2[42.3,53.7]    dm 27.7[23.7,35.5]  b 0/5 / 0/5
+      er_case39_1   sparse-bud-t12000  r6   st 39.8[26.0,51.2]    dm 23.2[18.3,26.9]  b 0/5 / 0/5
+      er_case39_1   sparse-pen-t12000  r6   st 42.4[28.5,73.2]    dm 21.1[18.3,24.7]  b 0/5 / 0/5
+      er_case39_1   bigNF-bud-t12000   r7m  st 48.6[38.2,65.9]    dm 24.3[22.6,26.9]  b 0/5 / 0/5
+      er_case39_1   bigNF-pen-t12000   r7m  st 40.2[36.6,46.3]    dm 25.8[22.6,35.5]  b 0/5 / 0/5
+      er_case39_1   sparse-bud-t12000  r7m  st 38.4[25.2,57.7]    dm 19.8[15.1,24.7]  b 0/5 / 0/5
+      er_case39_1   sparse-pen-t12000  r7m  st 34.0[25.2,46.3]    dm 17.4[16.1,20.4]  b 0/5 / 0/5
+      er_case57_0   bigNF-bud-t12000   r6   st 47.7[43.3,57.6]    dm 31.3[29.0,34.1]  b 0/5 / 0/5
+      er_case57_0   bigNF-pen-t12000   r6   st 61.0[54.2,65.7]    dm 31.2[27.1,40.7]  b 0/5 / 0/5
+      er_case57_0   sparse-bud-t12000  r6   st 47.1[38.9,62.3]    dm 29.3[22.9,35.5]  b 0/5 / 0/5
+      er_case57_0   sparse-pen-t12000  r6   st 56.5[42.4,69.7]    dm 28.7[23.8,32.2]  b 0/5 / 0/5
+      er_case57_0   bigNF-bud-t12000   r7m  st 41.7[38.0,46.5]    dm 29.6[28.5,33.2]  b 0/5 / 0/5
+      er_case57_0   bigNF-pen-t12000   r7m  st 49.9[40.7,62.3]    dm 28.2[26.2,33.2]  b 0/5 / 0/5
+      er_case57_0   sparse-bud-t12000  r7m  st 43.9[36.1,53.7]    dm 26.2[23.4,28.5]  b 0/5 / 0/5
+      er_case57_0   sparse-pen-t12000  r7m  st 46.5[38.9,62.3]    dm 24.6[21.0,28.0]  b 0/5 / 0/5
+      er_case57_1   bigNF-bud-t12000   r6   st 96.8[72.2,105.0]   dm 33.9[32.4,35.6]  b 0/5 / 0/5
+      er_case57_1   bigNF-pen-t12000   r6   st 116.5[105.8,125.4] dm 32.1[30.9,33.5]  b 0/5 / 0/5
+      er_case57_1   sparse-bud-t12000  r6   st 128.7[96.2,156.1]  dm 31.5[28.7,34.0]  b 0/5 / 0/5
+      er_case57_1   sparse-pen-t12000  r6   st 114.4[96.2,155.0]  dm 29.6[26.1,32.4]  b 0/5 / 0/5
+      er_case57_1   bigNF-bud-t12000   r7m  st 83.4[72.8,95.0]    dm 31.4[29.8,35.1]  b 0/5 / 0/5
+      er_case57_1   bigNF-pen-t12000   r7m  st 86.7[81.0,93.0]    dm 31.3[30.3,31.9]  b 0/5 / 0/5
+      er_case57_1   sparse-bud-t12000  r7m  st 73.5[59.6,86.5]    dm 29.3[23.9,33.0]  b 0/5 / 0/5
+      er_case57_1   sparse-pen-t12000  r7m  st 79.2[57.6,91.2]    dm 25.2[23.4,28.2]  b 0/5 / 0/5
+      er_case118_0  bigNF-bud-t12000   r6   st 53.8[46.3,60.5]    dm 39.6[37.7,41.4]  b 0/5 / 0/5
+      er_case118_0  bigNF-pen-t12000   r6   st 60.2[51.4,64.3]    dm 46.6[38.8,60.7]  b 0/5 / 0/5
+      er_case118_0  sparse-bud-t12000  r6   st 54.4[44.0,75.7]    dm 41.4[38.0,46.2]  b 0/5 / 0/5
+      er_case118_0  sparse-pen-t12000  r6   st 47.3[41.8,53.1]    dm 44.2[38.8,52.3]  b 0/5 / 0/5
+      er_case118_0  bigNF-bud-t12000   r7m  st 49.6[45.1,56.8]    dm 36.0[34.1,37.8]  b 0/5 / 0/5
+      er_case118_0  bigNF-pen-t12000   r7m  st 52.0[46.5,56.4]    dm 36.4[32.5,43.2]  b 0/5 / 0/5
+      er_case118_0  sparse-bud-t12000  r7m  st 47.8[39.5,56.8]    dm 36.0[29.3,41.9]  b 0/5 / 0/5
+      er_case118_0  sparse-pen-t12000  r7m  st 45.0[41.4,53.1]    dm 34.6[29.7,38.6]  b 0/5 / 0/5
+      er_case118_1  bigNF-bud-t12000   r6   st 49.2[46.2,55.3]    dm 51.1[48.6,57.1]  b 0/5 / 0/5
+      er_case118_1  bigNF-pen-t12000   r6   st 57.3[54.4,59.6]    dm 52.4[41.2,60.8]  b 0/5 / 0/5
+      er_case118_1  sparse-bud-t12000  r6   st 44.4[33.8,59.2]    dm 49.1[41.8,54.1]  b 0/5 / 0/5
+      er_case118_1  sparse-pen-t12000  r6   st 49.3[41.2,59.4]    dm 47.6[41.2,52.5]  b 0/5 / 0/5
+      er_case118_1  bigNF-bud-t12000   r7m  st 49.8[46.2,54.4]    dm 43.6[42.0,44.9]  b 0/5 / 0/5
+      er_case118_1  bigNF-pen-t12000   r7m  st 58.4[56.4,60.7]    dm 46.0[42.5,54.5]  b 0/5 / 0/5
+      er_case118_1  sparse-bud-t12000  r7m  st 42.0[31.3,49.7]    dm 41.8[34.7,47.3]  b 0/5 / 0/5
+      er_case118_1  sparse-pen-t12000  r7m  st 46.0[44.2,47.8]    dm 40.7[37.1,48.6]  b 0/5 / 0/5
+      er_case300_0  bigNF-bud-t12000   r6   st 25.5[24.0,27.5]    dm 52.1[50.6,57.1]  b 0/5 / 0/5
+      er_case300_0  bigNF-pen-t12000   r6   st 25.0[23.4,27.8]    dm 59.6[47.8,82.1]  b 0/5 / 0/5
+      er_case300_0  sparse-bud-t12000  r6   st 22.0[20.5,23.3]    dm 57.5[50.6,66.6]  b 0/5 / 0/5
+      er_case300_0  sparse-pen-t12000  r6   st 19.7[17.3,25.5]    dm 54.8[49.4,61.7]  b 0/5 / 0/5
+      er_case300_0  bigNF-bud-t12000   r7m  st 26.2[24.3,28.0]    dm 51.5[48.9,57.1]  b 0/5 / 0/5
+      er_case300_0  bigNF-pen-t12000   r7m  st 24.5[23.2,25.6]    dm 59.1[47.8,82.1]  b 0/5 / 0/5
+      er_case300_0  sparse-bud-t12000  r7m  st 22.7[20.4,26.7]    dm 56.2[47.0,66.6]  b 0/5 / 0/5
+      er_case300_0  sparse-pen-t12000  r7m  st 18.7[17.7,20.0]    dm 53.0[49.4,58.9]  b 0/5 / 0/5
+      er_case300_1  bigNF-bud-t12000   r6   st 32.8[30.8,35.5]    dm 60.1[48.7,72.7]  b 0/5 / 0/5
+      er_case300_1  bigNF-pen-t12000   r6   st 39.7[32.9,45.5]    dm 71.2[62.9,80.9]  b 0/5 / 0/5
+      er_case300_1  sparse-bud-t12000  r6   st 25.6[19.4,38.1]    dm 71.8[66.7,74.5]  b 0/5 / 0/5
+      er_case300_1  sparse-pen-t12000  r6   st 21.2[19.4,24.3]    dm 58.0[50.9,64.2]  b 0/5 / 0/5
+      er_case300_1  bigNF-bud-t12000   r7m  st 30.5[28.8,33.7]    dm 60.1[51.0,72.7]  b 0/5 / 0/5
+      er_case300_1  bigNF-pen-t12000   r7m  st 39.2[30.4,45.6]    dm 69.4[55.2,80.9]  b 0/5 / 0/5
+      er_case300_1  sparse-bud-t12000  r7m  st 24.9[20.6,36.8]    dm 69.3[64.4,74.5]  b 0/5 / 0/5
+      er_case300_1  sparse-pen-t12000  r7m  st 19.6[16.4,23.1]    dm 56.9[50.9,64.2]  b 0/5 / 0/5
+    per-host training (archive; ft = budgets on the front's range, ftu = on [0, 1]); st in range units; b = beats ws / beats practical
+      case30   ftR3-bud-t500      ft  st 40.2[24.5,60.2]    dm 8.4[6.0,11.0]    b 0/5 / 0/5
+      case30   ftR3-bud-t1000     ft  st 41.4[30.6,60.2]    dm 11.4[8.0,16.0]   b 0/5 / 0/5
+      case30   ftR3-bud-t2000     ft  st 35.3[24.5,46.9]    dm 10.6[7.0,14.0]   b 0/5 / 0/5
+      case30   ftR3-bud-t3000     ft  st 35.3[24.5,46.9]    dm 11.8[8.0,17.0]   b 0/5 / 0/5
+      case30   ftR3nm-bud-t500    ft  st 47.8[36.7,70.4]    dm 8.4[6.0,11.0]    b 0/5 / 0/5
+      case30   ftR3nm-bud-t1000   ft  st 47.1[27.6,70.4]    dm 7.0[6.0,9.0]     b 0/5 / 0/5
+      case30   ftR3nm-bud-t2000   ft  st 42.0[24.5,70.4]    dm 9.6[7.0,14.0]    b 0/5 / 0/5
+      case30   ftR3nm-bud-t3000   ft  st 41.8[24.5,56.1]    dm 9.8[4.0,14.0]    b 0/5 / 0/5
+      case30   ftR6-bud-t500      ft  st 43.3[30.6,56.1]    dm 8.6[7.0,11.0]    b 0/5 / 0/5
+      case30   ftR6-bud-t1000     ft  st 44.5[31.6,56.1]    dm 12.8[9.0,16.0]   b 0/5 / 0/5
+      case30   ftR6-bud-t2000     ft  st 40.0[30.6,56.1]    dm 11.8[5.0,16.0]   b 0/5 / 0/5
+      case30   ftR6-bud-t3000     ft  st 41.4[31.6,56.1]    dm 13.0[7.0,18.0]   b 0/5 / 0/5
+      case30   scr-bud-t500       ft  st 119.0[55.1,153.1]  dm 25.8[14.0,29.0]  b 0/5 / 0/5
+      case30   scr-bud-t1000      ft  st 84.3[70.4,98.0]    dm 18.0[14.0,23.0]  b 0/5 / 0/5
+      case30   scr-bud-t2000      ft  st 69.8[44.9,76.5]    dm 17.0[10.0,21.0]  b 0/5 / 0/5
+      case30   scr-bud-t3000      ft  st 73.3[60.2,76.5]    dm 16.0[8.0,21.0]   b 0/5 / 0/5
+      case30   ftR3-bud-t500      ftu st 141.0[88.8,169.4]  dm 21.2[19.0,23.0]  b 0/5 / 0/5
+      case30   ftR3-bud-t1000     ftu st 135.3[30.6,259.2]  dm 24.2[22.0,27.0]  b 0/5 / 0/5
+      case30   ftR3-bud-t2000     ftu st 101.4[44.9,149.0]  dm 27.6[20.0,32.0]  b 0/5 / 0/5
+      case30   ftR3-bud-t3000     ftu st 116.1[44.9,149.0]  dm 31.4[24.0,38.0]  b 0/5 / 0/5
+      case30   ftR3nm-bud-t500    ftu st 71.0[70.4,73.5]    dm 14.2[11.0,21.0]  b 0/5 / 0/5
+      case30   ftR3nm-bud-t1000   ftu st 64.7[56.1,70.4]    dm 14.4[11.0,19.0]  b 0/5 / 0/5
+      case30   ftR3nm-bud-t2000   ftu st 61.8[24.5,73.5]    dm 20.0[12.0,25.0]  b 0/5 / 0/5
+      case30   ftR3nm-bud-t3000   ftu st 55.5[24.5,70.4]    dm 24.8[18.0,33.0]  b 0/5 / 0/5
+      case30   ftR6-bud-t500      ftu st 105.1[56.1,149.0]  dm 24.0[18.0,32.0]  b 0/5 / 0/5
+      case30   ftR6-bud-t1000     ftu st 126.9[56.1,234.7]  dm 25.8[24.0,30.0]  b 0/5 / 0/5
+      case30   ftR6-bud-t2000     ftu st 109.8[56.1,149.0]  dm 23.8[18.0,28.0]  b 0/5 / 0/5
+      case30   ftR6-bud-t3000     ftu st 118.0[56.1,169.4]  dm 31.0[25.0,35.0]  b 0/5 / 0/5
+      case30   scr-bud-t500       ftu st 235.9[208.2,258.2] dm 27.6[15.0,31.0]  b 0/5 / 0/5
+      case30   scr-bud-t1000      ftu st 172.7[88.8,314.3]  dm 19.4[14.0,26.0]  b 0/5 / 0/5
+      case30   scr-bud-t2000      ftu st 151.2[88.8,183.7]  dm 19.0[10.0,23.0]  b 0/5 / 0/5
+      case30   scr-bud-t3000      ftu st 221.4[162.2,343.9] dm 22.6[13.0,29.0]  b 0/5 / 0/5
+      case39   ftR3-bud-t500      ft  st 76.3[38.7,150.7]   dm 13.7[9.8,19.5]   b 0/5 / 0/5
+      case39   ftR3-bud-t1000     ft  st 58.1[46.7,66.7]    dm 11.7[8.5,13.4]   b 0/5 / 0/5
+      case39   ftR3-bud-t2000     ft  st 49.1[33.3,66.7]    dm 10.2[7.3,11.0]   b 0/5 / 0/5
+      case39   ftR3-bud-t3000     ft  st 43.2[28.0,65.3]    dm 10.0[7.3,11.0]   b 0/5 / 0/5
+      case39   ftR3nm-bud-t500    ft  st 71.5[40.0,94.7]    dm 12.2[9.8,15.9]   b 0/5 / 0/5
+      case39   ftR3nm-bud-t1000   ft  st 51.5[46.7,57.3]    dm 11.0[8.5,12.2]   b 0/5 / 0/5
+      case39   ftR3nm-bud-t2000   ft  st 52.5[40.0,62.7]    dm 10.7[7.3,14.6]   b 0/5 / 0/5
+      case39   ftR3nm-bud-t3000   ft  st 54.1[30.7,62.7]    dm 14.6[9.8,25.6]   b 0/5 / 0/5
+      case39   ftR6-bud-t500      ft  st 45.9[28.0,65.3]    dm 10.0[6.1,12.2]   b 0/5 / 0/5
+      case39   ftR6-bud-t1000     ft  st 48.5[26.7,70.7]    dm 9.8[8.5,11.0]    b 0/5 / 0/5
+      case39   ftR6-bud-t2000     ft  st 47.7[28.0,70.7]    dm 9.0[6.1,11.0]    b 0/5 / 0/5
+      case39   ftR6-bud-t3000     ft  st 46.1[28.0,62.7]    dm 9.5[7.3,11.0]    b 0/5 / 0/5
+      case39   scr-bud-t500       ft  st 108.0[46.7,173.3]  dm 18.8[13.4,29.3]  b 0/5 / 0/5
+      case39   scr-bud-t1000      ft  st 83.5[41.3,128.0]   dm 14.6[8.5,31.7]   b 0/5 / 0/5
+      case39   scr-bud-t2000      ft  st 92.0[40.0,169.3]   dm 13.4[7.3,32.9]   b 0/5 / 0/5
+      case39   scr-bud-t3000      ft  st 72.8[40.0,122.7]   dm 13.2[6.1,34.1]   b 0/5 / 0/5
+      case39   ftR3-bud-t500      ftu st 314.4[138.7,424.0] dm 40.7[31.7,46.3]  b 0/5 / 0/5
+      case39   ftR3-bud-t1000     ftu st 379.5[316.0,424.0] dm 43.2[37.8,48.8]  b 0/5 / 0/5
+      case39   ftR3-bud-t2000     ftu st 403.2[284.0,608.0] dm 45.6[41.5,54.9]  b 0/5 / 0/5
+      case39   ftR3-bud-t3000     ftu st 352.5[208.0,432.0] dm 50.5[43.9,62.2]  b 0/5 / 0/5
+      case39   ftR3nm-bud-t500    ftu st 201.1[82.7,285.3]  dm 22.0[17.1,31.7]  b 0/5 / 0/5
+      case39   ftR3nm-bud-t1000   ftu st 150.9[52.0,285.3]  dm 24.9[17.1,32.9]  b 0/5 / 0/5
+      case39   ftR3nm-bud-t2000   ftu st 156.0[54.7,285.3]  dm 26.8[18.3,36.6]  b 0/5 / 0/5
+      case39   ftR3nm-bud-t3000   ftu st 152.0[60.0,285.3]  dm 28.8[20.7,39.0]  b 0/5 / 0/5
+      case39   ftR6-bud-t500      ftu st 197.6[28.0,320.0]  dm 39.5[26.8,53.7]  b 0/5 / 0/5
+      case39   ftR6-bud-t1000     ftu st 219.5[38.7,416.0]  dm 46.3[34.1,52.4]  b 0/5 / 0/5
+      case39   ftR6-bud-t2000     ftu st 267.7[40.0,413.3]  dm 46.1[40.2,52.4]  b 0/5 / 0/5
+      case39   ftR6-bud-t3000     ftu st 308.5[44.0,573.3]  dm 49.5[45.1,56.1]  b 0/5 / 0/5
+      case39   scr-bud-t500       ftu st 263.2[101.3,520.0] dm 20.0[14.6,31.7]  b 0/5 / 0/5
+      case39   scr-bud-t1000      ftu st 291.5[42.7,628.0]  dm 17.3[11.0,31.7]  b 0/5 / 0/5
+      case39   scr-bud-t2000      ftu st 259.5[105.3,520.0] dm 20.2[9.8,35.4]   b 0/5 / 0/5
+      case39   scr-bud-t3000      ftu st 157.1[53.3,520.0]  dm 24.1[11.0,41.5]  b 0/5 / 0/5
+      case57   ftR3-bud-t500      ft  st 47.0[38.8,67.5]    dm 12.1[9.4,14.7]   b 0/5 / 0/5
+      case57   ftR3-bud-t1000     ft  st 44.2[38.8,47.4]    dm 9.6[7.6,12.9]    b 0/5 / 0/5
+      case57   ftR3-bud-t2000     ft  st 44.4[43.1,45.0]    dm 11.1[9.4,13.5]   b 0/5 / 0/5
+      case57   ftR3-bud-t3000     ft  st 43.6[41.6,45.0]    dm 9.9[9.4,10.6]    b 0/5 / 0/5
+      case57   ftR3nm-bud-t500    ft  st 81.1[66.5,92.3]    dm 21.4[14.7,34.7]  b 0/5 / 0/5
+      case57   ftR3nm-bud-t1000   ft  st 62.6[38.3,98.1]    dm 20.2[10.6,44.1]  b 0/5 / 0/5
+      case57   ftR3nm-bud-t2000   ft  st 56.5[44.5,75.1]    dm 13.9[11.2,17.6]  b 0/5 / 0/5
+      case57   ftR3nm-bud-t3000   ft  st 52.5[42.6,65.6]    dm 19.4[10.6,30.0]  b 0/5 / 0/5
+      case57   ftR6-bud-t500      ft  st 49.3[33.0,63.2]    dm 14.0[12.9,17.6]  b 0/5 / 0/5
+      case57   ftR6-bud-t1000     ft  st 46.4[37.8,54.1]    dm 10.0[8.2,11.8]   b 0/5 / 0/5
+      case57   ftR6-bud-t2000     ft  st 45.5[31.6,56.0]    dm 9.3[7.1,10.6]    b 0/5 / 0/5
+      case57   ftR6-bud-t3000     ft  st 47.0[32.1,55.5]    dm 9.1[5.9,14.7]    b 0/5 / 0/5
+      case57   scr-bud-t500       ft  st 131.2[115.8,153.1] dm 29.1[23.5,42.4]  b 0/5 / 0/5
+      case57   scr-bud-t1000      ft  st 91.5[58.4,134.9]   dm 21.4[17.6,27.6]  b 0/5 / 0/5
+      case57   scr-bud-t2000      ft  st 58.8[52.6,67.5]    dm 18.0[14.7,22.4]  b 0/5 / 0/5
+      case57   scr-bud-t3000      ft  st 53.9[43.1,65.6]    dm 16.4[12.4,22.9]  b 0/5 / 0/5
+      case57   ftR3-bud-t500      ftu st 282.4[263.6,298.1] dm 45.2[39.4,51.8]  b 0/5 / 0/5
+      case57   ftR3-bud-t1000     ftu st 289.9[278.9,298.1] dm 43.2[36.5,45.9]  b 0/5 / 0/5
+      case57   ftR3-bud-t2000     ftu st 286.6[278.9,298.1] dm 52.4[44.1,61.2]  b 0/5 / 0/5
+      case57   ftR3-bud-t3000     ftu st 288.7[278.9,298.1] dm 54.5[40.0,62.4]  b 0/5 / 0/5
+      case57   ftR3nm-bud-t500    ftu st 131.1[118.2,149.3] dm 25.3[18.8,34.7]  b 0/5 / 0/5
+      case57   ftR3nm-bud-t1000   ftu st 127.8[118.2,141.6] dm 28.9[19.4,44.1]  b 0/5 / 0/5
+      case57   ftR3nm-bud-t2000   ftu st 124.4[119.1,127.8] dm 28.1[21.8,35.9]  b 0/5 / 0/5
+      case57   ftR3nm-bud-t3000   ftu st 116.3[85.2,132.1]  dm 29.2[21.2,38.8]  b 0/5 / 0/5
+      case57   ftR6-bud-t500      ftu st 357.9[272.2,636.8] dm 45.3[42.4,49.4]  b 0/5 / 0/5
+      case57   ftR6-bud-t1000     ftu st 349.5[248.3,611.0] dm 45.8[33.5,54.1]  b 0/5 / 0/5
+      case57   ftR6-bud-t2000     ftu st 343.8[269.4,560.3] dm 50.8[44.7,56.5]  b 0/5 / 0/5
+      case57   ftR6-bud-t3000     ftu st 361.8[222.5,663.6] dm 49.1[38.8,59.4]  b 0/5 / 0/5
+      case57   scr-bud-t500       ftu st 397.0[77.5,636.8]  dm 33.6[25.3,45.9]  b 0/5 / 0/5
+      case57   scr-bud-t1000      ftu st 323.3[205.7,636.8] dm 24.1[18.8,31.8]  b 0/5 / 0/5
+      case57   scr-bud-t2000      ftu st 247.8[101.9,380.9] dm 33.8[27.6,42.9]  b 0/5 / 0/5
+      case57   scr-bud-t3000      ftu st 237.0[44.5,394.3]  dm 38.2[32.4,44.1]  b 0/5 / 0/5
+      case118  ftR3-bud-t500      ft  st 105.5[77.4,172.2]  dm 37.2[22.4,72.7]  b 0/5 / 0/5
+      case118  ftR3-bud-t1000     ft  st 99.2[79.8,163.4]   dm 42.2[25.7,59.1]  b 0/5 / 0/5
+      case118  ftR3-bud-t2000     ft  st 86.4[49.7,112.2]   dm 34.5[24.6,47.2]  b 0/5 / 0/5
+      case118  ftR3-bud-t3000     ft  st 79.7[50.0,136.8]   dm 39.0[32.0,47.2]  b 0/5 / 0/5
+      case118  ftR3nm-bud-t500    ft  st 127.7[94.7,164.7]  dm 43.9[26.9,86.6]  b 0/5 / 0/5
+      case118  ftR3nm-bud-t1000   ft  st 135.2[88.8,174.2]  dm 58.6[47.2,72.7]  b 0/5 / 0/5
+      case118  ftR3nm-bud-t2000   ft  st 114.7[82.9,167.4]  dm 38.5[29.3,47.2]  b 0/5 / 0/5
+      case118  ftR3nm-bud-t3000   ft  st 114.0[80.7,154.2]  dm 45.6[25.7,72.7]  b 0/5 / 0/5
+      case118  ftR6-bud-t500      ft  st 91.9[83.0,103.8]   dm 33.5[26.3,47.2]  b 0/5 / 0/5
+      case118  ftR6-bud-t1000     ft  st 78.2[75.5,80.4]    dm 34.0[23.0,47.2]  b 0/5 / 0/5
+      case118  ftR6-bud-t2000     ft  st 93.7[75.2,160.2]   dm 30.6[20.2,47.2]  b 0/5 / 0/5
+      case118  ftR6-bud-t3000     ft  st 86.0[65.5,119.8]   dm 41.1[29.5,66.8]  b 0/5 / 0/5
+      case118  scr-bud-t500       ft  st 199.1[83.6,262.7]  dm 56.7[36.9,84.7]  b 0/5 / 0/5
+      case118  scr-bud-t1000      ft  st 172.2[92.4,205.9]  dm 59.2[36.3,88.4]  b 0/5 / 0/5
+      case118  scr-bud-t2000      ft  st 160.5[114.6,200.5] dm 50.8[27.7,76.2]  b 0/5 / 0/5
+      case118  scr-bud-t3000      ft  st 137.4[116.3,149.8] dm 40.1[32.0,47.2]  b 0/5 / 0/5
+      case118  ftR3-bud-t500      ftu st 178.5[82.4,250.0]  dm 42.0[32.0,72.7]  b 0/5 / 0/5
+      case118  ftR3-bud-t1000     ftu st 152.8[80.2,260.0]  dm 47.2[32.0,59.1]  b 0/5 / 0/5
+      case118  ftR3-bud-t2000     ftu st 99.2[76.1,113.7]   dm 39.6[32.4,47.2]  b 0/5 / 0/5
+      case118  ftR3-bud-t3000     ftu st 161.8[78.8,275.0]  dm 40.2[34.0,47.2]  b 0/5 / 0/5
+      case118  ftR3nm-bud-t500    ftu st 213.2[203.4,231.4] dm 48.0[30.6,86.6]  b 0/5 / 0/5
+      case118  ftR3nm-bud-t1000   ftu st 223.1[203.7,260.0] dm 58.6[47.2,72.7]  b 0/5 / 0/5
+      case118  ftR3nm-bud-t2000   ftu st 187.2[122.6,217.4] dm 39.3[31.8,47.2]  b 0/5 / 0/5
+      case118  ftR3nm-bud-t3000   ftu st 161.5[80.4,217.1]  dm 47.3[25.9,71.1]  b 0/5 / 0/5
+      case118  ftR6-bud-t500      ftu st 191.5[88.1,260.4]  dm 38.2[32.0,47.2]  b 0/5 / 0/5
+      case118  ftR6-bud-t1000     ftu st 81.5[79.0,84.1]    dm 41.3[31.8,47.7]  b 0/5 / 0/5
+      case118  ftR6-bud-t2000     ftu st 102.7[75.3,196.6]  dm 39.1[33.8,47.2]  b 0/5 / 0/5
+      case118  ftR6-bud-t3000     ftu st 86.3[65.5,117.4]   dm 47.0[38.5,66.8]  b 0/5 / 0/5
+      case118  scr-bud-t500       ftu st 319.6[287.5,372.8] dm 59.1[40.1,84.7]  b 0/5 / 0/5
+      case118  scr-bud-t1000      ftu st 307.7[97.4,397.5]  dm 60.4[36.9,91.9]  b 0/5 / 0/5
+      case118  scr-bud-t2000      ftu st 208.8[156.2,245.4] dm 52.0[30.1,80.0]  b 0/5 / 0/5
+      case118  scr-bud-t3000      ftu st 194.8[133.7,231.4] dm 40.1[32.0,47.2]  b 0/5 / 0/5
+      case300  ftR3-bud-t500      ft  st 52.1[38.7,63.3]    dm 74.5[37.0,96.9]  b 0/5 / 0/5
+      case300  ftR3-bud-t1000     ft  st 61.9[39.8,109.7]   dm 79.2[57.4,93.5]  b 0/5 / 0/5
+      case300  ftR3-bud-t2000     ft  st 60.3[44.2,79.8]    dm 63.2[39.8,85.4]  b 0/5 / 0/5
+      case300  ftR3-bud-t3000     ft  st 46.0[13.1,65.7]    dm 81.5[57.4,95.6]  b 0/5 / 0/5
+      case300  ftR3nm-bud-t500    ft  st 74.5[53.6,92.2]    dm 74.5[36.4,94.6]  b 0/5 / 0/5
+      case300  ftR3nm-bud-t1000   ft  st 76.2[61.9,116.9]   dm 72.9[38.5,96.2]  b 0/5 / 0/5
+      case300  ftR3nm-bud-t2000   ft  st 65.3[51.2,79.4]    dm 79.9[42.9,96.2]  b 0/5 / 0/5
+      case300  ftR3nm-bud-t3000   ft  st 59.8[50.5,69.7]    dm 86.8[75.7,97.2]  b 0/5 / 0/5
+      case300  ftR6-bud-t500      ft  st 54.9[46.4,60.3]    dm 59.8[37.9,90.0]  b 0/5 / 0/5
+      case300  ftR6-bud-t1000     ft  st 54.1[48.3,62.6]    dm 89.3[85.4,95.6]  b 0/5 / 0/5
+      case300  ftR6-bud-t2000     ft  st 52.9[31.1,67.9]    dm 71.9[57.4,85.4]  b 0/5 / 0/5
+      case300  ftR6-bud-t3000     ft  st 46.5[32.0,63.3]    dm 83.4[75.7,90.0]  b 0/5 / 0/5
+      case300  scr-bud-t500       ft  st 136.7[96.4,178.0]  dm 68.3[57.4,75.7]  b 0/5 / 0/5
+      case300  scr-bud-t1000      ft  st 119.6[95.2,150.9]  dm 68.3[57.4,75.7]  b 0/5 / 0/5
+      case300  scr-bud-t2000      ft  st 91.9[65.0,144.6]   dm 82.8[69.5,96.6]  b 0/5 / 0/5
+      case300  scr-bud-t3000      ft  st 65.3[55.1,87.4]    dm 77.7[69.5,90.0]  b 0/5 / 0/5
+      case300  ftR3-bud-t500      ftu st 137.1[109.6,210.3] dm 75.3[41.0,96.9]  b 0/5 / 0/5
+      case300  ftR3-bud-t1000     ftu st 124.8[60.6,182.9]  dm 79.2[57.4,93.5]  b 0/5 / 0/5
+      case300  ftR3-bud-t2000     ftu st 128.1[39.8,185.2]  dm 65.4[38.9,85.4]  b 0/5 / 0/5
+      case300  ftR3-bud-t3000     ftu st 78.7[17.7,139.3]   dm 81.5[57.4,95.6]  b 0/5 / 0/5
+      case300  ftR3nm-bud-t500    ftu st 97.2[71.9,121.1]   dm 74.7[37.3,94.6]  b 0/5 / 0/5
+      case300  ftR3nm-bud-t1000   ftu st 99.4[78.4,132.7]   dm 73.8[41.1,96.4]  b 0/5 / 0/5
+      case300  ftR3nm-bud-t2000   ftu st 89.2[77.9,97.7]    dm 80.8[47.2,96.2]  b 0/5 / 0/5
+      case300  ftR3nm-bud-t3000   ftu st 109.2[98.7,117.4]  dm 86.8[75.7,97.2]  b 0/5 / 0/5
+      case300  ftR6-bud-t500      ftu st 94.9[61.3,111.7]   dm 65.8[47.6,90.0]  b 0/5 / 0/5
+      case300  ftR6-bud-t1000     ftu st 72.8[45.1,95.2]    dm 89.3[85.4,95.6]  b 0/5 / 0/5
+      case300  ftR6-bud-t2000     ftu st 89.6[63.3,113.4]   dm 71.9[57.4,85.4]  b 0/5 / 0/5
+      case300  ftR6-bud-t3000     ftu st 57.0[31.2,76.9]    dm 83.4[75.7,90.0]  b 0/5 / 0/5
+      case300  scr-bud-t500       ftu st 149.8[97.0,208.6]  dm 69.9[57.4,83.7]  b 0/5 / 0/5
+      case300  scr-bud-t1000      ftu st 224.9[191.3,252.3] dm 69.6[57.4,75.7]  b 0/5 / 0/5
+      case300  scr-bud-t2000      ftu st 145.6[99.8,218.1]  dm 82.8[69.5,96.6]  b 0/5 / 0/5
+      case300  scr-bud-t3000      ftu st 79.3[47.3,113.0]   dm 78.9[69.5,90.0]  b 0/5 / 0/5
+      karate   ftR3-bud-t500      ft  st 20.9[17.0,36.4]    dm 18.3[5.1,28.6]   b 0/5 / 0/5
+      karate   ftR3-bud-t1000     ft  st 20.9[17.0,36.4]    dm 20.8[14.0,29.9]  b 0/5 / 0/5
+      karate   ftR3-bud-t2000     ft  st 20.9[17.0,36.4]    dm 18.6[10.2,29.4]  b 0/5 / 0/5
+      karate   ftR3-bud-t3000     ft  st 20.9[17.0,36.4]    dm 17.5[6.6,32.2]   b 0/5 / 0/5
+      karate   ftR6-bud-t500      ft  st 14.1[13.3,15.2]    dm 17.0[14.8,21.6]  b 0/5 / 0/5
+      karate   ftR6-bud-t1000     ft  st 14.4[13.3,15.2]    dm 21.2[18.6,24.8]  b 0/5 / 0/5
+      karate   ftR6-bud-t2000     ft  st 14.5[13.3,15.2]    dm 18.4[16.1,21.2]  b 0/5 / 0/5
+      karate   ftR6-bud-t3000     ft  st 15.2[13.3,17.0]    dm 18.0[13.8,22.2]  b 0/5 / 0/5
+      karate   scr-bud-t500       ft  st 21.3[20.8,21.6]    dm 16.7[15.7,17.6]  b 0/5 / 0/5
+      karate   scr-bud-t1000      ft  st 20.7[20.1,21.0]    dm 17.0[16.5,17.6]  b 0/5 / 0/5
+      karate   scr-bud-t2000      ft  st 20.3[18.2,20.8]    dm 16.5[15.3,18.6]  b 0/5 / 0/5
+      karate   scr-bud-t3000      ft  st 16.7[15.2,20.8]    dm 16.1[15.3,16.9]  b 0/5 / 0/5
+      karate   ftR3-bud-t500      ftu st 20.9[17.0,36.4]    dm 18.3[5.1,28.6]   b 0/5 / 0/5
+      karate   ftR3-bud-t1000     ftu st 20.9[17.0,36.4]    dm 20.8[14.0,29.9]  b 0/5 / 0/5
+      karate   ftR3-bud-t2000     ftu st 20.9[17.0,36.4]    dm 18.6[10.2,29.4]  b 0/5 / 0/5
+      karate   ftR3-bud-t3000     ftu st 20.9[17.0,36.4]    dm 17.5[6.6,32.2]   b 0/5 / 0/5
+      karate   ftR6-bud-t500      ftu st 14.1[13.3,15.2]    dm 17.0[14.8,21.6]  b 0/5 / 0/5
+      karate   ftR6-bud-t1000     ftu st 14.4[13.3,15.2]    dm 21.2[18.6,24.8]  b 0/5 / 0/5
+      karate   ftR6-bud-t2000     ftu st 14.5[13.3,15.2]    dm 18.4[16.1,21.2]  b 0/5 / 0/5
+      karate   ftR6-bud-t3000     ftu st 15.2[13.3,17.0]    dm 18.0[13.8,22.2]  b 0/5 / 0/5
+      karate   scr-bud-t500       ftu st 21.3[20.8,21.6]    dm 16.7[15.7,17.6]  b 0/5 / 0/5
+      karate   scr-bud-t1000      ftu st 20.7[20.1,21.0]    dm 17.0[16.5,17.6]  b 0/5 / 0/5
+      karate   scr-bud-t2000      ftu st 20.3[18.2,20.8]    dm 16.5[15.3,18.6]  b 0/5 / 0/5
+      karate   scr-bud-t3000      ftu st 16.7[15.2,20.8]    dm 16.1[15.3,16.9]  b 0/5 / 0/5
+      lesmis   ftR3-bud-t500      ft  st 18.7[8.9,34.1]     dm 26.8[18.4,35.3]  b 0/5 / 0/5
+      lesmis   ftR3-bud-t1000     ft  st 24.4[7.2,66.4]     dm 24.8[18.9,30.5]  b 0/5 / 0/5
+      lesmis   ftR3-bud-t2000     ft  st 23.9[7.2,66.4]     dm 23.9[20.8,29.3]  b 0/5 / 0/5
+      lesmis   ftR3-bud-t3000     ft  st 33.2[5.8,66.4]     dm 25.5[20.7,31.1]  b 0/5 / 0/5
+      lesmis   ftR6-bud-t500      ft  st 10.8[7.9,13.8]     dm 21.0[17.2,24.1]  b 0/5 / 0/5
+      lesmis   ftR6-bud-t1000     ft  st 27.3[9.8,64.0]     dm 23.7[18.4,29.3]  b 0/5 / 0/5
+      lesmis   ftR6-bud-t2000     ft  st 43.4[6.4,66.4]     dm 27.0[23.1,33.9]  b 0/5 / 0/5
+      lesmis   ftR6-bud-t3000     ft  st 43.4[6.3,66.4]     dm 24.6[22.2,26.7]  b 0/5 / 0/5
+      lesmis   scr-bud-t500       ft  st 25.6[23.8,28.9]    dm 17.3[17.0,17.6]  b 0/5 / 0/5
+      lesmis   scr-bud-t1000      ft  st 16.7[16.5,17.1]    dm 17.1[16.8,17.3]  b 0/5 / 0/5
+      lesmis   scr-bud-t2000      ft  st 11.6[10.4,14.3]    dm 16.6[13.9,20.9]  b 0/5 / 0/5
+      lesmis   scr-bud-t3000      ft  st 10.7[10.6,10.8]    dm 15.4[12.0,16.8]  b 0/5 / 0/5
+      lesmis   ftR3-bud-t500      ftu st 18.7[8.9,34.1]     dm 26.8[18.4,35.3]  b 0/5 / 0/5
+      lesmis   ftR3-bud-t1000     ftu st 24.4[7.2,66.4]     dm 24.8[18.9,30.5]  b 0/5 / 0/5
+      lesmis   ftR3-bud-t2000     ftu st 23.9[7.2,66.4]     dm 23.9[20.8,29.3]  b 0/5 / 0/5
+      lesmis   ftR3-bud-t3000     ftu st 33.2[5.8,66.4]     dm 25.5[20.7,31.1]  b 0/5 / 0/5
+      lesmis   ftR6-bud-t500      ftu st 10.8[7.9,13.8]     dm 21.0[17.2,24.1]  b 0/5 / 0/5
+      lesmis   ftR6-bud-t1000     ftu st 27.3[9.8,64.0]     dm 23.7[18.4,29.3]  b 0/5 / 0/5
+      lesmis   ftR6-bud-t2000     ftu st 43.4[6.4,66.4]     dm 27.0[23.1,33.9]  b 0/5 / 0/5
+      lesmis   ftR6-bud-t3000     ftu st 43.4[6.3,66.4]     dm 24.6[22.2,26.7]  b 0/5 / 0/5
+      lesmis   scr-bud-t500       ftu st 25.6[23.8,28.9]    dm 17.3[17.0,17.6]  b 0/5 / 0/5
+      lesmis   scr-bud-t1000      ftu st 16.7[16.5,17.1]    dm 17.1[16.8,17.3]  b 0/5 / 0/5
+      lesmis   scr-bud-t2000      ftu st 11.6[10.4,14.3]    dm 16.6[13.9,20.9]  b 0/5 / 0/5
+      lesmis   scr-bud-t3000      ftu st 10.7[10.6,10.8]    dm 15.4[12.0,16.8]  b 0/5 / 0/5
+    prediction E2a: budgets on the front's range alone (no retraining) cut the worst stealth regret (range units, archive) of bigNF-bud and sparse-bud by at least a third on >= 3 of the 4 grids: case30 bigNF 69->49, case30 sparse 72->48, case39 bigNF 198->75, case39 sparse 205->97, case57 bigNF 209->109, case57 sparse 226->82, case118 bigNF 227->134, case118 sparse 229->152 -> HELD
+    prediction E2b: per-host fine-tuning with the range fix (ftR3, ftR6 at the last step, archive) brings the worst stealth regret below 10% of the front's PC range on >= 4/5 seeds on case30, case39, case57: case30 ftR3 0/5, case30 ftR6 0/5, case39 ftR3 0/5, case39 ftR6 0/5, case57 ftR3 0/5, case57 ftR6 0/5 -> NOT HELD
+    prediction E2c: the range fix matters: ftR3 (fix) has a lower worst stealth regret than ftR3nm (no fix, each evaluated on its training range) on >= 4/5 seeds on each of case30, case39, case57: case30 4/5, case39 5/5, case57 5/5 -> HELD
+    prediction E2d: on karate (sweep 23.0% stealth, certified) ftR3 or ftR6 beats the generous sweep both ways (paper units) on >= 3/5 seeds: ftR3 0/5 (st 20.9[16.0,40.1], dm 17.5[6.6,32.2]; sweep 23.0/4.0); ftR6 0/5 (st 14.3[12.5,16.0], dm 18.0[13.8,22.2]; sweep 23.0/4.0) -> NOT HELD
+    prediction E2e: per-host fine-tuning beats the PRACTICAL sweep (one answer per price) both ways (range units) on >= 4/5 seeds for at least one of ftR3/ftR6, on each of case30, case39, case57, case118: case30 best arm 0%, case39 best arm 0%, case57 best arm 0%, case118 best arm 0% -> NOT HELD
+    prediction E2f: sparsity, not grid topology: the round-6 sparse-bud archive's worst stealth regret (range units, budgets on [0, 1]) on the look-alikes is at least half of that on the matching grid, for >= 4 of 5 grid sizes: case30 72 vs look-alikes 37, case39 205 vs look-alikes 62, case57 226 vs look-alikes 88, case118 229 vs look-alikes 49, case300 93 vs look-alikes 24 -> NOT HELD
+
+=== Item 3: published neural MOCO solvers on the exact fronts (40 instances; anchored worst regret, % of range, averaged over instances)
+    problem method             uns recall | hv    | worst r1 | worst r2 | budget-avg r1/r2 | beats the exact sweep r1/r2
+    kp      oracle_ws                0.0%   | 0.973 |   18.5   |   20.1   |   4.4 /   4.6    | no / no
+    kp      EMNH_arch               27.9%   | 0.995 |   10.0   |    9.0   |   1.3 /   1.2    | yes / yes
+    kp      EMNH_sel                 6.2%   | 0.981 |   17.7   |   17.6   |   3.6 /   3.7    | yes / yes
+    kp      NHDE-P_sel              13.4%   | 0.985 |   15.5   |   13.3   |   2.9 /   2.8    | yes / yes
+    kp      PMOCO-published_arch    21.1%   | 0.978 |   17.4   |   14.2   |   3.4 /   3.0    | yes / yes
+    kp      PMOCO-published_greedy   6.3%   | 0.949 |   24.3   |   22.7   |   6.8 /   6.5    | no / no
+    kp      PMOCO-published_sel     10.6%   | 0.964 |   21.2   |   19.1   |   5.1 /   4.9    | no / yes
+    tsp     oracle_ws                0.0%   | 0.959 |   24.6   |   22.8   |   6.2 /   5.9    | no / no
+    tsp     EMNH_arch               26.2%   | 0.996 |   12.5   |   11.0   |   1.7 /   1.3    | yes / yes
+    tsp     EMNH_sel                 7.0%   | 0.967 |   22.7   |   23.4   |   5.5 /   5.3    | yes / no
+    tsp     NHDE-P_sel              30.3%   | 0.993 |   12.3   |   13.1   |   1.8 /   1.7    | yes / yes
+    tsp     PMOCO-published_arch    59.0%   | 0.995 |    8.2   |    7.0   |   1.0 /   0.9    | yes / yes
+    tsp     PMOCO-published_greedy  20.4%   | 0.978 |   16.0   |   15.4   |   3.3 /   3.1    | yes / yes
+    tsp     PMOCO-published_sel     29.2%   | 0.986 |   11.7   |   11.8   |   2.1 /   2.1    | yes / yes
+    prediction P3a: NHDE-P (its archive) beats the exact sweep's worst regret in both directions on both KP50 and TSP13: kp 15.5/13.3 vs 18.5/20.1, tsp 12.3/13.1 vs 24.6/22.8 -> HELD
+    prediction P3b: EMNH's returned set (weighted-sum selection) is no better than the exact sweep (worst r1 and r2 within 1 point or worse) on both problems: kp 17.7/17.6 vs 18.5/20.1, tsp 22.7/23.4 vs 24.6/22.8 -> NOT HELD
+    prediction P3c: unsupported recall: NHDE-P >= 10% and EMNH's returned set <= 5% on both problems: kp NHDE-P 13%, EMNH 6%, tsp NHDE-P 30%, EMNH 7% -> NOT HELD
+
+=== Diagnostics
+    per-host training: 130 logs, minutes per run 2.4[1.3,4.0]

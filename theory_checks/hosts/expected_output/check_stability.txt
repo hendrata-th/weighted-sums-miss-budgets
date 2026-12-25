@@ -1,0 +1,1 @@
+Lemma 53: 272 instances (L in [1,3], l in [0.2,1], (a)-(c) verified); ratio d_H(F(Y),Gamma) / bound: max 0.349, median 0.105

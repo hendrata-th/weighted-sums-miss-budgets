@@ -1,0 +1,15 @@
+Lemma 60 (share of the window) and the Numbers paragraph of Appendix E.2
+  m=2 t=0.77 D=[0.23, 0.23]: formula 0.12994  MC(def) 0.13018  W(t) 0.12994  bounds [0.11500, 0.30367]  ok True
+  m=3 t=0.77 D=[0.23, 0.23, 0.23]: formula 0.01504  MC(def) 0.01507  W(t) None  bounds [0.01176, 0.05748]  ok True
+  m=4 t=0.77 D=[0.23, 0.23, 0.23, 0.23]: formula 0.00165  MC(def) 0.00167  W(t) None  bounds [0.00114, 0.01033]  ok True
+  m=5 t=0.77 D=[0.23, 0.23, 0.23, 0.23, 0.23]: formula 0.00018  MC(def) 0.00018  W(t) None  bounds [0.00011, 0.00180]  ok True
+  m=2 t=0.77 D=[0.23, 0.4]: formula 0.16806  MC(def) 0.16838  W(t) 0.16806  bounds [0.13462, 0.58580]  ok True
+  m=3 t=0.5 D=[0.1, 0.3, 0.5]: formula 0.03815  MC(def) 0.03793  W(t) None  bounds [0.01704, 1.06481]  ok True
+  m=3 t=1.0 D=[0.05, 0.05, 0.05]: formula 0.00053  MC(def) 0.00051  W(t) None  bounds [0.00050, 0.00065]  ok True
+  c_m = [0.5, 0.22222, 0.09375, 0.0384] vs 1/2, 2/9, 3/32, 24/625 = [0.5, 0.2222222222222222, 0.09375, 0.0384]
+  bounds of Lemma 60 on 300 random geometries: 0 violations
+Lemma 59(1),(2) and Lemma 61: 17681 weights outside W, 17219 outside W*; violations {'L59_1': 0, 'L59_2': 0, 'L61_1': 0, 'L61_2': 0}
+Lemma 61, W* = the set of Lemma 59(3), on 2000 random cases: True
+Proposition 62: 14561 weights below w_lo, 14682 above w_hi; violations {'a_ws': 0, 'a_e1': 0, 'b_ws': 0, 'b_e2': 0}
+Lemma 53: 7 instances with (a)-(c) verified, L=1.6, l=0.4; largest d_H(F(Y),Gamma) / bound = 0.115
+Lemma 18 (extreme points only): 47792 stealth and 43247 damage budget/anchor pairs in range; largest regret / bound = 0.165 (stealth), 0.074 (damage)

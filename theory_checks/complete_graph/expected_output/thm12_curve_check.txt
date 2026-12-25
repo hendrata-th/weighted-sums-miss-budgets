@@ -1,0 +1,4 @@
+60 Pareto points vs continuum curve: max |diff| 0.0096  N*max|diff| 0.58
+150 Pareto points vs continuum curve: max |diff| 0.0043  N*max|diff| 0.64
+300 Pareto points vs continuum curve: max |diff| 0.0022  N*max|diff| 0.67
+600 Pareto points vs continuum curve: max |diff| 0.0012  N*max|diff| 0.7

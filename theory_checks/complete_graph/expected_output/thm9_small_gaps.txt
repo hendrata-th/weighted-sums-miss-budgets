@@ -1,0 +1,6 @@
+8 M 28 supported PCs [0, 1, 2, 3, 4, 7, 12, 13, 16, 21, 28] | largest gap (7, 21, 28) B3->B2 (7, 12) | 2nd largest (5, 16, 21)
+9 M 36 supported PCs [0, 1, 2, 3, 4, 6, 9, 16, 18, 22, 28, 36] | largest gap (8, 28, 36) B3->B2 (9, 16) | 2nd largest (7, 9, 16)
+10 M 45 supported PCs [0, 1, 2, 3, 4, 5, 8, 9, 12, 20, 21, 24, 29, 36, 45] | largest gap (9, 36, 45) B3->B2 (12, 20) | 2nd largest (8, 12, 20)
+11 M 55 supported PCs [0, 1, 2, 3, 4, 5, 7, 10, 15, 25, 27, 31, 37, 45, 55] | largest gap (10, 45, 55) B3->B2 (15, 25) | 2nd largest (10, 15, 25)
+12 M 66 supported PCs [0, 1, 2, 3, 4, 5, 6, 9, 12, 18, 30, 31, 34, 39, 46, 55, 66] | largest gap (12, 18, 30) B3->B2 (18, 30) | 2nd largest (11, 55, 66)
+13 M 78 supported PCs [0, 1, 2, 3, 4, 5, 6, 8, 11, 12, 15, 22, 36, 38, 42, 48, 56, 66, 78] | largest gap (14, 22, 36) B3->B2 (22, 36) | 2nd largest (12, 66, 78)

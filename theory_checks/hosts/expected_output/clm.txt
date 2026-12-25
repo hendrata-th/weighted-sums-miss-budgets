@@ -1,0 +1,11 @@
+checks passed (m-type DP = 2-type DP; equal weights = K_N)
+m=3 n=60 gamma=0.00 hmax/hmin=1.00 pareto 703 uns 87.3% ext 15 generous st 16.9 dm 18.7 practical st 50.8 dm 23.8 HV 3.93% (15s)
+   worst st at budget 0.455 Smax: opt [(6, 15, 0), (7, 2, 11), (7, 3, 9)] sweep [(10, 10, 10), (10, 10, 10)]
+m=3 n=60 gamma=0.10 hmax/hmin=1.17 pareto 754 uns 85.0% ext 80 generous st 11.8 dm 13.1 practical st 11.8 dm 13.1 HV 1.81% (16s)
+   worst st at budget 0.381 Smax: opt [(20, 9, 0), (0, 11, 11), (0, 0, 8), (0, 0, 1)] sweep [(20, 12, 0), (0, 8, 20)]
+m=3 n=60 gamma=0.25 hmax/hmin=1.50 pareto 895 uns 86.5% ext 77 generous st 1.9 dm 5.3 practical st 5.6 dm 13.7 HV 0.49% (16s)
+   worst st at budget 0.319 Smax: opt [(20, 13, 0), (0, 7, 10), (0, 0, 8), (0, 0, 1)] sweep [(20, 14, 0), (0, 6, 10), (0, 0, 10)]
+m=3 n=60 gamma=0.50 hmax/hmin=2.24 pareto 1043 uns 89.8% ext 62 generous st 2.5 dm 7.9 practical st 5.6 dm 18.7 HV 0.58% (15s)
+   worst st at budget 0.333 Smax: opt [(20, 10, 0), (0, 6, 0), (0, 4, 0), (0, 0, 1)] sweep [(20, 11, 0), (0, 9, 0), (0, 0, 1), (0, 0, 1)]
+m=3 n=60 gamma=1.00 hmax/hmin=5.00 pareto 1294 uns 93.8% ext 54 generous st 2.8 dm 12.5 practical st 5.6 dm 25.6 HV 0.38% (15s)
+   worst st at budget 0.020 Smax: opt [(20, 20, 11), (0, 0, 2), (0, 0, 1), (0, 0, 1)] sweep [(20, 20, 12), (0, 0, 1), (0, 0, 1), (0, 0, 1)]

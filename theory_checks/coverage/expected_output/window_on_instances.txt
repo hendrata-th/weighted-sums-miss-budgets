@@ -1,0 +1,7 @@
+Window of Lemma 20(2) seen from the origin, raw objective values; means over instances
+  knapsack n = 50 : window 0.128 (min 0.061, max 0.202) -> about 13 of 101 uniform conditions, 26 of 201; grid weights inside: 12.8 of 101, 25.6 of 201
+  knapsack n = 100: window 0.123 (min 0.088, max 0.194) -> about 12 of 101 uniform conditions, 25 of 201; grid weights inside: 12.4 of 101, 24.6 of 201
+  knapsack n = 200: window 0.142 (min 0.099, max 0.182) -> about 14 of 101 uniform conditions, 28 of 201; grid weights inside: 14.2 of 101, 28.3 of 201
+  TSP n = 13      : window 0.338 (min 0.229, max 0.412) -> about 34 of 101 uniform conditions, 68 of 201; grid weights inside: 33.8 of 101, 67.6 of 201
+Knapsack n = 50, share of PMOCO's 101 preferences inside the window (ideal = the LP bounds U):
+  origin, raw: 12.6%; origin, rescaled: 12.7%; ideal, raw: 95.6%; ideal, rescaled: 95.6%

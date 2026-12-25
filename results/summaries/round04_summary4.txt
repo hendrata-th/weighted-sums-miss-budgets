@@ -1,0 +1,380 @@
+
+=== Item 1: PMOCO on its own KP50 benchmark (40 instances, exact fronts). sc = from scratch, ftL = long fine-tune, ft = round-3 15k fine-tune, orig = published model
+    oracle ws : anchored worst r1 18.5, r2 20.1, hv 0.973
+    oracle ext: anchored worst r1 18.5, r2 20.1, hv 0.973, sup recall 100%
+    group                     view    uns recall    | hv    | anc worst r1      | anc worst r2      | fails r1/r2 | beat ws r1/r2/both | beat ext both
+    bud-ft-t15000             greedy  7.8[7.2,8.2]  | 0.949 | 28.1[25.3,35.8]   | 20.9[20.2,22.7]   |   158/23    | 0/5 0/5 0/5        | 0/5
+    bud-ft-t15000             sel     12.5[11.1,13.3] | 0.966 | 23.5[21.4,30.0]   | 16.8[16.0,18.6]   |   110/12    | 0/5 5/5 0/5        | 0/5
+    bud-ft-t15000             arch    23.1[19.9,26.3] | 0.976 | 20.0[14.5,29.2]   | 14.5[13.1,15.8]   |   108/11    | 2/5 5/5 2/5        | 2/5
+    bud-ftL-t15000            greedy  7.8[7.3,8.2]  | 0.947 | 29.1[25.7,35.8]   | 21.2[20.3,22.7]   |   163/23    | 0/3 0/3 0/3        | 0/3
+    bud-ftL-t15000            sel     12.0[11.4,12.4] | 0.963 | 24.7[21.8,30.3]   | 17.2[16.5,18.0]   |   122/12    | 0/3 3/3 0/3        | 0/3
+    bud-ftL-t15000            arch    23.4[19.7,27.3] | 0.975 | 21.1[14.7,29.5]   | 14.3[13.3,15.6]   |   118/10    | 1/3 3/3 1/3        | 1/3
+    bud-ftL-t30000            greedy  9.0[8.5,9.6]  | 0.958 | 24.0[22.6,25.4]   | 20.3[19.6,21.1]   |    90/22    | 0/3 1/3 0/3        | 0/3
+    bud-ftL-t30000            sel     13.5[13.2,13.8] | 0.970 | 22.2[22.0,22.4]   | 16.5[16.2,16.8]   |    61/14    | 0/3 3/3 0/3        | 0/3
+    bud-ftL-t30000            arch    23.6[23.0,24.4] | 0.981 | 16.1[15.0,17.6]   | 13.9[13.1,14.6]   |    53/14    | 3/3 3/3 3/3        | 3/3
+    bud-ftL-t60000            greedy  7.9[7.4,8.6]  | 0.948 | 27.0[23.3,32.6]   | 21.2[20.7,21.7]   |   134/25    | 0/3 0/3 0/3        | 0/3
+    bud-ftL-t60000            sel     12.4[10.7,13.4] | 0.963 | 25.2[21.9,31.2]   | 16.5[15.4,17.5]   |   107/6     | 0/3 3/3 0/3        | 0/3
+    bud-ftL-t60000            arch    22.8[18.9,27.1] | 0.973 | 20.0[14.8,29.2]   | 14.0[12.7,15.0]   |   103/6     | 2/3 3/3 2/3        | 2/3
+    bud-sc-t40000             greedy  8.1[7.3,8.7]  | 0.953 | 25.7[24.4,26.9]   | 20.5[19.1,21.6]   |   113/23    | 0/3 1/3 0/3        | 0/3
+    bud-sc-t40000             sel     12.7[11.9,13.8] | 0.970 | 21.3[20.6,22.4]   | 16.9[16.4,17.7]   |    55/14    | 0/3 3/3 0/3        | 0/3
+    bud-sc-t40000             arch    25.6[24.9,26.6] | 0.982 | 16.6[15.5,17.7]   | 13.8[13.0,14.7]   |    53/11    | 3/3 3/3 3/3        | 3/3
+    bud-sc-t80000             greedy  8.4[8.0,8.9]  | 0.950 | 26.4[24.8,28.9]   | 20.9[20.7,21.4]   |   120/21    | 0/3 0/3 0/3        | 0/3
+    bud-sc-t80000             sel     12.1[11.9,12.2] | 0.967 | 21.0[18.1,24.3]   | 17.8[17.4,18.6]   |    65/13    | 1/3 3/3 1/3        | 1/3
+    bud-sc-t80000             arch    24.2[22.7,27.1] | 0.980 | 16.8[13.0,20.1]   | 13.8[13.3,14.4]   |    64/10    | 2/3 3/3 2/3        | 2/3
+    bud-sc-t160000            greedy  8.3[8.1,8.7]  | 0.953 | 24.5[23.6,25.4]   | 20.8[20.3,21.8]   |    71/21    | 0/3 0/3 0/3        | 0/3
+    bud-sc-t160000            sel     12.7[12.2,13.6] | 0.969 | 21.0[20.5,21.4]   | 17.0[15.7,18.1]   |    36/10    | 0/3 3/3 0/3        | 0/3
+    bud-sc-t160000            arch    22.2[20.6,24.4] | 0.979 | 16.2[15.0,17.6]   | 14.7[13.7,16.3]   |    32/9     | 3/3 3/3 3/3        | 3/3
+    orig                      greedy  6.3[6.3,6.3]  | 0.949 | 24.3[24.3,24.3]   | 22.7[22.7,22.7]   |    87/18    | 0/1 0/1 0/1        | 0/1
+    orig                      sel     10.6[10.6,10.6] | 0.964 | 21.2[21.2,21.2]   | 19.1[19.1,19.1]   |    37/2     | 0/1 1/1 0/1        | 0/1
+    orig                      arch    21.1[21.1,21.1] | 0.978 | 17.4[17.4,17.4]   | 14.2[14.2,14.2]   |    37/2     | 1/1 1/1 1/1        | 1/1
+    pen-ft-t15000             greedy  8.3[7.8,9.0]  | 0.954 | 25.6[24.4,27.6]   | 20.6[19.8,21.4]   |   113/26    | 0/5 2/5 0/5        | 0/5
+    pen-ft-t15000             sel     12.4[11.4,13.4] | 0.968 | 22.0[20.9,24.5]   | 16.9[16.4,17.2]   |    57/17    | 0/5 5/5 0/5        | 0/5
+    pen-ft-t15000             arch    24.1[20.5,27.8] | 0.980 | 17.2[16.2,17.7]   | 14.1[13.5,14.5]   |    54/16    | 5/5 5/5 5/5        | 5/5
+    pen-ftL-t15000            greedy  8.1[7.8,8.8]  | 0.954 | 26.2[25.3,27.6]   | 20.3[19.8,21.1]   |   107/26    | 0/3 2/3 0/3        | 0/3
+    pen-ftL-t15000            sel     11.7[11.5,12.2] | 0.968 | 22.6[20.9,24.1]   | 16.4[16.0,17.0]   |    56/16    | 0/3 3/3 0/3        | 0/3
+    pen-ftL-t15000            arch    23.8[21.2,27.3] | 0.980 | 16.9[15.8,17.9]   | 13.9[12.4,15.1]   |    51/15    | 3/3 3/3 3/3        | 3/3
+    pen-ftL-t30000            greedy  8.4[8.0,9.2]  | 0.957 | 24.6[23.5,25.3]   | 20.5[19.7,21.2]   |    70/23    | 0/3 1/3 0/3        | 0/3
+    pen-ftL-t30000            sel     12.9[12.4,13.3] | 0.971 | 20.5[19.4,22.4]   | 16.4[15.9,16.7]   |    31/12    | 0/3 3/3 0/3        | 0/3
+    pen-ftL-t30000            arch    24.2[23.3,25.1] | 0.982 | 15.2[14.2,15.9]   | 13.6[13.3,13.7]   |    29/10    | 3/3 3/3 3/3        | 3/3
+    pen-ftL-t60000            greedy  8.3[8.0,8.5]  | 0.947 | 27.0[24.2,31.7]   | 20.9[19.8,22.3]   |   104/26    | 0/3 1/3 0/3        | 0/3
+    pen-ftL-t60000            sel     12.6[12.3,13.1] | 0.965 | 23.0[20.9,25.7]   | 16.6[16.2,17.0]   |    59/14    | 0/3 3/3 0/3        | 0/3
+    pen-ftL-t60000            arch    24.1[22.4,26.2] | 0.976 | 16.8[13.5,21.4]   | 13.9[12.5,15.3]   |    54/14    | 2/3 3/3 2/3        | 2/3
+    pen-sc-t40000             greedy  7.5[5.3,8.6]  | 0.941 | 30.3[24.7,39.8]   | 22.5[20.3,26.0]   |   202/23    | 0/3 0/3 0/3        | 0/3
+    pen-sc-t40000             sel     12.2[10.6,13.3] | 0.964 | 23.7[21.8,27.4]   | 17.0[16.0,18.9]   |   109/12    | 0/3 3/3 0/3        | 0/3
+    pen-sc-t40000             arch    23.0[21.2,24.4] | 0.976 | 19.6[17.8,23.3]   | 14.4[13.6,15.0]   |   105/11    | 2/3 3/3 2/3        | 2/3
+    pen-sc-t80000             greedy  7.6[6.3,8.8]  | 0.947 | 28.6[25.9,30.7]   | 21.0[19.7,22.7]   |   118/24    | 0/3 1/3 0/3        | 0/3
+    pen-sc-t80000             sel     12.0[11.1,13.3] | 0.963 | 24.3[23.0,26.3]   | 16.7[15.8,17.4]   |    82/14    | 0/3 3/3 0/3        | 0/3
+    pen-sc-t80000             arch    23.0[19.2,28.7] | 0.977 | 19.3[16.2,23.0]   | 14.0[12.8,15.1]   |    76/14    | 1/3 3/3 1/3        | 1/3
+    pen-sc-t160000            greedy  8.0[7.7,8.3]  | 0.953 | 27.1[24.6,28.7]   | 20.3[20.0,20.9]   |   140/17    | 0/3 2/3 0/3        | 0/3
+    pen-sc-t160000            sel     12.1[10.9,12.7] | 0.966 | 23.6[21.0,25.4]   | 16.4[15.7,17.1]   |    98/8     | 0/3 3/3 0/3        | 0/3
+    pen-sc-t160000            arch    23.4[20.5,25.0] | 0.979 | 19.4[14.7,22.3]   | 13.5[12.8,14.0]   |    97/8     | 1/3 3/3 1/3        | 1/3
+    tch-ft-t15000             greedy  7.3[6.9,7.8]  | 0.952 | 24.2[22.9,25.3]   | 22.6[22.1,23.1]   |    31/20    | 0/5 0/5 0/5        | 0/5
+    tch-ft-t15000             sel     10.0[8.8,11.3] | 0.966 | 18.9[17.2,20.7]   | 18.8[18.2,19.8]   |    17/12    | 2/5 5/5 2/5        | 2/5
+    tch-ft-t15000             arch    22.1[20.2,23.5] | 0.982 | 15.1[13.9,16.2]   | 14.0[13.7,14.2]   |    17/12    | 5/5 5/5 5/5        | 5/5
+    tch-sc-t40000             greedy  7.5[6.9,8.5]  | 0.954 | 23.6[23.2,24.2]   | 23.1[21.9,23.8]   |    31/22    | 0/3 0/3 0/3        | 0/3
+    tch-sc-t40000             sel     10.0[9.6,10.3] | 0.965 | 20.0[19.3,20.3]   | 20.1[19.1,21.3]   |    21/13    | 0/3 2/3 0/3        | 0/3
+    tch-sc-t40000             arch    20.0[18.7,22.4] | 0.980 | 15.8[14.5,17.2]   | 15.4[15.0,15.7]   |    21/12    | 3/3 3/3 3/3        | 3/3
+    tch-sc-t80000             greedy  7.6[7.1,8.2]  | 0.956 | 21.7[20.8,22.5]   | 21.8[21.8,21.9]   |    31/23    | 0/3 0/3 0/3        | 0/3
+    tch-sc-t80000             sel     10.2[10.0,10.4] | 0.967 | 18.5[17.7,18.9]   | 19.0[18.7,19.2]   |    23/13    | 1/3 3/3 1/3        | 1/3
+    tch-sc-t80000             arch    21.2[20.3,22.5] | 0.982 | 14.6[13.8,15.7]   | 14.3[13.6,14.7]   |    23/13    | 3/3 3/3 3/3        | 3/3
+    tch-sc-t160000            greedy  8.2[8.0,8.4]  | 0.957 | 23.1[22.5,24.1]   | 21.2[19.5,22.7]   |    31/17    | 0/3 1/3 0/3        | 0/3
+    tch-sc-t160000            sel     11.1[10.2,12.0] | 0.971 | 18.0[16.9,18.9]   | 17.6[16.5,19.3]   |    21/5     | 2/3 3/3 2/3        | 2/3
+    tch-sc-t160000            arch    22.2[19.7,24.6] | 0.983 | 14.7[14.0,15.8]   | 13.8[12.7,15.2]   |    21/5     | 3/3 3/3 3/3        | 3/3
+    tchI-ft-t15000            greedy  11.7[10.8,12.7] | 0.970 | 19.6[19.3,20.2]   | 19.1[17.7,21.2]   |    49/60    | 0/5 4/5 0/5        | 0/5
+    tchI-ft-t15000            sel     20.9[18.7,22.4] | 0.983 | 15.1[14.4,15.8]   | 15.2[13.2,17.2]   |    30/33    | 5/5 5/5 5/5        | 5/5
+    tchI-ft-t15000            arch    28.7[26.7,32.2] | 0.987 | 13.4[12.8,14.4]   | 13.7[11.4,16.5]   |    28/31    | 5/5 5/5 5/5        | 5/5
+    tchI-sc-t40000            greedy  13.8[13.4,14.3] | 0.973 | 18.5[17.2,19.2]   | 18.8[18.1,19.4]   |    58/64    | 1/3 3/3 1/3        | 1/3
+    tchI-sc-t40000            sel     23.2[22.2,23.8] | 0.985 | 14.5[13.6,15.6]   | 14.8[14.4,15.2]   |    35/39    | 3/3 3/3 3/3        | 3/3
+    tchI-sc-t40000            arch    30.8[28.7,32.1] | 0.988 | 13.3[12.1,14.4]   | 13.1[12.1,14.1]   |    35/39    | 3/3 3/3 3/3        | 3/3
+    tchI-sc-t80000            greedy  15.0[14.0,16.2] | 0.976 | 17.8[17.6,18.0]   | 17.8[17.2,18.5]   |    49/45    | 3/3 3/3 3/3        | 3/3
+    tchI-sc-t80000            sel     24.3[23.8,25.1] | 0.985 | 14.3[13.2,15.4]   | 14.5[14.2,14.9]   |    27/25    | 3/3 3/3 3/3        | 3/3
+    tchI-sc-t80000            arch    31.8[31.0,32.2] | 0.988 | 13.0[12.1,13.5]   | 13.3[12.8,14.0]   |    25/25    | 3/3 3/3 3/3        | 3/3
+    tchI-sc-t160000           greedy  15.9[15.4,16.5] | 0.978 | 16.8[15.9,18.4]   | 17.2[16.7,17.5]   |    33/24    | 3/3 3/3 3/3        | 3/3
+    tchI-sc-t160000           sel     24.7[24.2,25.5] | 0.987 | 13.0[12.5,13.2]   | 13.8[13.5,13.9]   |    20/12    | 3/3 3/3 3/3        | 3/3
+    tchI-sc-t160000           arch    32.1[31.2,32.7] | 0.990 | 11.7[11.5,11.8]   | 12.2[12.0,12.3]   |    16/10    | 3/3 3/3 3/3        | 3/3
+    prediction 1 (bud-sc, t160000, sel): beats the ws sweep in both directions on every seed: 0/3; failures 46 vs tch-sc control 26 -> NOT HELD
+    prediction 1 (pen-sc, t160000, sel): beats the ws sweep in both directions on every seed: 0/3; failures 106 vs tch-sc control 26 -> NOT HELD
+    prediction 1 (bud-ftL, t60000, sel): beats the ws sweep in both directions on every seed: 0/3 -> NOT HELD
+    prediction 1 (pen-ftL, t60000, sel): beats the ws sweep in both directions on every seed: 0/3 -> NOT HELD
+    long fine-tune, bud: budget failures (r1+r2, summed over 40 instances x 101 budgets, seed mean) by step: round-3 ft t15000: 121, t15000: 134, t30000: 75, t60000: 113
+    long fine-tune, pen: budget failures (r1+r2, summed over 40 instances x 101 budgets, seed mean) by step: round-3 ft t15000: 74, t15000: 72, t30000: 43, t60000: 73
+    training distinct-outcome fraction (last 500 steps): bud-ftL-t15000 0.033, bud-ftL-t30000 0.035, bud-ftL-t60000 0.046, bud-sc-t40000 0.046, bud-sc-t80000 0.039, bud-sc-t160000 0.040, pen-ftL-t15000 0.045, pen-ftL-t30000 0.030, pen-ftL-t60000 0.034, pen-sc-t40000 0.061, pen-sc-t80000 0.030, pen-sc-t160000 0.037, tch-sc-t40000 0.047, tch-sc-t80000 0.036, tch-sc-t160000 0.041, tchI-sc-t40000 0.060, tchI-sc-t80000 0.055, tchI-sc-t160000 0.053
+
+=== Item 2: OUR knapsack model, trained on PMOCO's instance law, on PMOCO's 40 KP50 instances (same protocol and oracle as item 1)
+    oracle ws : anchored worst r1 18.5, r2 20.1, hv 0.973
+    oracle ext: anchored worst r1 18.5, r2 20.1, hv 0.973, sup recall 100%
+    group                     view    uns recall    | hv    | anc worst r1      | anc worst r2      | fails r1/r2 | beat ws r1/r2/both | beat ext both
+    pm-bud-t3000              greedy  2.8[2.1,3.6]  | 0.943 | 31.9[27.7,37.2]   | 24.3[23.5,25.1]   |   198/31    | 0/5 0/5 0/5        | 0/5
+    pm-bud-t3000              sel     7.2[5.6,8.7]  | 0.972 | 24.0[22.8,26.8]   | 15.5[14.7,16.5]   |   111/1     | 0/5 5/5 0/5        | 0/5
+    pm-bud-t3000              arch    19.6[18.5,20.4] | 0.984 | 18.8[14.8,25.3]   | 10.9[10.0,11.4]   |   109/1     | 2/5 5/5 2/5        | 2/5
+    pm-bud-t15000             greedy  3.1[2.8,3.4]  | 0.959 | 25.9[25.0,28.2]   | 21.4[20.7,22.2]   |    73/28    | 0/5 0/5 0/5        | 0/5
+    pm-bud-t15000             sel     6.7[6.0,7.5]  | 0.974 | 22.9[20.6,24.8]   | 14.9[14.0,15.7]   |    33/3     | 0/5 5/5 0/5        | 0/5
+    pm-bud-t15000             arch    17.9[15.4,19.7] | 0.987 | 14.7[13.6,17.0]   | 11.5[10.4,12.5]   |    28/2     | 5/5 5/5 5/5        | 5/5
+    pm-pen-t3000              greedy  2.7[2.4,3.0]  | 0.946 | 30.8[26.6,34.5]   | 24.5[22.4,25.8]   |   175/35    | 0/5 0/5 0/5        | 0/5
+    pm-pen-t3000              sel     6.8[6.1,7.6]  | 0.974 | 23.2[22.5,24.2]   | 15.2[14.1,16.0]   |    88/2     | 0/5 5/5 0/5        | 0/5
+    pm-pen-t3000              arch    19.8[17.6,23.7] | 0.986 | 16.8[12.4,22.0]   | 11.5[10.7,12.5]   |    86/2     | 3/5 5/5 3/5        | 3/5
+    pm-pen-t15000             greedy  3.2[3.0,3.5]  | 0.958 | 26.6[24.4,29.2]   | 21.8[20.8,22.5]   |   107/29    | 0/5 0/5 0/5        | 0/5
+    pm-pen-t15000             sel     7.2[6.1,8.0]  | 0.976 | 22.8[21.4,24.2]   | 14.7[13.4,16.4]   |    52/1     | 0/5 5/5 0/5        | 0/5
+    pm-pen-t15000             arch    19.0[15.1,22.4] | 0.987 | 16.0[13.4,18.5]   | 11.3[9.3,13.3]    |    48/1     | 5/5 5/5 5/5        | 5/5
+    pm-tchI-t3000             greedy  4.1[3.5,4.6]  | 0.967 | 22.4[21.1,23.4]   | 21.8[20.1,23.6]   |    52/85    | 0/5 1/5 0/5        | 0/5
+    pm-tchI-t3000             sel     14.6[12.7,17.0] | 0.989 | 13.2[12.8,13.6]   | 13.4[11.8,14.7]   |    19/39    | 5/5 5/5 5/5        | 5/5
+    pm-tchI-t3000             arch    26.5[23.8,30.6] | 0.993 | 9.6[8.7,10.4]     | 11.0[9.5,12.8]    |    14/37    | 5/5 5/5 5/5        | 5/5
+    pm-tchI-t15000            greedy  5.7[5.3,6.0]  | 0.976 | 20.5[19.2,21.4]   | 19.1[18.6,19.8]   |    46/35    | 0/5 5/5 0/5        | 0/5
+    pm-tchI-t15000            sel     16.2[14.6,17.8] | 0.990 | 13.2[12.2,13.8]   | 12.6[11.6,13.8]   |    14/8     | 5/5 5/5 5/5        | 5/5
+    pm-tchI-t15000            arch    29.0[26.0,31.6] | 0.994 | 10.1[9.5,11.1]    | 9.9[9.1,10.9]     |    10/6     | 5/5 5/5 5/5        | 5/5
+    pm-ws-t3000               greedy  3.4[2.9,4.0]  | 0.960 | 24.4[24.2,24.7]   | 23.6[23.0,24.2]   |    56/48    | 0/5 0/5 0/5        | 0/5
+    pm-ws-t3000               sel     5.6[5.1,5.9]  | 0.977 | 19.0[18.1,19.7]   | 18.6[18.2,18.9]   |    14/8     | 1/5 5/5 1/5        | 1/5
+    pm-ws-t3000               arch    21.4[18.8,23.5] | 0.991 | 11.6[10.2,12.9]   | 11.4[10.7,11.9]   |    12/7     | 5/5 5/5 5/5        | 5/5
+    pm-ws-t15000              greedy  3.3[3.0,3.9]  | 0.962 | 24.9[23.9,25.5]   | 22.4[21.4,22.9]   |    53/38    | 0/5 0/5 0/5        | 0/5
+    pm-ws-t15000              sel     6.5[5.8,7.1]  | 0.975 | 19.2[18.3,19.8]   | 18.5[17.5,19.0]   |    21/8     | 1/5 5/5 1/5        | 1/5
+    pm-ws-t15000              arch    16.7[15.8,17.7] | 0.985 | 15.3[14.4,16.1]   | 13.5[12.3,14.1]   |    20/8     | 5/5 5/5 5/5        | 5/5
+    vs PMOCO tchI-ft-t15000 (sel, seed mean: r1 15.1, r2 15.2, uns 21%, hv 0.983):
+      pm-bud-t15000 sel beats it in both directions on 0/5 seeds   prediction 2 (>= 4/5): NOT HELD
+      pm-pen-t15000 sel beats it in both directions on 0/5 seeds   prediction 2 (>= 4/5): NOT HELD
+      pm-tchI-t15000 sel beats it in both directions on 5/5 seeds
+      pm-ws-t15000 sel beats it in both directions on 0/5 seeds
+    vs PMOCO tchI-sc-t160000 (sel, seed mean: r1 13.0, r2 13.8, uns 25%, hv 0.987):
+      pm-bud-t15000 sel beats it in both directions on 0/5 seeds
+      pm-pen-t15000 sel beats it in both directions on 0/5 seeds
+      pm-tchI-t15000 sel beats it in both directions on 2/5 seeds
+      pm-ws-t15000 sel beats it in both directions on 0/5 seeds
+    vs PMOCO orig (sel, seed mean: r1 21.2, r2 19.1, uns 11%, hv 0.964):
+      pm-bud-t15000 sel beats it in both directions on 1/5 seeds
+      pm-pen-t15000 sel beats it in both directions on 0/5 seeds
+      pm-tchI-t15000 sel beats it in both directions on 5/5 seeds
+      pm-ws-t15000 sel beats it in both directions on 5/5 seeds
+
+=== Items 3-4: large hosts, f = k. Reference = best known front (solver + all policy samples): every regret is a LOWER bound.
+    worst regret in % (st of C(N,2) / dm of max Susp); 'b' = (host, seed) pairs beating that sweep in BOTH directions
+
+    er p=0.5 N=50 (2 hosts, ref size 199, unsupported 86%)
+      sweep ws 16.0/17.2 | sweep ext 16.0/17.2 | stealthsolve's own penalised sweep 42.0/28.5 | solver all 6.1/9.6
+      big-bud-t12000     | sel 5.9/10.0 uns 2% b_ws 10/10 b_ext 10/10 | arch 4.4/6.9 uns 8% b_ws 10/10 b_ext 10/10
+      big-pen-t12000     | sel 5.0/9.9 uns 4% b_ws 10/10 b_ext 10/10 | arch 3.7/6.3 uns 12% b_ws 10/10 b_ext 10/10
+      big-tch-t12000     | sel 8.8/11.9 uns 2% b_ws 10/10 b_ext 10/10 | arch 5.0/7.7 uns 7% b_ws 10/10 b_ext 10/10
+      big-ws-t12000      | sel 36.3/25.3 uns 1% b_ws 0/10 b_ext 0/10 | arch 16.3/14.2 uns 5% b_ws 2/10 b_ext 2/10
+      bigD-bud-t12000    | sel 6.0/10.6 uns 3% b_ws 10/10 b_ext 10/10 | arch 4.4/7.0 uns 7% b_ws 10/10 b_ext 10/10
+      bigD-pen-t12000    | sel 5.1/10.1 uns 4% b_ws 10/10 b_ext 10/10 | arch 3.9/6.5 uns 11% b_ws 10/10 b_ext 10/10
+      bigNF-bud-t12000   | sel 5.6/10.5 uns 2% b_ws 10/10 b_ext 10/10 | arch 4.3/6.8 uns 8% b_ws 10/10 b_ext 10/10
+      bigNF-pen-t12000   | sel 5.2/9.7 uns 3% b_ws 10/10 b_ext 10/10 | arch 3.9/6.3 uns 9% b_ws 10/10 b_ext 10/10
+
+    er p=0.5 N=100 (2 hosts, ref size 298, unsupported 93%)
+      sweep ws 16.9/18.3 | sweep ext 16.9/18.3 | stealthsolve's own penalised sweep 32.8/30.3 | solver all 7.3/8.0
+      big-bud-t12000     | sel 6.3/9.4 uns 1% b_ws 10/10 b_ext 10/10 | arch 4.8/7.6 uns 3% b_ws 10/10 b_ext 10/10
+      big-pen-t12000     | sel 5.3/9.1 uns 2% b_ws 10/10 b_ext 10/10 | arch 4.0/6.7 uns 7% b_ws 10/10 b_ext 10/10
+      big-tch-t12000     | sel 9.3/13.0 uns 1% b_ws 10/10 b_ext 10/10 | arch 5.6/8.5 uns 4% b_ws 10/10 b_ext 10/10
+      big-ws-t12000      | sel 32.8/33.1 uns 1% b_ws 0/10 b_ext 0/10 | arch 24.0/25.7 uns 5% b_ws 0/10 b_ext 0/10
+      bigD-bud-t12000    | sel 6.3/9.2 uns 0% b_ws 10/10 b_ext 10/10 | arch 4.6/7.6 uns 2% b_ws 10/10 b_ext 10/10
+      bigD-pen-t12000    | sel 5.5/8.7 uns 1% b_ws 10/10 b_ext 10/10 | arch 4.2/7.6 uns 4% b_ws 10/10 b_ext 10/10
+      bigNF-bud-t12000   | sel 6.1/9.1 uns 1% b_ws 10/10 b_ext 10/10 | arch 4.8/7.1 uns 4% b_ws 10/10 b_ext 10/10
+      bigNF-pen-t12000   | sel 5.1/8.2 uns 2% b_ws 10/10 b_ext 10/10 | arch 3.9/7.0 uns 8% b_ws 10/10 b_ext 10/10
+
+    er p=0.5 N=200 (2 hosts, ref size 354, unsupported 94%)
+      sweep ws 30.0/14.4 | sweep ext 30.0/14.4 | stealthsolve's own penalised sweep 48.0/32.0 | solver all 6.1/6.5
+      big-bud-t12000     | sel 13.3/16.6 uns 0% b_ws 4/10 b_ext 4/10 | arch 7.3/10.6 uns 1% b_ws 9/10 b_ext 9/10
+      big-pen-t12000     | sel 12.4/19.7 uns 0% b_ws 6/10 b_ext 6/10 | arch 7.6/12.2 uns 4% b_ws 8/10 b_ext 8/10
+      big-tch-t12000     | sel 18.5/19.4 uns 1% b_ws 2/10 b_ext 2/10 | arch 12.1/14.1 uns 3% b_ws 6/10 b_ext 6/10
+      big-ws-t12000      | sel 39.3/55.0 uns 1% b_ws 0/10 b_ext 0/10 | arch 36.9/50.7 uns 2% b_ws 0/10 b_ext 0/10
+      bigD-bud-t12000    | sel 9.5/13.8 uns 0% b_ws 8/10 b_ext 8/10 | arch 6.5/10.3 uns 1% b_ws 8/10 b_ext 8/10
+      bigD-pen-t12000    | sel 11.9/16.4 uns 0% b_ws 5/10 b_ext 5/10 | arch 7.4/11.7 uns 1% b_ws 7/10 b_ext 7/10
+      bigNF-bud-t12000   | sel 6.7/9.5 uns 0% b_ws 10/10 b_ext 10/10 | arch 5.4/7.7 uns 2% b_ws 10/10 b_ext 10/10
+      bigNF-pen-t12000   | sel 5.5/8.9 uns 1% b_ws 10/10 b_ext 10/10 | arch 4.3/7.2 uns 9% b_ws 10/10 b_ext 10/10
+
+    er p=0.8 N=50 (2 hosts, ref size 264, unsupported 89%)
+      sweep ws 18.8/12.2 | sweep ext 18.8/12.2 | stealthsolve's own penalised sweep 50.0/47.1 | solver all 5.8/6.3
+      big-bud-t12000     | sel 5.5/7.5 uns 1% b_ws 10/10 b_ext 10/10 | arch 3.3/4.6 uns 3% b_ws 10/10 b_ext 10/10
+      big-pen-t12000     | sel 4.3/6.7 uns 2% b_ws 10/10 b_ext 10/10 | arch 3.0/4.0 uns 8% b_ws 10/10 b_ext 10/10
+      big-tch-t12000     | sel 9.1/10.4 uns 1% b_ws 7/10 b_ext 7/10 | arch 4.1/5.6 uns 3% b_ws 10/10 b_ext 10/10
+      big-ws-t12000      | sel 40.7/37.0 uns 1% b_ws 0/10 b_ext 0/10 | arch 18.3/24.5 uns 3% b_ws 0/10 b_ext 0/10
+      bigD-bud-t12000    | sel 5.1/7.6 uns 1% b_ws 10/10 b_ext 10/10 | arch 3.2/4.6 uns 1% b_ws 10/10 b_ext 10/10
+      bigD-pen-t12000    | sel 4.3/6.8 uns 2% b_ws 10/10 b_ext 10/10 | arch 3.1/4.1 uns 4% b_ws 10/10 b_ext 10/10
+      bigNF-bud-t12000   | sel 5.3/6.8 uns 1% b_ws 10/10 b_ext 10/10 | arch 3.3/4.7 uns 3% b_ws 10/10 b_ext 10/10
+      bigNF-pen-t12000   | sel 4.5/6.7 uns 2% b_ws 10/10 b_ext 10/10 | arch 3.1/4.0 uns 5% b_ws 10/10 b_ext 10/10
+
+    er p=0.8 N=100 (2 hosts, ref size 472, unsupported 95%)
+      sweep ws 21.1/20.4 | sweep ext 21.1/20.4 | stealthsolve's own penalised sweep 50.0/45.8 | solver all 5.6/5.9
+      big-bud-t12000     | sel 8.0/10.1 uns 0% b_ws 9/10 b_ext 9/10 | arch 4.0/5.5 uns 2% b_ws 10/10 b_ext 10/10
+      big-pen-t12000     | sel 5.6/9.3 uns 1% b_ws 10/10 b_ext 10/10 | arch 3.2/5.2 uns 6% b_ws 10/10 b_ext 10/10
+      big-tch-t12000     | sel 12.6/13.5 uns 0% b_ws 9/10 b_ext 9/10 | arch 6.0/7.3 uns 3% b_ws 10/10 b_ext 10/10
+      big-ws-t12000      | sel 41.1/46.1 uns 0% b_ws 0/10 b_ext 0/10 | arch 28.4/40.6 uns 2% b_ws 0/10 b_ext 0/10
+      bigD-bud-t12000    | sel 5.2/6.9 uns 0% b_ws 10/10 b_ext 10/10 | arch 3.1/4.8 uns 1% b_ws 10/10 b_ext 10/10
+      bigD-pen-t12000    | sel 5.5/7.9 uns 0% b_ws 10/10 b_ext 10/10 | arch 3.3/5.0 uns 3% b_ws 10/10 b_ext 10/10
+      bigNF-bud-t12000   | sel 5.1/7.6 uns 0% b_ws 10/10 b_ext 10/10 | arch 3.3/4.6 uns 2% b_ws 10/10 b_ext 10/10
+      bigNF-pen-t12000   | sel 5.0/7.6 uns 1% b_ws 10/10 b_ext 10/10 | arch 2.9/4.3 uns 5% b_ws 10/10 b_ext 10/10
+
+    er p=0.8 N=200 (2 hosts, ref size 586, unsupported 96%)
+      sweep ws 31.3/22.7 | sweep ext 31.3/22.7 | stealthsolve's own penalised sweep 50.0/44.4 | solver all 4.5/5.3
+      big-bud-t12000     | sel 12.6/16.5 uns 0% b_ws 7/10 b_ext 7/10 | arch 8.2/8.9 uns 0% b_ws 10/10 b_ext 10/10
+      big-pen-t12000     | sel 15.0/20.1 uns 0% b_ws 8/10 b_ext 8/10 | arch 7.4/11.3 uns 2% b_ws 10/10 b_ext 10/10
+      big-tch-t12000     | sel 18.2/20.7 uns 0% b_ws 6/10 b_ext 6/10 | arch 11.2/12.8 uns 2% b_ws 10/10 b_ext 10/10
+      big-ws-t12000      | sel 60.1/70.3 uns 0% b_ws 0/10 b_ext 0/10 | arch 58.6/68.7 uns 1% b_ws 0/10 b_ext 0/10
+      bigD-bud-t12000    | sel 11.5/13.7 uns 0% b_ws 8/10 b_ext 8/10 | arch 5.9/8.9 uns 1% b_ws 10/10 b_ext 10/10
+      bigD-pen-t12000    | sel 14.9/17.2 uns 0% b_ws 5/10 b_ext 5/10 | arch 7.5/10.4 uns 2% b_ws 10/10 b_ext 10/10
+      bigNF-bud-t12000   | sel 6.0/7.9 uns 0% b_ws 10/10 b_ext 10/10 | arch 4.2/4.7 uns 2% b_ws 10/10 b_ext 10/10
+      bigNF-pen-t12000   | sel 4.9/7.7 uns 1% b_ws 10/10 b_ext 10/10 | arch 3.2/5.1 uns 10% b_ws 10/10 b_ext 10/10
+
+    sbm strong N=100 (2 hosts, ref size 346, unsupported 94%)
+      sweep ws 15.5/18.7 | sweep ext 15.5/18.7 | stealthsolve's own penalised sweep 24.6/31.7 | solver all 3.8/8.9
+      big-bud-t12000     | sel 5.7/12.4 uns 1% b_ws 10/10 b_ext 10/10 | arch 4.0/8.3 uns 4% b_ws 10/10 b_ext 10/10
+      big-pen-t12000     | sel 8.2/14.1 uns 2% b_ws 9/10 b_ext 9/10 | arch 3.6/7.0 uns 8% b_ws 10/10 b_ext 10/10
+      big-tch-t12000     | sel 27.6/14.7 uns 1% b_ws 4/10 b_ext 4/10 | arch 11.3/9.2 uns 4% b_ws 8/10 b_ext 8/10
+      big-ws-t12000      | sel 20.0/43.5 uns 1% b_ws 0/10 b_ext 0/10 | arch 7.8/14.2 uns 5% b_ws 8/10 b_ext 8/10
+      bigD-bud-t12000    | sel 5.3/11.6 uns 1% b_ws 10/10 b_ext 10/10 | arch 4.1/7.9 uns 3% b_ws 10/10 b_ext 10/10
+      bigD-pen-t12000    | sel 6.5/11.5 uns 1% b_ws 10/10 b_ext 10/10 | arch 3.6/6.5 uns 6% b_ws 10/10 b_ext 10/10
+      bigNF-bud-t12000   | sel 6.3/12.0 uns 1% b_ws 10/10 b_ext 10/10 | arch 3.8/7.9 uns 5% b_ws 10/10 b_ext 10/10
+      bigNF-pen-t12000   | sel 8.8/14.5 uns 1% b_ws 9/10 b_ext 9/10 | arch 3.8/7.4 uns 7% b_ws 10/10 b_ext 10/10
+
+    sbm strong N=200 (2 hosts, ref size 398, unsupported 95%)
+      sweep ws 17.5/20.8 | sweep ext 17.5/20.8 | stealthsolve's own penalised sweep 24.8/35.1 | solver all 2.9/7.9
+      big-bud-t12000     | sel 22.0/23.2 uns 0% b_ws 6/10 b_ext 6/10 | arch 17.5/17.3 uns 1% b_ws 6/10 b_ext 6/10
+      big-pen-t12000     | sel 11.5/24.8 uns 0% b_ws 5/10 b_ext 5/10 | arch 6.5/14.5 uns 7% b_ws 7/10 b_ext 7/10
+      big-tch-t12000     | sel 37.7/24.0 uns 0% b_ws 1/10 b_ext 1/10 | arch 30.5/19.4 uns 2% b_ws 3/10 b_ext 3/10
+      big-ws-t12000      | sel 30.3/58.4 uns 1% b_ws 0/10 b_ext 0/10 | arch 18.9/36.3 uns 4% b_ws 3/10 b_ext 3/10
+      bigD-bud-t12000    | sel 14.4/18.7 uns 0% b_ws 8/10 b_ext 8/10 | arch 12.1/13.9 uns 1% b_ws 8/10 b_ext 8/10
+      bigD-pen-t12000    | sel 14.0/24.3 uns 0% b_ws 4/10 b_ext 4/10 | arch 7.5/16.7 uns 2% b_ws 7/10 b_ext 7/10
+      bigNF-bud-t12000   | sel 9.2/15.4 uns 0% b_ws 9/10 b_ext 9/10 | arch 6.0/10.9 uns 3% b_ws 10/10 b_ext 10/10
+      bigNF-pen-t12000   | sel 11.7/17.7 uns 0% b_ws 8/10 b_ext 8/10 | arch 4.3/9.9 uns 6% b_ws 10/10 b_ext 10/10
+
+    sbm weak N=100 (2 hosts, ref size 195, unsupported 90%)
+      sweep ws 41.9/15.3 | sweep ext 41.9/15.3 | stealthsolve's own penalised sweep 47.8/29.3 | solver all 6.2/8.2
+      big-bud-t12000     | sel 8.7/10.1 uns 1% b_ws 10/10 b_ext 10/10 | arch 7.8/8.5 uns 4% b_ws 10/10 b_ext 10/10
+      big-pen-t12000     | sel 8.1/9.7 uns 2% b_ws 10/10 b_ext 10/10 | arch 6.7/7.4 uns 8% b_ws 10/10 b_ext 10/10
+      big-tch-t12000     | sel 12.8/13.5 uns 1% b_ws 8/10 b_ext 8/10 | arch 8.3/9.5 uns 5% b_ws 10/10 b_ext 10/10
+      big-ws-t12000      | sel 35.7/36.3 uns 1% b_ws 0/10 b_ext 0/10 | arch 23.7/26.3 uns 6% b_ws 0/10 b_ext 0/10
+      bigD-bud-t12000    | sel 8.8/9.4 uns 1% b_ws 10/10 b_ext 10/10 | arch 7.4/8.4 uns 3% b_ws 10/10 b_ext 10/10
+      bigD-pen-t12000    | sel 8.0/10.1 uns 1% b_ws 10/10 b_ext 10/10 | arch 6.6/7.8 uns 5% b_ws 10/10 b_ext 10/10
+      bigNF-bud-t12000   | sel 8.5/10.6 uns 1% b_ws 10/10 b_ext 10/10 | arch 7.2/8.1 uns 3% b_ws 10/10 b_ext 10/10
+      bigNF-pen-t12000   | sel 8.0/10.3 uns 1% b_ws 10/10 b_ext 10/10 | arch 6.6/7.7 uns 5% b_ws 10/10 b_ext 10/10
+
+    sbm weak N=200 (2 hosts, ref size 235, unsupported 93%)
+      sweep ws 40.5/17.2 | sweep ext 40.5/17.2 | stealthsolve's own penalised sweep 41.0/37.2 | solver all 8.3/6.7
+      big-bud-t12000     | sel 15.3/18.4 uns 0% b_ws 5/10 b_ext 5/10 | arch 12.4/12.6 uns 2% b_ws 9/10 b_ext 9/10
+      big-pen-t12000     | sel 16.4/20.1 uns 1% b_ws 6/10 b_ext 6/10 | arch 11.4/12.9 uns 6% b_ws 8/10 b_ext 8/10
+      big-tch-t12000     | sel 22.0/21.5 uns 0% b_ws 3/10 b_ext 3/10 | arch 16.3/16.0 uns 4% b_ws 6/10 b_ext 6/10
+      big-ws-t12000      | sel 39.8/51.6 uns 1% b_ws 0/10 b_ext 0/10 | arch 32.3/45.0 uns 5% b_ws 0/10 b_ext 0/10
+      bigD-bud-t12000    | sel 15.8/16.3 uns 0% b_ws 8/10 b_ext 8/10 | arch 12.6/12.2 uns 1% b_ws 8/10 b_ext 8/10
+      bigD-pen-t12000    | sel 16.5/18.2 uns 0% b_ws 6/10 b_ext 6/10 | arch 12.8/13.0 uns 2% b_ws 8/10 b_ext 8/10
+      bigNF-bud-t12000   | sel 12.6/11.6 uns 0% b_ws 10/10 b_ext 10/10 | arch 10.9/9.1 uns 3% b_ws 10/10 b_ext 10/10
+      bigNF-pen-t12000   | sel 12.4/10.8 uns 1% b_ws 10/10 b_ext 10/10 | arch 10.6/8.5 uns 8% b_ws 10/10 b_ext 10/10
+
+    prediction 3a: ER at the largest N, ws-sweep worst stealth regret >= 1/6 - 0.03 = 13.7% on every host: min 25.1 -> HELD
+    prediction 3b: host 8 (p=0.5): bigNF-bud archive beats the ws sweep both ways on 5/5 seeds (>= 4/5) -> HELD
+    prediction 3b: host 9 (p=0.5): bigNF-bud archive beats the ws sweep both ways on 5/5 seeds (>= 4/5) -> HELD
+    prediction 3b: host 10 (p=0.8): bigNF-bud archive beats the ws sweep both ways on 5/5 seeds (>= 4/5) -> HELD
+    prediction 3b: host 11 (p=0.8): bigNF-bud archive beats the ws sweep both ways on 5/5 seeds (>= 4/5) -> HELD
+    prediction 4a (weak SBM): ws-sweep worst stealth regret >= 30% on every host (limit ~36): N=100 37.6, N=100 46.2, N=200 40.0, N=200 41.0 -> HELD
+    prediction 4b (strong SBM): lowest ws-sweep worst stealth regret of all large hosts (limit ~8): N=100 14.7, N=100 16.4, N=200 20.0, N=200 14.9 vs others min 16.2 -> NOT HELD
+
+=== Item 6: K_N transfer with the size input N/32 clamped at its training maximum (archive worst regret %, st/dm).
+    'b' = (seed, checkpoint) pairs beating the ws sweep in BOTH directions, pooled over the 4 checkpoints; uncapped = round 3
+    N=120: sweep ws 16.8/19.2, sweep ext 50.4/24.4
+      big-bud    capped 2.3/3.4 worst seed 5.5/6.2 b 20/20  ||  uncapped 4.9/6.1 worst seed 23.1/16.1 b 19/20  || capped b_ext 20/20
+      big-pen    capped 3.2/4.7 worst seed 10.5/11.1 b 20/20  ||  uncapped 6.3/8.0 worst seed 13.0/18.9 b 20/20  || capped b_ext 20/20
+      big-tch    capped 8.3/8.6 worst seed 13.7/16.6 b 20/20  ||  uncapped 12.3/11.5 worst seed 31.1/18.2 b 17/20  || capped b_ext 20/20
+      bigD-bud   capped 2.5/3.1 worst seed 5.0/3.9 b 20/20  ||  uncapped 2.7/4.0 worst seed 5.9/8.2 b 20/20  || capped b_ext 20/20
+      bigD-pen   capped 2.0/3.2 worst seed 3.0/4.0 b 20/20  ||  uncapped 4.1/5.5 worst seed 13.0/17.2 b 20/20  || capped b_ext 20/20
+    N=200: sweep ws 16.7/19.3, sweep ext 50.2/24.6
+      big-bud    capped 2.6/3.9 worst seed 6.4/7.3 b 20/20  ||  uncapped 10.9/13.4 worst seed 30.2/30.2 b 17/20  || capped b_ext 20/20
+      big-pen    capped 3.5/5.1 worst seed 10.7/11.3 b 20/20  ||  uncapped 13.0/14.9 worst seed 27.0/36.3 b 11/20  || capped b_ext 20/20
+      big-tch    capped 9.2/10.2 worst seed 17.9/21.5 b 19/20  ||  uncapped 16.0/14.8 worst seed 29.7/26.8 b 13/20  || capped b_ext 20/20
+      bigD-bud   capped 2.9/3.4 worst seed 5.9/4.1 b 20/20  ||  uncapped 6.8/8.2 worst seed 27.2/18.7 b 19/20  || capped b_ext 20/20
+      bigD-pen   capped 2.2/3.6 worst seed 2.6/4.3 b 20/20  ||  uncapped 8.4/10.4 worst seed 21.2/31.7 b 17/20  || capped b_ext 20/20
+    prediction 6 (big-bud, N=200): capped reaches >= 90% of pairs (18/20) -> 20/20 HELD
+    prediction 6 (big-pen, N=200): capped reaches >= 90% of pairs (18/20) -> 20/20 HELD
+
+=== Item 8: knapsack entropy retry (60 instances, n = 25-50). E = 0.01 (round 3), E0.1, E0.3; no E = no bonus
+    oracle ws : anchored worst r1 17.4, r2 16.7, hv 0.966
+    oracle ext: anchored worst r1 17.8, r2 17.1, hv 0.964, sup recall 98%
+    group                     view    uns recall    | hv    | anc worst r1      | anc worst r2      | fails r1/r2 | beat ws r1/r2/both | beat ext both
+    bud-t1500                 sel     24.5[23.4,26.2] | 0.983 | 13.5[12.9,14.1]   | 9.7[8.7,11.0]     |    34/1     | 5/5 5/5 5/5        | 5/5
+    bud-t1500                 arch    71.0[68.7,72.8] | 0.995 | 7.1[6.8,7.5]      | 5.8[5.0,6.8]      |    33/0     | 5/5 5/5 5/5        | 5/5
+    bud-t3000                 sel     25.7[23.7,27.9] | 0.983 | 13.5[12.8,13.9]   | 9.8[8.9,10.9]     |    27/1     | 5/5 5/5 5/5        | 5/5
+    bud-t3000                 arch    68.7[60.1,73.4] | 0.995 | 7.2[5.9,8.7]      | 5.5[4.8,7.1]      |    24/1     | 5/5 5/5 5/5        | 5/5
+    bud-t6000                 sel     25.5[21.5,28.1] | 0.981 | 14.4[13.6,15.5]   | 10.0[8.5,12.0]    |    12/1     | 5/5 5/5 5/5        | 5/5
+    bud-t6000                 arch    66.0[61.9,71.0] | 0.994 | 8.4[6.9,10.0]     | 5.9[4.6,7.9]      |    10/1     | 5/5 5/5 5/5        | 5/5
+    bud-t15000                sel     23.5[22.8,24.2] | 0.979 | 14.7[14.1,15.7]   | 10.7[9.7,11.7]    |    15/2     | 5/5 5/5 5/5        | 5/5
+    bud-t15000                arch    58.2[54.0,60.9] | 0.991 | 9.6[9.0,10.4]     | 7.6[6.8,8.6]      |    13/1     | 5/5 5/5 5/5        | 5/5
+    budE-t1500                sel     24.6[22.4,27.5] | 0.981 | 14.0[12.6,14.9]   | 10.8[9.5,11.9]    |    13/1     | 5/5 5/5 5/5        | 5/5
+    budE-t1500                arch    68.4[57.6,75.9] | 0.995 | 7.2[5.1,9.1]      | 6.0[4.7,6.8]      |    12/0     | 5/5 5/5 5/5        | 5/5
+    budE-t3000                sel     24.7[22.7,26.4] | 0.983 | 14.1[13.5,14.9]   | 9.7[9.2,10.3]     |    17/0     | 5/5 5/5 5/5        | 5/5
+    budE-t3000                arch    67.9[66.3,69.6] | 0.994 | 7.7[7.4,8.0]      | 5.8[5.4,6.3]      |    16/0     | 5/5 5/5 5/5        | 5/5
+    budE-t6000                sel     25.2[22.8,28.0] | 0.982 | 14.3[13.7,14.9]   | 10.3[9.9,10.8]    |    19/1     | 5/5 5/5 5/5        | 5/5
+    budE-t6000                arch    63.9[60.7,66.8] | 0.993 | 8.4[7.3,10.1]     | 6.5[5.9,7.1]      |    17/1     | 5/5 5/5 5/5        | 5/5
+    budE-t15000               sel     24.1[22.8,25.2] | 0.979 | 14.6[13.3,15.5]   | 10.9[9.9,11.6]    |    15/2     | 5/5 5/5 5/5        | 5/5
+    budE-t15000               arch    57.7[56.7,58.6] | 0.991 | 9.7[9.1,10.7]     | 7.5[6.3,8.4]      |    13/2     | 5/5 5/5 5/5        | 5/5
+    budE0.1-t1500             sel     24.4[21.9,26.0] | 0.981 | 14.3[13.7,14.9]   | 10.2[9.3,12.1]    |    28/0     | 5/5 5/5 5/5        | 5/5
+    budE0.1-t1500             arch    68.0[64.5,70.0] | 0.994 | 8.0[7.3,8.6]      | 5.9[5.0,7.5]      |    27/0     | 5/5 5/5 5/5        | 5/5
+    budE0.1-t3000             sel     26.0[23.4,29.0] | 0.983 | 14.4[13.6,15.5]   | 9.7[8.1,11.5]     |    22/1     | 5/5 5/5 5/5        | 5/5
+    budE0.1-t3000             arch    68.3[66.1,71.3] | 0.994 | 7.7[6.8,8.8]      | 5.9[5.0,6.8]      |    22/1     | 5/5 5/5 5/5        | 5/5
+    budE0.1-t6000             sel     24.9[23.4,26.2] | 0.983 | 13.9[13.1,14.7]   | 9.7[8.6,10.8]     |    31/0     | 5/5 5/5 5/5        | 5/5
+    budE0.1-t6000             arch    64.9[60.9,68.3] | 0.993 | 8.5[7.3,9.6]      | 6.4[5.1,8.1]      |    29/0     | 5/5 5/5 5/5        | 5/5
+    budE0.1-t15000            sel     23.7[22.7,24.6] | 0.978 | 14.6[14.0,15.4]   | 11.8[10.8,12.3]   |    19/2     | 5/5 5/5 5/5        | 5/5
+    budE0.1-t15000            arch    56.5[53.8,60.5] | 0.990 | 9.4[8.0,10.3]     | 8.3[7.3,9.0]      |    14/1     | 5/5 5/5 5/5        | 5/5
+    budE0.3-t1500             sel     24.3[22.6,25.2] | 0.984 | 13.9[13.2,14.5]   | 9.0[7.6,10.3]     |    26/1     | 5/5 5/5 5/5        | 5/5
+    budE0.3-t1500             arch    73.6[69.6,81.4] | 0.996 | 7.0[4.7,8.1]      | 4.8[3.7,5.2]      |    25/1     | 5/5 5/5 5/5        | 5/5
+    budE0.3-t3000             sel     25.1[22.9,28.5] | 0.983 | 14.0[13.2,15.1]   | 9.7[7.2,11.3]     |    16/0     | 5/5 5/5 5/5        | 5/5
+    budE0.3-t3000             arch    68.8[63.6,73.7] | 0.995 | 7.2[5.7,10.0]     | 5.5[4.0,7.2]      |    15/0     | 5/5 5/5 5/5        | 5/5
+    budE0.3-t6000             sel     24.2[22.1,26.5] | 0.983 | 13.7[13.1,14.3]   | 9.7[8.6,10.5]     |    10/0     | 5/5 5/5 5/5        | 5/5
+    budE0.3-t6000             arch    66.0[58.4,71.8] | 0.995 | 7.6[6.4,8.6]      | 6.3[5.0,7.0]      |     8/0     | 5/5 5/5 5/5        | 5/5
+    budE0.3-t15000            sel     23.6[21.3,26.1] | 0.979 | 14.8[14.5,15.1]   | 11.2[10.2,11.8]   |    17/2     | 5/5 5/5 5/5        | 5/5
+    budE0.3-t15000            arch    58.0[53.4,60.0] | 0.991 | 9.5[9.1,10.1]     | 8.1[7.3,8.6]      |    15/2     | 5/5 5/5 5/5        | 5/5
+    pen-t1500                 sel     23.9[22.9,24.7] | 0.981 | 14.3[13.8,14.7]   | 10.2[9.4,11.8]    |    57/1     | 5/5 5/5 5/5        | 5/5
+    pen-t1500                 arch    70.0[67.3,71.7] | 0.994 | 8.3[6.6,10.7]     | 6.3[5.7,6.9]      |    57/1     | 5/5 5/5 5/5        | 5/5
+    pen-t3000                 sel     24.0[23.3,24.7] | 0.981 | 14.5[13.5,15.5]   | 10.4[8.7,12.8]    |    22/1     | 5/5 5/5 5/5        | 5/5
+    pen-t3000                 arch    68.0[64.3,70.8] | 0.994 | 8.2[6.9,10.0]     | 6.8[5.5,8.0]      |    21/1     | 5/5 5/5 5/5        | 5/5
+    pen-t6000                 sel     22.6[20.6,24.7] | 0.980 | 14.7[14.1,15.7]   | 11.2[9.3,15.5]    |    14/2     | 5/5 5/5 5/5        | 5/5
+    pen-t6000                 arch    63.6[59.0,68.6] | 0.993 | 8.5[7.1,9.9]      | 7.1[6.3,7.9]      |    12/0     | 5/5 5/5 5/5        | 5/5
+    pen-t15000                sel     23.1[21.9,23.6] | 0.977 | 15.3[14.7,15.6]   | 12.0[10.6,13.3]   |    14/4     | 5/5 5/5 5/5        | 5/5
+    pen-t15000                arch    57.0[52.0,61.8] | 0.990 | 9.7[8.4,10.7]     | 8.8[6.9,9.9]      |     7/2     | 5/5 5/5 5/5        | 5/5
+    penE-t1500                sel     23.8[22.0,25.6] | 0.980 | 14.2[13.5,16.3]   | 10.9[9.4,11.7]    |    18/1     | 5/5 5/5 5/5        | 5/5
+    penE-t1500                arch    66.6[65.2,68.6] | 0.994 | 7.6[6.5,8.2]      | 6.8[5.5,8.0]      |    15/1     | 5/5 5/5 5/5        | 5/5
+    penE-t3000                sel     23.9[22.5,25.8] | 0.982 | 14.1[13.2,15.2]   | 10.1[8.8,11.4]    |    26/1     | 5/5 5/5 5/5        | 5/5
+    penE-t3000                arch    68.1[63.9,74.8] | 0.994 | 8.0[5.5,9.2]      | 6.1[4.8,7.3]      |    24/1     | 5/5 5/5 5/5        | 5/5
+    penE-t6000                sel     23.9[22.4,26.2] | 0.979 | 14.7[14.2,15.2]   | 11.1[9.7,13.5]    |    24/1     | 5/5 5/5 5/5        | 5/5
+    penE-t6000                arch    63.4[59.7,67.6] | 0.993 | 8.7[7.8,10.2]     | 6.8[5.8,7.6]      |    22/0     | 5/5 5/5 5/5        | 5/5
+    penE-t15000               sel     22.5[21.0,24.4] | 0.975 | 15.5[14.7,16.1]   | 12.5[11.6,13.4]   |    16/3     | 5/5 5/5 5/5        | 5/5
+    penE-t15000               arch    54.6[52.7,55.7] | 0.988 | 10.6[10.0,11.2]   | 9.6[8.1,10.8]     |     7/1     | 5/5 5/5 5/5        | 5/5
+    penE0.1-t1500             sel     23.5[23.2,24.1] | 0.979 | 14.9[14.3,16.0]   | 11.2[10.3,12.2]   |    15/0     | 5/5 5/5 5/5        | 5/5
+    penE0.1-t1500             arch    67.0[64.6,68.6] | 0.993 | 8.2[7.5,9.9]      | 6.9[6.3,7.5]      |    12/0     | 5/5 5/5 5/5        | 5/5
+    penE0.1-t3000             sel     24.8[24.3,25.4] | 0.982 | 13.7[13.2,14.9]   | 10.2[9.1,10.9]    |    14/1     | 5/5 5/5 5/5        | 5/5
+    penE0.1-t3000             arch    69.2[65.4,73.6] | 0.994 | 7.5[5.9,8.8]      | 6.5[5.5,7.5]      |    11/1     | 5/5 5/5 5/5        | 5/5
+    penE0.1-t6000             sel     24.5[22.2,27.0] | 0.983 | 14.1[13.9,14.4]   | 10.0[8.7,13.1]    |     9/1     | 5/5 5/5 5/5        | 5/5
+    penE0.1-t6000             arch    70.5[68.1,73.5] | 0.996 | 7.0[5.7,8.1]      | 5.7[4.7,6.4]      |     8/0     | 5/5 5/5 5/5        | 5/5
+    penE0.1-t15000            sel     22.3[21.2,24.0] | 0.976 | 15.2[14.8,16.0]   | 12.4[11.6,13.1]   |    16/2     | 5/5 5/5 5/5        | 5/5
+    penE0.1-t15000            arch    54.0[52.5,55.7] | 0.988 | 10.5[9.9,11.2]    | 9.3[8.6,10.3]     |    14/1     | 5/5 5/5 5/5        | 5/5
+    penE0.3-t1500             sel     24.2[22.0,27.0] | 0.980 | 14.5[13.0,15.5]   | 10.6[9.3,13.3]    |    31/0     | 5/5 5/5 5/5        | 5/5
+    penE0.3-t1500             arch    70.9[66.6,75.0] | 0.994 | 7.6[6.5,8.4]      | 5.9[4.7,7.1]      |    28/0     | 5/5 5/5 5/5        | 5/5
+    penE0.3-t3000             sel     23.3[20.6,26.6] | 0.980 | 14.3[13.4,15.1]   | 10.4[8.6,12.0]    |    43/0     | 5/5 5/5 5/5        | 5/5
+    penE0.3-t3000             arch    65.0[60.7,69.6] | 0.993 | 8.8[7.5,10.7]     | 6.4[5.4,7.9]      |    42/0     | 5/5 5/5 5/5        | 5/5
+    penE0.3-t6000             sel     24.6[22.9,25.3] | 0.980 | 14.7[13.5,15.4]   | 10.5[9.1,12.3]    |    19/2     | 5/5 5/5 5/5        | 5/5
+    penE0.3-t6000             arch    63.8[59.8,67.7] | 0.992 | 9.0[7.7,9.8]      | 7.3[6.3,8.8]      |    16/1     | 5/5 5/5 5/5        | 5/5
+    penE0.3-t15000            sel     22.8[21.4,24.2] | 0.977 | 15.0[14.3,15.6]   | 12.5[11.8,13.1]   |    18/5     | 5/5 5/5 5/5        | 5/5
+    penE0.3-t15000            arch    56.2[52.9,59.6] | 0.989 | 9.9[9.4,10.1]     | 9.4[8.6,9.9]      |    17/2     | 5/5 5/5 5/5        | 5/5
+    entropy / distinct samples at each checkpoint (seed means, from the training logs):
+      budE0.1-t1500      ent 0.298 distinct 0.454
+      budE0.1-t3000      ent 0.283 distinct 0.444
+      budE0.1-t6000      ent 0.260 distinct 0.380
+      budE0.1-t15000     ent 0.298 distinct 0.259
+      budE0.3-t1500      ent 0.320 distinct 0.491
+      budE0.3-t3000      ent 0.300 distinct 0.467
+      budE0.3-t6000      ent 0.292 distinct 0.394
+      budE0.3-t15000     ent 0.326 distinct 0.275
+      penE0.1-t1500      ent 0.285 distinct 0.440
+      penE0.1-t3000      ent 0.264 distinct 0.400
+      penE0.1-t6000      ent 0.266 distinct 0.363
+      penE0.1-t15000     ent 0.293 distinct 0.230
+      penE0.3-t1500      ent 0.313 distinct 0.455
+      penE0.3-t3000      ent 0.295 distinct 0.432
+      penE0.3-t6000      ent 0.305 distinct 0.376
+      penE0.3-t15000     ent 0.309 distinct 0.213
+    prediction 8 (budE0.1): archive uns recall t1500 68.0 -> t15000 56.5 (drop <= 3 pts), worst per-condition regret 14.3 -> 14.6 (rise <= 1 pt) -> NOT HELD
+    prediction 8 (budE0.3): archive uns recall t1500 73.6 -> t15000 58.0 (drop <= 3 pts), worst per-condition regret 13.9 -> 14.8 (rise <= 1 pt) -> NOT HELD
+    prediction 8 (penE0.1): archive uns recall t1500 67.0 -> t15000 54.0 (drop <= 3 pts), worst per-condition regret 14.9 -> 15.2 (rise <= 1 pt) -> NOT HELD
+    prediction 8 (penE0.3): archive uns recall t1500 70.9 -> t15000 56.2 (drop <= 3 pts), worst per-condition regret 14.5 -> 15.0 (rise <= 1 pt) -> NOT HELD
+
+=== Item 5: tie-counting (ws) vs one-answer-per-price (ext) lambda-sweep, worst regret % (both directions)
+    PMOCO KP50     ws 18.5/20.1   ext 18.5/20.1
+    our KP n25-50  ws 17.4/16.7   ext 17.8/17.1
+    K_N N=120     ws 16.8/19.2   ext 50.4/24.4   (limits: ws 16.7/19.4, ext ~50/~25)
+    K_N N=200     ws 16.7/19.3   ext 50.2/24.6   (limits: ws 16.7/19.4, ext ~50/~25)
+    er  p=0.5   N=50   ws 19.7/18.7   ext 19.7/18.7
+    er  p=0.5   N=50   ws 12.4/15.7   ext 12.4/15.7
+    er  p=0.8   N=50   ws 25.1/14.4   ext 25.1/14.4
+    er  p=0.8   N=50   ws 12.5/9.9   ext 12.5/9.9
+    er  p=0.5   N=100  ws 16.2/16.4   ext 16.2/16.4
+    er  p=0.5   N=100  ws 17.6/20.1   ext 17.6/20.1
+    er  p=0.8   N=100  ws 16.5/17.2   ext 16.5/17.2
+    er  p=0.8   N=100  ws 25.7/23.6   ext 25.7/23.6
+    er  p=0.5   N=200  ws 25.1/14.0   ext 25.1/14.0
+    er  p=0.5   N=200  ws 34.9/14.8   ext 34.9/14.8
+    er  p=0.8   N=200  ws 26.5/22.6   ext 26.5/22.6
+    er  p=0.8   N=200  ws 36.1/22.8   ext 36.1/22.8
+    sbm weak    N=100  ws 37.6/15.6   ext 37.6/15.6
+    sbm weak    N=100  ws 46.2/15.0   ext 46.2/15.0
+    sbm strong  N=100  ws 14.7/18.0   ext 14.7/18.0
+    sbm strong  N=100  ws 16.4/19.4   ext 16.4/19.4
+    sbm weak    N=200  ws 40.0/15.4   ext 40.0/15.4
+    sbm weak    N=200  ws 41.0/18.9   ext 41.0/18.9
+    sbm strong  N=200  ws 20.0/24.0   ext 20.0/24.0
+    sbm strong  N=200  ws 14.9/17.7   ext 14.9/17.7
+    prediction 5: the ws sweep is never easier to beat than ext (48/48 comparisons), so ws beat counts stay the headline and ext is supplementary -> HELD

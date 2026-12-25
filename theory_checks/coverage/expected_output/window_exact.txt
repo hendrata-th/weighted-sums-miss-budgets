@@ -1,0 +1,9 @@
+m=2 closed form vs integral: [(0.60078, 0.60075), (0.16806, 0.16808), (0.04971, 0.04971)]
+m=3 t=0.77 Delta=[0.23, 0.23, 0.23]: Monte Carlo 0.01506  integral 0.01504  first order 0.01983
+m=4 t=0.77 Delta=[0.23, 0.23, 0.23, 0.23]: Monte Carlo 0.00164  integral 0.00165  first order 0.00250
+m=5 t=0.77 Delta=[0.23, 0.23, 0.23, 0.23, 0.23]: Monte Carlo 0.00018  integral 0.00018  first order 0.00031
+m=3 t=0.5 Delta=[0.1, 0.3, 0.5]: Monte Carlo 0.03842  integral 0.03815  first order 0.06815
+m=4 t=2.0 Delta=[0.2, 0.2, 0.2, 0.2]: Monte Carlo 0.00008  integral 0.00008  first order 0.00009
+m=3 t=1.0 Delta=[0.05, 0.05, 0.05]: Monte Carlo 0.00052  integral 0.00053  first order 0.00056
+m=4 t=1.0 Delta=[0.05, 0.05, 0.05, 0.05]: Monte Carlo 0.00001  integral 0.00001  first order 0.00001
+c_m = (m-1)!/m^(m-1) (equal Delta, share ~ c_m eps^(m-1)): [(2, 0.5), (3, 0.2222), (4, 0.0938), (5, 0.0384), (6, 0.0154)]

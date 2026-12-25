@@ -1,0 +1,1 @@
+40 instances, 880 (instance, set, rho) cases, rho in {1, 1.1}: identity exact in every case (max |diff| = 0); worst regret over all budgets = max over Pareto budgets in every case

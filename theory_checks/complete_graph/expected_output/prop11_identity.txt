@@ -1,0 +1,1 @@
+Proposition 11 + red-triangle count on 2000 random partitions: True

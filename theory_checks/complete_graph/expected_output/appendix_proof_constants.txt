@@ -1,0 +1,9 @@
+B.4 Step 3: N^2/(2k) - N/2 <= PC(nb(k)) <= N^2/(2k) - N/2 + k/8 for all 1 <= k <= N <= 400: True
+B.4 Step 3: N^2/12 - 3/8 > N^2/24 + N/8 holds exactly for N >= 5 (to 2000): True  (paper: N >= 5)
+B.4 Step 3: N^2/12 - 3/8 >= N - 3 holds, among N >= 4, exactly for N >= 9 (to 2000): True  (paper: N >= 9)
+Lemma 44: N * bound = 8.7667 at N = 16 (paper: 8.767), 8.9633 at N = 17 (paper: 8.964)
+Lemma 44: relaxed bound at N = 18: 8.9007 (paper: less than 8.901); nonincreasing for 18 <= N <= 100000: True; largest of the three: 8.9633 <= 8.97: True
+Proposition 15: S/F = 0.961718 < 0.9618: True;  S - 9/N >= 1/2 first at N = 76 (paper: 76);  2(9 + 60 S/F) = 133.41 <= 134: True
+sum of J_k for 2 <= k <= 10^5: 0.749980 (telescopes to (K/(K+1))^2 - 1/4 -> 3/4)
+Theorem 16(b): K >= 9 first at N = 57,603 (paper: 57,603)
+Theorem 16(b): J_2 + 4 w_9 = 43/180 = 0.23889 (paper: 0.2389), 2(1/9 + w_9) = 11/45 = 0.24444 (paper: 0.2445);  max + 8/(N-2) = 0.24458 < 1/4 - 1/N = 0.24998 at N = 57,603: True

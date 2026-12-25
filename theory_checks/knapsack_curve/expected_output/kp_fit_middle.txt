@@ -1,0 +1,3 @@
+n= 50: middle stretch: d 5.84% (largest point gap 11.19%), best bound 505.6% (mu 1.15, L 11.33, l 0.118, tau 155.3%); d x n = 2.92, d x sqrt(n) = 0.41
+n=100: middle stretch: d 2.57% (largest point gap 4.98%), best bound 289.3% (mu 1.03, L 24.31, l 0.083, tau 106.6%); d x n = 2.57, d x sqrt(n) = 0.26
+n=200: middle stretch: d 1.45% (largest point gap 2.81%), best bound 266.3% (mu 0.87, L 17.21, l 0.071, tau 104.9%); d x n = 2.89, d x sqrt(n) = 0.20

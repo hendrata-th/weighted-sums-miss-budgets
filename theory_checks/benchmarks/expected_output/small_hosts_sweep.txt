@@ -1,0 +1,10 @@
+N=10 p=0.5: worst st regret mean 0.133 [0.067,0.200]  dm mean 0.097 [0.059,0.132]  uns 0.32
+N=10 p=0.75: worst st regret mean 0.104 [0.044,0.200]  dm mean 0.081 [0.056,0.095]  uns 0.28
+N=11 p=0.5: worst st regret mean 0.170 [0.036,0.327]  dm mean 0.081 [0.049,0.114]  uns 0.34
+N=11 p=0.75: worst st regret mean 0.252 [0.055,0.509]  dm mean 0.086 [0.052,0.118]  uns 0.35
+N=12 p=0.5: worst st regret mean 0.134 [0.045,0.212]  dm mean 0.083 [0.053,0.118]  uns 0.39
+N=12 p=0.75: worst st regret mean 0.126 [0.061,0.318]  dm mean 0.068 [0.049,0.076]  uns 0.39
+N=13 p=0.5: worst st regret mean 0.158 [0.103,0.282]  dm mean 0.080 [0.063,0.117]  uns 0.42
+N=13 p=0.75: worst st regret mean 0.165 [0.064,0.295]  dm mean 0.075 [0.046,0.092]  uns 0.43
+all: st mean 0.155 max 0.509 | dm mean 0.081 max 0.132
+unsupported share: 37.7% of all Pareto points (36.5% as a mean over hosts)

@@ -1,0 +1,5 @@
+{'N': 20, 'n': 88, 'st_mean': 0.0335, 'st_max': 0.1684, 'st_arg_pc': 0.3053, 'st_arg_s': 0.4737, 'dm_mean': 0.0328, 'dm_max': 0.1711, 'dm_arg_pc': 0.4579, 'dm_arg_s': 0.3079}
+{'N': 40, 'n': 324, 'st_mean': 0.0308, 'st_max': 0.1692, 'st_arg_pc': 0.3179, 'st_arg_s': 0.4601, 'dm_mean': 0.0329, 'dm_max': 0.1819, 'dm_arg_pc': 0.4782, 'dm_arg_s': 0.2795}
+{'N': 200, 'n': 7013, 'st_mean': 0.0228, 'st_max': 0.1674, 'st_arg_pc': 0.3301, 'st_arg_s': 0.4477, 'dm_mean': 0.0309, 'dm_max': 0.1926, 'dm_arg_pc': 0.497, 'dm_arg_s': 0.2552}
+{'N': 300, 'n': 15269, 'st_mean': 0.021, 'st_max': 0.1672, 'st_arg_pc': 0.3311, 'st_arg_s': 0.4467, 'dm_mean': 0.0302, 'dm_max': 0.1932, 'dm_arg_pc': 0.4979, 'dm_arg_s': 0.2535}
+{'N': 500, 'n': 41097, 'st_mean': 0.0196, 'st_max': 0.167, 'st_arg_pc': 0.332, 'st_arg_s': 0.4458, 'dm_mean': 0.0293, 'dm_max': 0.1937, 'dm_arg_pc': 0.4989, 'dm_arg_s': 0.252}

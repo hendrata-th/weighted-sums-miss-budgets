@@ -1,0 +1,117 @@
+round 10: 40 instances, 1105 preferences (105 grid + 1000 random), 27 learned checkpoints
+
+== Exact part (random preferences unless 'grid') ==
+box, in units of the LP bound: offset a/U = [0.727, 0.716, 0.734], range (b-a)/U = [0.27, 0.281, 0.263]
+far  : off-boundary share 0.0032 (grid 0.0060); preferences in the window 0.0150; grid weights in the window 2.0/105; distinct interior points from the grid 0.6, from all 1105 3.8; violations 0; HV0 0.9987, HVnad 0.9369; unsolved MIPs 0
+ideal: off-boundary share 0.2713 (grid 0.2224); preferences in the window 0.9301; grid weights in the window 66.0/105; distinct interior points from the grid 22.9, from all 1105 144.0; violations 0; HV0 0.9999, HVnad 0.9979; unsolved MIPs 0
+window share Pr(W) (Monte Carlo over the definition): far 0.0231, ideal 0.9424; first-order formula at the instance's ranges (offsets unequal, indicative) 0.0343
+union of interior Pareto points found by anything: 301.2 per instance
+
+== Learned part: per checkpoint (mean over instances) ==
+checkpoint             view   off-bdry  int-ans   grid   hits recall    HV0  HVnad
+tchI-t10000_s0         greedy   0.5250   0.2866  0.245   25.8  0.093 0.9850 0.9529
+tchI-t10000_s0         sel      0.4742   0.3017  0.254   46.1  0.163 0.9890 0.9727
+tchI-t10000_s0         arch        nan      nan    nan   78.9  0.272 0.9903 0.9808
+tchI-t20000_s0         greedy   0.5302   0.2907  0.252   32.2  0.114 0.9907 0.9638
+tchI-t20000_s0         sel      0.4731   0.3126  0.269   53.2  0.184 0.9942 0.9788
+tchI-t20000_s0         arch        nan      nan    nan   91.7  0.310 0.9951 0.9854
+tchI-t30000_s0         greedy   0.5334   0.2595  0.217   38.7  0.136 0.9937 0.9690
+tchI-t30000_s0         sel      0.4530   0.2816  0.240   65.7  0.229 0.9961 0.9835
+tchI-t30000_s0         arch        nan      nan    nan  117.7  0.394 0.9973 0.9903
+tchI-t10000_s1         greedy   0.5186   0.2459  0.217   29.9  0.107 0.9894 0.9613
+tchI-t10000_s1         sel      0.4607   0.2710  0.231   55.1  0.191 0.9938 0.9800
+tchI-t10000_s1         arch        nan      nan    nan   97.9  0.331 0.9948 0.9872
+tchI-t20000_s1         greedy   0.5319   0.2940  0.249   35.5  0.127 0.9918 0.9661
+tchI-t20000_s1         sel      0.4585   0.3062  0.265   60.1  0.211 0.9951 0.9822
+tchI-t20000_s1         arch        nan      nan    nan  102.4  0.348 0.9957 0.9880
+tchI-t30000_s1         greedy   0.5179   0.2853  0.247   35.2  0.125 0.9905 0.9665
+tchI-t30000_s1         sel      0.4454   0.3005  0.256   57.9  0.201 0.9941 0.9811
+tchI-t30000_s1         arch        nan      nan    nan   97.8  0.330 0.9947 0.9870
+tchI-t10000_s2         greedy   0.5312   0.2984  0.254   30.3  0.109 0.9869 0.9604
+tchI-t10000_s2         sel      0.4590   0.3043  0.257   54.7  0.192 0.9924 0.9792
+tchI-t10000_s2         arch        nan      nan    nan   95.7  0.328 0.9931 0.9858
+tchI-t20000_s2         greedy   0.5410   0.2865  0.246   34.2  0.121 0.9910 0.9654
+tchI-t20000_s2         sel      0.4662   0.3038  0.259   58.5  0.205 0.9941 0.9805
+tchI-t20000_s2         arch        nan      nan    nan   99.8  0.342 0.9949 0.9869
+tchI-t30000_s2         greedy   0.5447   0.2896  0.249   38.0  0.135 0.9889 0.9660
+tchI-t30000_s2         sel      0.4612   0.3057  0.255   64.1  0.226 0.9943 0.9825
+tchI-t30000_s2         arch        nan      nan    nan  111.8  0.378 0.9950 0.9888
+tchP-t10000_s0         greedy   0.4597   0.0468  0.054   10.2  0.038 0.9930 0.9078
+tchP-t10000_s0         sel      0.3197   0.0410  0.049   17.2  0.066 0.9966 0.9371
+tchP-t10000_s0         arch        nan      nan    nan   77.4  0.283 0.9987 0.9807
+tchP-t20000_s0         greedy   0.4279   0.0214  0.021    7.7  0.028 0.9935 0.8890
+tchP-t20000_s0         sel      0.2873   0.0221  0.025   11.6  0.042 0.9964 0.9200
+tchP-t20000_s0         arch        nan      nan    nan   58.7  0.205 0.9988 0.9720
+tchP-t30000_s0         greedy   0.4126   0.0261  0.027    7.8  0.030 0.9938 0.8988
+tchP-t30000_s0         sel      0.2692   0.0256  0.025   11.2  0.039 0.9968 0.9254
+tchP-t30000_s0         arch        nan      nan    nan   52.6  0.187 0.9988 0.9728
+tchP-t10000_s1         greedy   0.4064   0.0314  0.030    9.5  0.036 0.9937 0.9071
+tchP-t10000_s1         sel      0.2471   0.0272  0.030   12.9  0.048 0.9966 0.9296
+tchP-t10000_s1         arch        nan      nan    nan   64.8  0.240 0.9989 0.9777
+tchP-t20000_s1         greedy   0.4123   0.0331  0.030    9.5  0.036 0.9942 0.9099
+tchP-t20000_s1         sel      0.2732   0.0315  0.033   14.8  0.057 0.9968 0.9343
+tchP-t20000_s1         arch        nan      nan    nan   64.1  0.236 0.9986 0.9781
+tchP-t30000_s1         greedy   0.4015   0.0400  0.037    8.8  0.031 0.9948 0.9124
+tchP-t30000_s1         sel      0.2629   0.0389  0.039   13.1  0.046 0.9970 0.9338
+tchP-t30000_s1         arch        nan      nan    nan   55.4  0.192 0.9989 0.9770
+tchP-t10000_s2         greedy   0.4377   0.0262  0.025    9.7  0.037 0.9936 0.9063
+tchP-t10000_s2         sel      0.3064   0.0293  0.035   14.8  0.055 0.9966 0.9316
+tchP-t10000_s2         arch        nan      nan    nan   69.9  0.258 0.9988 0.9776
+tchP-t20000_s2         greedy   0.4149   0.0396  0.039   11.0  0.040 0.9940 0.9167
+tchP-t20000_s2         sel      0.3074   0.0348  0.041   15.6  0.056 0.9967 0.9370
+tchP-t20000_s2         arch        nan      nan    nan   64.5  0.226 0.9987 0.9774
+tchP-t30000_s2         greedy   0.3998   0.0322  0.032    9.2  0.034 0.9945 0.9106
+tchP-t30000_s2         sel      0.2937   0.0318  0.029   12.9  0.045 0.9969 0.9284
+tchP-t30000_s2         arch        nan      nan    nan   61.7  0.220 0.9989 0.9778
+tch-t10000_s0          greedy   0.4109   0.0681  0.066   11.1  0.043 0.9927 0.9104
+tch-t10000_s0          sel      0.2797   0.0532  0.054   18.7  0.072 0.9961 0.9396
+tch-t10000_s0          arch        nan      nan    nan   70.7  0.264 0.9981 0.9789
+tch-t20000_s0          greedy   0.4439   0.0385  0.038    7.4  0.028 0.9917 0.8810
+tch-t20000_s0          sel      0.2980   0.0399  0.039   12.8  0.045 0.9950 0.9169
+tch-t20000_s0          arch        nan      nan    nan   49.8  0.183 0.9977 0.9685
+tch-t30000_s0          greedy   0.3748   0.0490  0.048   10.1  0.039 0.9930 0.9086
+tch-t30000_s0          sel      0.2497   0.0447  0.045   14.9  0.055 0.9960 0.9329
+tch-t30000_s0          arch        nan      nan    nan   57.5  0.208 0.9982 0.9761
+tch-t10000_s1          greedy   0.4151   0.0420  0.035    9.8  0.037 0.9931 0.9081
+tch-t10000_s1          sel      0.2868   0.0388  0.043   16.8  0.062 0.9963 0.9369
+tch-t10000_s1          arch        nan      nan    nan   66.8  0.242 0.9984 0.9782
+tch-t20000_s1          greedy   0.4921   0.0174  0.018    6.4  0.023 0.9924 0.8693
+tch-t20000_s1          sel      0.3463   0.0171  0.016   10.4  0.039 0.9957 0.9088
+tch-t20000_s1          arch        nan      nan    nan   50.6  0.189 0.9985 0.9678
+tch-t30000_s1          greedy   0.3913   0.0365  0.036    8.5  0.033 0.9927 0.8986
+tch-t30000_s1          sel      0.2852   0.0314  0.032   11.8  0.044 0.9958 0.9272
+tch-t30000_s1          arch        nan      nan    nan   44.0  0.159 0.9977 0.9686
+tch-t10000_s2          greedy   0.4736   0.0312  0.030    8.7  0.031 0.9932 0.8945
+tch-t10000_s2          sel      0.3164   0.0255  0.023   13.6  0.048 0.9965 0.9260
+tch-t10000_s2          arch        nan      nan    nan   61.5  0.219 0.9986 0.9733
+tch-t20000_s2          greedy   0.4247   0.0268  0.030    8.4  0.031 0.9931 0.8959
+tch-t20000_s2          sel      0.2866   0.0240  0.028   12.5  0.045 0.9964 0.9248
+tch-t20000_s2          arch        nan      nan    nan   56.9  0.203 0.9987 0.9729
+tch-t30000_s2          greedy   0.3787   0.0237  0.027    8.7  0.032 0.9932 0.8979
+tch-t30000_s2          sel      0.2677   0.0248  0.028   12.6  0.046 0.9962 0.9243
+tch-t30000_s2          arch        nan      nan    nan   49.6  0.179 0.9983 0.9693
+
+== Learned part at 30000 steps, mean over seeds ==
+tch   greedy off-boundary 0.3816  interior answers 0.0364  hits 9.1  recall 0.034  HV0 0.9930  HVnad 0.9017
+tch   sel    off-boundary 0.2675  interior answers 0.0336  hits 13.1  recall 0.048  HV0 0.9960  HVnad 0.9282
+tch   arch   off-boundary nan  interior answers nan  hits 50.4  recall 0.182  HV0 0.9981  HVnad 0.9713
+tchI  greedy off-boundary 0.5320  interior answers 0.2781  hits 37.3  recall 0.132  HV0 0.9911  HVnad 0.9671
+tchI  sel    off-boundary 0.4532  interior answers 0.2959  hits 62.6  recall 0.219  HV0 0.9949  HVnad 0.9823
+tchI  arch   off-boundary nan  interior answers nan  hits 109.1  recall 0.367  HV0 0.9956  HVnad 0.9887
+tchP  greedy off-boundary 0.4046  interior answers 0.0328  hits 8.6  recall 0.032  HV0 0.9944  HVnad 0.9073
+tchP  sel    off-boundary 0.2753  interior answers 0.0321  hits 12.4  recall 0.043  HV0 0.9969  HVnad 0.9292
+tchP  arch   off-boundary nan  interior answers nan  hits 56.5  recall 0.200  HV0 0.9989  HVnad 0.9759
+
+== Exact-part facts (re-checked) ==
+F1: HELD  exact off-boundary answers outside the window: far 0, ideal 0
+F2: HELD  exact off-boundary share: far 0.0032, ideal 0.2713
+F3: NOT HELD  exact answers beaten by a point found by anything, exact or learned (checks the MIPs, 1e-8 relative): far 0, ideal 2
+
+== Pre-stated predictions (final step, mean over seeds) ==
+L0: HELD  greedy HV0 per arm: tch 0.9930, tchI 0.9911, tchP 0.9944  (if NOT HELD, an arm is undertrained and L1-L6 say little)
+L1: HELD  greedy interior-answer share: tchI 0.2781, tch 0.0364, tchP 0.0328
+L2: NOT HELD  far-reference controls vs the far window share Pr(W) = 0.0231: tch 0.0364, tchP 0.0328
+L3: NOT HELD  distinct interior hits per instance (greedy): tchI 37.3, tch 9.1, tchP 8.6
+L4: HELD  largest greedy HV0 gap between tchI and a control: 0.0033
+L5: HELD  interior hits, archive vs greedy: tch 50.4 vs 9.1, tchP 56.5 vs 8.6
+L6: HELD  greedy interior-answer share: tch 0.0364, tchP 0.0328

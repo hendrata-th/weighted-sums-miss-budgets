@@ -1,0 +1,3 @@
+n= 50: best stealth bound of Lemma 18, mean 289.8%  (d 9.29%, mu 1.59, L 1.92, l 0.160, tau 78.9%); d x n = 4.64, bound x sqrt(n) = 20.49
+n=100: best stealth bound of Lemma 18, mean 247.4%  (d 6.08%, mu 1.26, L 1.60, l 0.127, tau 70.1%); d x n = 6.08, bound x sqrt(n) = 24.74
+n=200: best stealth bound of Lemma 18, mean 199.8%  (d 4.09%, mu 1.10, L 1.66, l 0.112, tau 59.5%); d x n = 8.19, bound x sqrt(n) = 28.26

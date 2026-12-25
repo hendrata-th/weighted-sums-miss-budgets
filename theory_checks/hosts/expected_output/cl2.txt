@@ -1,0 +1,32 @@
+n=60 phi=0.10 kappa=1.00 pareto   703 uns  87.3%  generous st  16.9 dm  18.7  practical st  50.8 dm  23.8  HV 3.93%  (0s)
+     worst st budget: opt [(2, 19), (2, 18), (2, 17)] sweep [(3, 27), (3, 27)]
+n=60 phi=0.10 kappa=1.05 pareto   701 uns  86.0%  generous st  16.7 dm  18.5  practical st  16.7 dm  18.5  HV 3.83%  (0s)
+     worst st budget: opt [(6, 16), (0, 20), (0, 18)] sweep [(6, 24), (0, 30)]
+n=60 phi=0.10 kappa=1.10 pareto   706 uns  86.4%  generous st  16.4 dm  18.3  practical st  16.4 dm  18.3  HV 3.72%  (0s)
+     worst st budget: opt [(6, 17), (0, 20), (0, 17)] sweep [(6, 24), (0, 30)]
+n=60 phi=0.10 kappa=1.25 pareto   708 uns  86.2%  generous st  15.8 dm  18.5  practical st  15.8 dm  18.5  HV 3.28%  (0s)
+     worst st budget: opt [(6, 19), (0, 19), (0, 16)] sweep [(6, 25), (0, 29)]
+n=60 phi=0.10 kappa=1.50 pareto   731 uns  87.0%  generous st  14.4 dm  16.0  practical st  14.4 dm  16.0  HV 2.60%  (0s)
+     worst st budget: opt [(6, 22), (0, 17), (0, 15)] sweep [(6, 26), (0, 28)]
+n=60 phi=0.10 kappa=2.00 pareto   782 uns  88.1%  generous st  11.7 dm  11.4  practical st  11.7 dm  11.4  HV 1.58%  (0s)
+     worst st budget: opt [(6, 26), (0, 15), (0, 13)] sweep [(6, 28), (0, 26)]
+n=60 phi=0.10 kappa=3.00 pareto   896 uns  90.1%  generous st   8.2 dm   6.0  practical st   8.2 dm   6.0  HV 0.71%  (0s)
+     worst st budget: opt [(6, 31), (0, 13), (0, 10)] sweep [(6, 32), (0, 22)]
+n=60 phi=0.10 kappa=4.00 pareto  1016 uns  90.9%  generous st   2.0 dm   2.3  practical st   5.0 dm   8.0  HV 0.33%  (0s)
+     worst st budget: opt [(6, 33), (0, 8), (0, 7), (0, 6)] sweep [(6, 33), (0, 11), (0, 10)]
+n=60 phi=0.30 kappa=1.00 pareto   703 uns  87.3%  generous st  16.9 dm  18.7  practical st  50.8 dm  23.8  HV 3.93%  (0s)
+     worst st budget: opt [(6, 15), (6, 14), (6, 13)] sweep [(9, 21), (9, 21)]
+n=60 phi=0.30 kappa=1.05 pareto   706 uns  85.8%  generous st  16.3 dm  19.2  practical st  16.3 dm  19.2  HV 3.51%  (0s)
+     worst st budget: opt [(18, 6), (0, 19), (0, 17)] sweep [(18, 13), (0, 29)]
+n=60 phi=0.30 kappa=1.10 pareto   708 uns  86.3%  generous st  15.4 dm  17.9  practical st  15.4 dm  17.9  HV 3.18%  (0s)
+     worst st budget: opt [(18, 8), (0, 18), (0, 16)] sweep [(18, 13), (0, 29)]
+n=60 phi=0.30 kappa=1.25 pareto   743 uns  86.1%  generous st  13.9 dm  14.8  practical st  13.9 dm  14.8  HV 2.26%  (0s)
+     worst st budget: opt [(18, 11), (0, 17), (0, 14)] sweep [(18, 15), (0, 27)]
+n=60 phi=0.30 kappa=1.50 pareto   798 uns  87.5%  generous st  11.1 dm   9.9  practical st  11.1 dm  12.6  HV 1.33%  (0s)
+     worst st budget: opt [(18, 15), (0, 15), (0, 12)] sweep [(18, 17), (0, 25)]
+n=60 phi=0.30 kappa=2.00 pareto   934 uns  89.1%  generous st   4.2 dm   7.4  practical st   8.2 dm  16.9  HV 0.52%  (0s)
+     worst st budget: opt [(18, 17), (0, 9), (0, 9), (0, 7)] sweep [(18, 18), (0, 12), (0, 12)]
+n=60 phi=0.30 kappa=3.00 pareto  1143 uns  92.0%  generous st   3.4 dm  10.6  practical st   4.5 dm  22.3  HV 0.41%  (0s)
+     worst st budget: opt [(18, 24), (0, 7), (0, 6), (0, 5)] sweep [(18, 25), (0, 9), (0, 8)]
+n=60 phi=0.30 kappa=4.00 pareto  1278 uns  93.2%  generous st   2.5 dm  12.5  practical st   4.5 dm  24.9  HV 0.33%  (0s)
+     worst st budget: opt [(18, 27), (0, 2), (0, 1), (0, 1)] sweep [(18, 28), (0, 1), (0, 1), (0, 1)]

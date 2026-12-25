@@ -1,0 +1,170 @@
+[
+ {
+  "id": 0,
+  "kind": "er",
+  "N": 50,
+  "p_in": 0.5,
+  "p_out": 0.5,
+  "seed": 1000
+ },
+ {
+  "id": 1,
+  "kind": "er",
+  "N": 50,
+  "p_in": 0.5,
+  "p_out": 0.5,
+  "seed": 1001
+ },
+ {
+  "id": 2,
+  "kind": "er",
+  "N": 50,
+  "p_in": 0.8,
+  "p_out": 0.8,
+  "seed": 1002
+ },
+ {
+  "id": 3,
+  "kind": "er",
+  "N": 50,
+  "p_in": 0.8,
+  "p_out": 0.8,
+  "seed": 1003
+ },
+ {
+  "id": 4,
+  "kind": "er",
+  "N": 100,
+  "p_in": 0.5,
+  "p_out": 0.5,
+  "seed": 1004
+ },
+ {
+  "id": 5,
+  "kind": "er",
+  "N": 100,
+  "p_in": 0.5,
+  "p_out": 0.5,
+  "seed": 1005
+ },
+ {
+  "id": 6,
+  "kind": "er",
+  "N": 100,
+  "p_in": 0.8,
+  "p_out": 0.8,
+  "seed": 1006
+ },
+ {
+  "id": 7,
+  "kind": "er",
+  "N": 100,
+  "p_in": 0.8,
+  "p_out": 0.8,
+  "seed": 1007
+ },
+ {
+  "id": 8,
+  "kind": "er",
+  "N": 200,
+  "p_in": 0.5,
+  "p_out": 0.5,
+  "seed": 1008
+ },
+ {
+  "id": 9,
+  "kind": "er",
+  "N": 200,
+  "p_in": 0.5,
+  "p_out": 0.5,
+  "seed": 1009
+ },
+ {
+  "id": 10,
+  "kind": "er",
+  "N": 200,
+  "p_in": 0.8,
+  "p_out": 0.8,
+  "seed": 1010
+ },
+ {
+  "id": 11,
+  "kind": "er",
+  "N": 200,
+  "p_in": 0.8,
+  "p_out": 0.8,
+  "seed": 1011
+ },
+ {
+  "id": 12,
+  "kind": "sbm",
+  "label": "weak",
+  "N": 100,
+  "p_in": 0.6,
+  "p_out": 0.4,
+  "seed": 1012
+ },
+ {
+  "id": 13,
+  "kind": "sbm",
+  "label": "weak",
+  "N": 100,
+  "p_in": 0.6,
+  "p_out": 0.4,
+  "seed": 1013
+ },
+ {
+  "id": 14,
+  "kind": "sbm",
+  "label": "strong",
+  "N": 100,
+  "p_in": 0.8,
+  "p_out": 0.2,
+  "seed": 1014
+ },
+ {
+  "id": 15,
+  "kind": "sbm",
+  "label": "strong",
+  "N": 100,
+  "p_in": 0.8,
+  "p_out": 0.2,
+  "seed": 1015
+ },
+ {
+  "id": 16,
+  "kind": "sbm",
+  "label": "weak",
+  "N": 200,
+  "p_in": 0.6,
+  "p_out": 0.4,
+  "seed": 1016
+ },
+ {
+  "id": 17,
+  "kind": "sbm",
+  "label": "weak",
+  "N": 200,
+  "p_in": 0.6,
+  "p_out": 0.4,
+  "seed": 1017
+ },
+ {
+  "id": 18,
+  "kind": "sbm",
+  "label": "strong",
+  "N": 200,
+  "p_in": 0.8,
+  "p_out": 0.2,
+  "seed": 1018
+ },
+ {
+  "id": 19,
+  "kind": "sbm",
+  "label": "strong",
+  "N": 200,
+  "p_in": 0.8,
+  "p_out": 0.2,
+  "seed": 1019
+ }
+]

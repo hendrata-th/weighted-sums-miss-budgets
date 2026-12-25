@@ -1,0 +1,1 @@
+1000 sup 1500 pred 1499 N+floor(N/2)-1 = 1499 extra 1 missing 0 | extreme 81 all balanced: True k: 81

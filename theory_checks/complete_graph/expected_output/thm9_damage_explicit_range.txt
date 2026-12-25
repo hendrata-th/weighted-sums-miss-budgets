@@ -1,0 +1,2 @@
+R_st formula at N = 8, 25, 50, 200: 1/7, 17/100, 207/1225, 833/4975
+explicit-range inequality fails at N in (8, 54) -> holds for all N >= 55 (checked to N = 5000)

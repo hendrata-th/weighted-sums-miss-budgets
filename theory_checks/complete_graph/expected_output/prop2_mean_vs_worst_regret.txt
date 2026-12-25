@@ -1,0 +1,1 @@
+N=200 pts=7013 int r_st=0.02493 int r_dm=0.02493 HV(F)=0.6437 HV-loss ratio=0.0387 Pareto means 0.0228/0.0309 worst 0.1674/0.1926

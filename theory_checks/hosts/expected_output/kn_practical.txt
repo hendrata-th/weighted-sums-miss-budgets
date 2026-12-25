@@ -1,0 +1,5 @@
+N=  40 generous st  16.9% dm  18.2% | practical st  51.2% dm  23.1%  (practical worst budget Susp/Smax 0.256, PC/M 0.488)
+N=  80 generous st  16.8% dm  18.9% | practical st  50.6% dm  24.1%  (practical worst budget Susp/Smax 0.253, PC/M 0.494)
+N= 160 generous st  16.8% dm  19.2% | practical st  50.3% dm  24.5%  (practical worst budget Susp/Smax 0.252, PC/M 0.497)
+N= 200 generous st  16.7% dm  19.3% | practical st  50.2% dm  24.6%  (practical worst budget Susp/Smax 0.251, PC/M 0.498)
+N= 320 generous st  16.7% dm  19.3% | practical st  50.2% dm  24.8%  (practical worst budget Susp/Smax 0.251, PC/M 0.498)

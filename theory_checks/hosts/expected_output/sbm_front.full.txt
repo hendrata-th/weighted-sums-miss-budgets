@@ -1,0 +1,43 @@
+K_N check passed (W = 1 reproduces kn_dp exactly)
+n=  40 ER control         W=(0.5,0.5,0.5) pareto   324 sup   60 ext  13 uns  81.5%  sweep worst st  16.9% dm  18.2%  HV loss 3.94%  (0s)
+      worst stealth budget: optimum [(7, 7), (6, 8), (7, 5)], sweep answers [(10, 10), (10, 10)]
+n=  40 weak assortative   W=(0.6,0.6,0.4) pareto   296 sup   41 ext  12 uns  86.1%  sweep worst st  35.8% dm  16.6%  HV loss 7.24%  (0s)
+      worst stealth budget: optimum [(11, 20), (9, 0)], sweep answers [(20, 20)]
+n=  40 assortative        W=(0.7,0.7,0.3) pareto   271 sup   98 ext  10 uns  63.8%  sweep worst st  18.5% dm   8.4%  HV loss 1.72%  (0s)
+      worst stealth budget: optimum [(16, 20), (4, 0)], sweep answers [(20, 20)]
+n=  40 strong assortative W=(0.8,0.8,0.2) pareto   256 sup   98 ext  10 uns  61.7%  sweep worst st   5.0% dm   9.0%  HV loss 0.84%  (0s)
+      worst stealth budget: optimum [(19, 20), (1, 0)], sweep answers [(20, 20)]
+n=  40 very strong        W=(0.9,0.9,0.1) pareto   246 sup   98 ext  10 uns  60.2%  sweep worst st   4.1% dm   9.6%  HV loss 0.74%  (0s)
+      worst stealth budget: optimum [(0, 8), (7, 0), (7, 0), (6, 0), (0, 6), (0, 6)], sweep answers [(0, 10), (0, 10), (7, 0), (7, 0), (6, 0)]
+n=  40 core-periphery     W=(0.9,0.1,0.5) pareto   537 sup   53 ext  31 uns  90.1%  sweep worst st   4.4% dm  12.2%  HV loss 0.89%  (0s)
+      worst stealth budget: optimum [(20, 15), (0, 2), (0, 1), (0, 1), (0, 1)], sweep answers [(20, 16), (0, 1), (0, 1), (0, 1), (0, 1)]
+n=  40 disassortative     W=(0.3,0.3,0.7) pareto   321 sup   49 ext  10 uns  84.7%  sweep worst st  16.8% dm  17.6%  HV loss 4.37%  (0s)
+      worst stealth budget: optimum [(7, 8), (7, 6), (6, 6)], sweep answers [(10, 10), (10, 10)]
+n=  80 ER control         W=(0.5,0.5,0.5) pareto  1223 sup  119 ext  20 uns  90.3%  sweep worst st  16.8% dm  18.9%  HV loss 3.91%  (1s)
+      worst stealth budget: optimum [(13, 15), (14, 12), (13, 13)], sweep answers [(20, 20), (20, 20)]
+n=  80 weak assortative   W=(0.6,0.6,0.4) pareto  1117 sup   86 ext  18 uns  92.3%  sweep worst st  35.3% dm  17.2%  HV loss 7.18%  (1s)
+      worst stealth budget: optimum [(22, 40), (18, 0)], sweep answers [(40, 40)]
+n=  80 assortative        W=(0.7,0.7,0.3) pareto  1047 sup  278 ext  14 uns  73.4%  sweep worst st  18.4% dm   8.3%  HV loss 1.81%  (1s)
+      worst stealth budget: optimum [(33, 39), (7, 0), (0, 1)], sweep answers [(40, 40)]
+n=  80 strong assortative W=(0.8,0.8,0.2) pareto  1001 sup  278 ext  14 uns  72.2%  sweep worst st   7.4% dm   9.0%  HV loss 0.90%  (1s)
+      worst stealth budget: optimum [(38, 39), (1, 0), (1, 0), (0, 1)], sweep answers [(40, 40)]
+n=  80 very strong        W=(0.9,0.9,0.1) pareto   968 sup  278 ext  14 uns  71.3%  sweep worst st   4.2% dm   9.5%  HV loss 0.75%  (1s)
+      worst stealth budget: optimum [(14, 0), (0, 14), (0, 14), (13, 0), (13, 0), (0, 12)], sweep answers [(0, 20), (0, 20), (14, 0), (13, 0), (13, 0)]
+n=  80 core-periphery     W=(0.9,0.1,0.5) pareto  2403 sup  106 ext  56 uns  95.6%  sweep worst st   4.2% dm  12.7%  HV loss 0.74%  (1s)
+      worst stealth budget: optimum [(14, 0), (14, 0), (12, 0), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1)], sweep answers [(20, 0), (20, 0), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1)]
+n=  80 disassortative     W=(0.3,0.3,0.7) pareto  1215 sup  100 ext  14 uns  91.8%  sweep worst st  16.8% dm  18.7%  HV loss 4.15%  (1s)
+      worst stealth budget: optimum [(14, 14), (13, 14), (13, 12)], sweep answers [(20, 20), (20, 20)]
+n= 120 ER control         W=(0.5,0.5,0.5) pareto  2619 sup  179 ext  23 uns  93.2%  sweep worst st  16.8% dm  19.2%  HV loss 3.89%  (11s)
+      worst stealth budget: optimum [(20, 21), (20, 20), (20, 19)], sweep answers [(30, 30), (30, 30)]
+n= 120 weak assortative   W=(0.6,0.6,0.4) pareto  2353 sup  126 ext  23 uns  94.6%  sweep worst st  36.1% dm  16.8%  HV loss 7.05%  (12s)
+      worst stealth budget: optimum [(32, 60), (28, 0)], sweep answers [(60, 60)]
+n= 120 assortative        W=(0.7,0.7,0.3) pareto  2274 sup  525 ext  16 uns  76.9%  sweep worst st  19.5% dm   8.4%  HV loss 1.84%  (12s)
+      worst stealth budget: optimum [(47, 60), (13, 0)], sweep answers [(60, 60)]
+n= 120 strong assortative W=(0.8,0.8,0.2) pareto  2174 sup  525 ext  16 uns  75.9%  sweep worst st   8.1% dm   9.0%  HV loss 0.92%  (12s)
+      worst stealth budget: optimum [(56, 59), (4, 0), (0, 1)], sweep answers [(60, 60)]
+n= 120 very strong        W=(0.9,0.9,0.1) pareto  2110 sup  525 ext  16 uns  75.1%  sweep worst st   4.2% dm   9.5%  HV loss 0.75%  (11s)
+      worst stealth budget: optimum [(0, 21), (20, 0), (20, 0), (20, 0), (0, 20), (0, 19)], sweep answers [(0, 30), (0, 30), (20, 0), (20, 0), (20, 0)]
+n= 120 core-periphery     W=(0.9,0.1,0.5) pareto  5715 sup  158 ext  79 uns  97.2%  sweep worst st   4.2% dm  12.9%  HV loss 0.68%  (11s)
+      worst stealth budget: optimum [(21, 0), (20, 0), (19, 0), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1)], sweep answers [(30, 0), (30, 0), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1)]
+n= 120 disassortative     W=(0.3,0.3,0.7) pareto  2591 sup  149 ext  16 uns  94.2%  sweep worst st  16.8% dm  19.0%  HV loss 4.06%  (11s)
+      worst stealth budget: optimum [(20, 21), (20, 20), (20, 19)], sweep answers [(30, 30), (30, 30)]

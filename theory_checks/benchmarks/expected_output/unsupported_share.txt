@@ -1,0 +1,8 @@
+Graph test hosts, f(k) = k                 instances  48  Pareto points per instance  28.96  unsupported  37.7% (pooled),  36.5% (mean over instances)
+Graph test hosts, f(k) = k^2               instances  48  Pareto points per instance  30.15  unsupported  37.4% (pooled),  36.4% (mean over instances)
+Bi-objective knapsack, n = 50              instances  40  Pareto points per instance  46.42  unsupported  77.8% (pooled),  76.0% (mean over instances)
+Bi-objective knapsack, n = 100             instances  40  Pareto points per instance 145.47  unsupported  87.0% (pooled),  86.3% (mean over instances)
+Bi-objective knapsack, n = 200             instances  40  Pareto points per instance 334.43  unsupported  91.4% (pooled),  91.2% (mean over instances)
+Bi-objective TSP, n = 10                   instances  20  Pareto points per instance  19.85  unsupported  63.5% (pooled),  60.9% (mean over instances)
+Bi-objective TSP, n = 11                   instances  20  Pareto points per instance  25.25  unsupported  69.9% (pooled),  67.6% (mean over instances)
+Bi-objective TSP, n = 13                   instances  40  Pareto points per instance  36.10  unsupported  74.6% (pooled),  73.8% (mean over instances)

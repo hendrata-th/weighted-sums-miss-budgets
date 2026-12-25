@@ -1,0 +1,9 @@
+int eta* over scallop k: (10*k**4 - 10*k**2 + k + 4)/(10*k**3*(k + 1)**3)  matches: True
+loss_k: (10*k**2 - k - 4)/(10*k**3*(k + 1)**3)  partial fractions match: True  k=2: 17/1080
+(2k+1)/(k(k+1)^3) partial fractions match: True
+Delta = 0.442877163689
+loss (L)      : 0.02466488005749536617994471  vs 11D/10-37/80: -1.18e-41
+HV(supported) : 0.619622836311367848927323  vs 17/16-D: 0.0
+HV(front)     : 0.6442877163688632151072677  vs 3/5+D/10: -1.15e-41
+ratio         : 0.03828239997574995988727991  vs (88D-37)/(8D+48): -1.65e-41
+scallop k=2 (B3 to B2): 17/1080 = 0.0157407, share of the total loss 0.6382

@@ -1,0 +1,7 @@
+V(B2)-V(B3) = 0
+V(Q*)-V(B3) = 4*n**3
+PC(Q*) = 3*n*(22*n - 3)  PC(B3) = 9*n*(6*n - 1)  PC(B2) = 9*n*(9*n - 1)
+Delta^2 g = -2*N + 3*s + 1
+T_pair - (t-2)/2 * P_pair = -t*(t - 2)*(t - 1)/12 (independent of u?) True
+m(lambda) = (2*lambda*(N - 2) - 1)/(3*lambda)  ; lambda_t: [-2/(-4*N + 3*t + 2)]
+ties (N, t) up to 3000: [(4, 2), (5, 3), (7, 4), (18, 10), (36, 20), (54, 30)] ... 169 True

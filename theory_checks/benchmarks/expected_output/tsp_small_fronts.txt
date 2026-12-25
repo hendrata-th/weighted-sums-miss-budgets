@@ -1,0 +1,2 @@
+TSP n=10: 20 instances (seed 0), Pareto points per instance 19.85, unsupported 63.5%  (fronts agree with exact/tsp_exact.py: True)
+TSP n=11: 20 instances (seed 1), Pareto points per instance 25.25, unsupported 69.9%  (fronts agree with exact/tsp_exact.py: True)

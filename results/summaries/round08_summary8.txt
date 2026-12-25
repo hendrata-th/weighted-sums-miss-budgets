@@ -1,0 +1,146 @@
+========================================================================================================================
+ITEM 1. Re-scoring with float32 answers snapped to the exact Pareto values (round 7 scoring -> snapped)
+========================================================================================================================
+kp50: exact sweep
+  exact sweep (generous)                 sup 100.0%  uns   0.0%  ratio   inf  HV 0.973  worst r1/r2  18.5 /  20.1   
+  EMNH_sel (round-7 scoring)             sup  54.6%  uns   6.2%  ratio   8.8  HV 0.981  worst r1/r2  17.7 /  17.6  beats 
+  EMNH_sel (snapped)                     sup  82.3%  uns  13.4%  ratio   6.1  HV 0.981  worst r1/r2  16.0 /  16.4  beats counts [exact, snapped, near, total] [4, 3775, 0, 4040]
+  EMNH_arch (round-7 scoring)            sup  62.9%  uns  27.9%  ratio   2.3  HV 0.995  worst r1/r2  10.0 /   9.0  beats 
+  EMNH_arch (snapped)                    sup  88.6%  uns  50.3%  ratio   1.8  HV 0.995  worst r1/r2   8.3 /   7.6  beats counts [exact, snapped, near, total] [1, 1459, 0, 1731]
+  NHDE-P_sel (round-7 scoring)           sup  51.9%  uns  13.4%  ratio   3.9  HV 0.985  worst r1/r2  15.5 /  13.3  beats 
+  NHDE-P_sel (snapped)                   sup  78.6%  uns  24.7%  ratio   3.2  HV 0.985  worst r1/r2  14.2 /  11.8  beats counts [exact, snapped, near, total] [0, 1634, 0, 7920]
+tsp: exact sweep
+  exact sweep (generous)                 sup 100.0%  uns   0.0%  ratio   inf  HV 0.959  worst r1/r2  24.6 /  22.8   
+  EMNH_sel (round-7 scoring)             sup  50.1%  uns   6.7%  ratio   7.5  HV 0.969  worst r1/r2  23.5 /  22.9  - 
+  EMNH_sel (snapped)                     sup  88.8%  uns  16.9%  ratio   5.3  HV 0.969  worst r1/r2  21.0 /  19.6  beats counts [exact, snapped, near, total] [0, 3729, 0, 4040]
+  EMNH_arch (round-7 scoring)            sup  56.1%  uns  26.1%  ratio   2.2  HV 0.995  worst r1/r2  12.0 /  11.7  beats 
+  EMNH_arch (snapped)                    sup  96.2%  uns  60.9%  ratio   1.6  HV 0.995  worst r1/r2   7.5 /   7.2  beats counts [exact, snapped, near, total] [0, 1087, 0, 1200]
+  NHDE-P_sel (round-7 scoring)           sup  65.9%  uns  30.3%  ratio   2.2  HV 0.993  worst r1/r2  12.3 /  13.1  beats 
+  NHDE-P_sel (snapped)                   sup  99.7%  uns  60.8%  ratio   1.6  HV 0.993  worst r1/r2   7.8 /   7.9  beats counts [exact, snapped, near, total] [0, 1504, 0, 8480]
+ours on PMOCO's law, KP50 (r4):
+  pm-bud t15000 sel, 5 seeds (r4-7)      sup  35.7%  uns   6.7%  ratio   5.3  HV 0.974  worst r1/r2  22.9 /  14.9  - 
+  pm-bud t15000 sel (snapped)            sup  59.5%  uns  13.9%  ratio   4.3  HV 0.974  worst r1/r2  20.5 /  13.9  - 
+  pm-pen t15000 sel, 5 seeds (r4-7)      sup  36.9%  uns   7.2%  ratio   5.1  HV 0.976  worst r1/r2  22.8 /  14.7  - 
+  pm-pen t15000 sel (snapped)            sup  62.6%  uns  15.2%  ratio   4.1  HV 0.976  worst r1/r2  20.2 /  13.4  - 
+  pm-tchI t15000 sel, 5 seeds (r4-7)     sup  54.8%  uns  16.2%  ratio   3.4  HV 0.990  worst r1/r2  13.2 /  12.6  beats 
+  pm-tchI t15000 sel (snapped)           sup  80.2%  uns  30.3%  ratio   2.6  HV 0.990  worst r1/r2  11.6 /  11.0  beats 
+  pm-ws t15000 sel, 5 seeds (r4-7)       sup  53.9%  uns   6.5%  ratio   8.2  HV 0.975  worst r1/r2  19.2 /  18.5  - 
+  pm-ws t15000 sel (snapped)             sup  72.3%  uns   9.4%  ratio   7.7  HV 0.975  worst r1/r2  18.7 /  17.7  - 
+ours on PMOCO's law, KP50 (r5):
+  pm-budR t15000 sel, 5 seeds (r4-7)     sup  49.1%  uns  12.9%  ratio   3.8  HV 0.986  worst r1/r2  17.5 /  12.3  beats 
+  pm-budR t15000 sel (snapped)           sup  74.8%  uns  24.3%  ratio   3.1  HV 0.986  worst r1/r2  14.8 /  11.0  beats 
+  pm-penR t15000 sel, 5 seeds (r4-7)     sup  50.3%  uns  12.9%  ratio   3.9  HV 0.986  worst r1/r2  17.6 /  12.0  beats 
+  pm-penR t15000 sel (snapped)           sup  74.5%  uns  24.2%  ratio   3.1  HV 0.986  worst r1/r2  15.4 /  11.0  beats 
+========================================================================================================================
+KP50: 40 instances, 46 Pareto values per instance, 77.8% unsupported
+========================================================================================================================
+  exact sweep (generous)                 sup 100.0%  uns   0.0%  ratio   inf  HV 0.973  worst r1/r2  18.5 /  20.1   
+  exact sweep (practical)                sup 100.0%  uns   0.0%  ratio   inf  HV 0.973  worst r1/r2  18.5 /  20.1   
+  NSGA-II p100g400                       sup  76.9%  uns  72.6%  ratio   1.1  HV 0.993  worst r1/r2  10.1 /   8.8  beats (dominating exact: 0)
+  NSGA-II p200g1000                      sup  94.4%  uns  95.6%  ratio   1.0  HV 0.999  worst r1/r2   1.6 /   2.2  beats (dominating exact: 0)
+  NSGA-II p200g5000                      sup  99.0%  uns  99.7%  ratio   1.0  HV 1.000  worst r1/r2   0.0 /   0.2  beats (dominating exact: 0)
+========================================================================================================================
+KP100: 40 instances, 145 Pareto values per instance, 87.0% unsupported
+========================================================================================================================
+  exact sweep (generous)                 sup 100.0%  uns   0.0%  ratio   inf  HV 0.984  worst r1/r2  13.9 /  12.2   
+  exact sweep (practical)                sup 100.0%  uns   0.0%  ratio   inf  HV 0.984  worst r1/r2  13.9 /  12.2   
+  PMOCO published KP100, greedy          sup  19.5%  uns   3.1%  ratio   6.3  HV 0.966  worst r1/r2  16.1 /  18.2  - 
+  PMOCO published KP100, sel             sup  27.8%  uns   4.3%  ratio   6.4  HV 0.971  worst r1/r2  14.9 /  15.9  - 
+  PMOCO published KP100, arch            sup  46.7%  uns  12.4%  ratio   3.8  HV 0.988  worst r1/r2  10.7 /  10.5  beats 
+  EMNH_sel (snapped)                     sup  73.0%  uns   8.0%  ratio   9.1  HV 0.986  worst r1/r2  11.5 /  11.9  beats 
+  EMNH_arch (snapped)                    sup  79.4%  uns  34.5%  ratio   2.3  HV 0.997  worst r1/r2   4.9 /   5.7  beats 
+  NHDE-P_sel (snapped)                   sup  69.3%  uns  17.7%  ratio   3.9  HV 0.992  worst r1/r2   8.1 /   7.6  beats 
+  NSGA-II p100g400                       sup  29.8%  uns  23.8%  ratio   1.3  HV 0.965  worst r1/r2  29.8 /  34.3  - (dominating exact: 0)
+  NSGA-II p200g1000                      sup  60.3%  uns  56.4%  ratio   1.1  HV 0.988  worst r1/r2  18.3 /  21.2  - (dominating exact: 0)
+  NSGA-II p200g5000                      sup  79.0%  uns  81.4%  ratio   1.0  HV 0.996  worst r1/r2   8.1 /  10.7  beats (dominating exact: 0)
+  budR-ft t2000 arch                     sup  57.3%  uns  23.1%  ratio   2.5  HV 0.992  worst r1/r2  10.0 /   8.6  beats beats on 4/5 seeds
+  budR-ft t2000 greedy                   sup  23.8%  uns   5.3%  ratio   4.5  HV 0.974  worst r1/r2  20.7 /  13.9  - beats on 0/5 seeds
+  budR-ft t2000 sel                      sup  41.4%  uns  10.7%  ratio   3.9  HV 0.986  worst r1/r2  13.3 /  10.2  beats beats on 4/5 seeds
+  tch-ft t2000 arch                      sup  55.5%  uns  16.8%  ratio   3.3  HV 0.991  worst r1/r2   9.3 /   9.4  beats beats on 3/3 seeds
+  tch-ft t2000 greedy                    sup  21.2%  uns   3.4%  ratio   6.3  HV 0.964  worst r1/r2  17.7 /  17.9  - beats on 0/3 seeds
+  tch-ft t2000 sel                       sup  29.3%  uns   4.3%  ratio   6.8  HV 0.970  worst r1/r2  15.6 /  15.2  - beats on 0/3 seeds
+  tchI-ft t2000 arch                     sup  62.0%  uns  33.0%  ratio   1.9  HV 0.992  worst r1/r2   8.4 /  16.5  - beats on 0/5 seeds
+  tchI-ft t2000 greedy                   sup  18.7%  uns   4.7%  ratio   4.0  HV 0.966  worst r1/r2  21.9 /  27.4  - beats on 0/5 seeds
+  tchI-ft t2000 sel                      sup  45.6%  uns  14.9%  ratio   3.1  HV 0.987  worst r1/r2  11.8 /  17.2  - beats on 0/5 seeds
+  budR-ft t5000 arch                     sup  55.5%  uns  20.6%  ratio   2.7  HV 0.992  worst r1/r2   9.8 /   9.1  beats beats on 5/5 seeds
+  budR-ft t5000 greedy                   sup  27.0%  uns   6.0%  ratio   4.5  HV 0.979  worst r1/r2  17.4 /  13.3  - beats on 0/5 seeds
+  budR-ft t5000 sel                      sup  41.5%  uns  10.3%  ratio   4.0  HV 0.987  worst r1/r2  12.6 /  10.3  beats beats on 4/5 seeds
+  tch-ft t5000 arch                      sup  56.1%  uns  16.3%  ratio   3.4  HV 0.991  worst r1/r2   9.0 /   9.9  beats beats on 3/3 seeds
+  tch-ft t5000 greedy                    sup  21.0%  uns   3.1%  ratio   6.8  HV 0.962  worst r1/r2  19.0 /  18.2  - beats on 0/3 seeds
+  tch-ft t5000 sel                       sup  29.9%  uns   3.8%  ratio   7.8  HV 0.969  worst r1/r2  16.0 /  15.6  - beats on 0/3 seeds
+  tchI-ft t5000 arch                     sup  56.4%  uns  25.4%  ratio   2.2  HV 0.991  worst r1/r2  11.2 /  13.0  - beats on 3/5 seeds
+  tchI-ft t5000 greedy                   sup  23.2%  uns   5.9%  ratio   3.9  HV 0.976  worst r1/r2  18.9 /  20.0  - beats on 0/5 seeds
+  tchI-ft t5000 sel                      sup  44.1%  uns  14.1%  ratio   3.1  HV 0.988  worst r1/r2  12.9 /  14.3  - beats on 1/5 seeds
+  budR-ft t10000 arch                    sup  59.7%  uns  21.0%  ratio   2.8  HV 0.993  worst r1/r2   9.3 /   8.8  beats beats on 5/5 seeds
+  budR-ft t10000 greedy                  sup  29.7%  uns   6.3%  ratio   4.8  HV 0.980  worst r1/r2  15.6 /  12.5  - beats on 0/5 seeds
+  budR-ft t10000 sel                     sup  45.6%  uns  10.9%  ratio   4.2  HV 0.988  worst r1/r2  12.3 /   9.5  beats beats on 5/5 seeds
+  tch-ft t10000 arch                     sup  53.7%  uns  15.4%  ratio   3.5  HV 0.990  worst r1/r2   9.2 /  10.0  beats beats on 3/3 seeds
+  tch-ft t10000 greedy                   sup  19.4%  uns   3.1%  ratio   6.3  HV 0.962  worst r1/r2  19.4 /  18.6  - beats on 0/3 seeds
+  tch-ft t10000 sel                      sup  28.0%  uns   3.8%  ratio   7.3  HV 0.969  worst r1/r2  16.0 /  15.9  - beats on 0/3 seeds
+  tchI-ft t10000 arch                    sup  62.5%  uns  25.7%  ratio   2.4  HV 0.994  worst r1/r2   9.2 /   9.0  beats beats on 5/5 seeds
+  tchI-ft t10000 greedy                  sup  27.5%  uns   7.1%  ratio   3.9  HV 0.981  worst r1/r2  15.2 /  16.2  - beats on 0/5 seeds
+  tchI-ft t10000 sel                     sup  50.2%  uns  15.1%  ratio   3.3  HV 0.990  worst r1/r2  11.6 /  11.0  beats beats on 3/5 seeds
+  budR-sc t160000 arch                   sup  45.6%  uns  16.9%  ratio   2.7  HV 0.991  worst r1/r2   9.8 /   8.4  beats beats on 5/5 seeds
+  budR-sc t160000 greedy                 sup  22.0%  uns   5.4%  ratio   4.1  HV 0.978  worst r1/r2  16.1 /  12.8  - beats on 0/5 seeds
+  budR-sc t160000 sel                    sup  30.8%  uns   8.0%  ratio   3.8  HV 0.984  worst r1/r2  13.7 /  10.0  beats beats on 4/5 seeds
+  tchI-sc t160000 arch                   sup  53.1%  uns  19.9%  ratio   2.7  HV 0.993  worst r1/r2   8.1 /   8.2  beats beats on 5/5 seeds
+  tchI-sc t160000 greedy                 sup  27.0%  uns   6.5%  ratio   4.1  HV 0.982  worst r1/r2  14.0 /  14.1  - beats on 0/5 seeds
+  tchI-sc t160000 sel                    sup  39.1%  uns  11.0%  ratio   3.5  HV 0.988  worst r1/r2  12.1 /  12.1  beats beats on 2/5 seeds
+========================================================================================================================
+KP200: 40 instances, 334 Pareto values per instance, 91.4% unsupported
+========================================================================================================================
+  exact sweep (generous)                 sup 100.0%  uns   0.0%  ratio   inf  HV 0.988  worst r1/r2   9.8 /   9.7   
+  exact sweep (practical)                sup  99.9%  uns   0.0%  ratio   inf  HV 0.988  worst r1/r2   9.8 /   9.7   
+  PMOCO published KP200, greedy          sup  11.9%  uns   1.3%  ratio   9.4  HV 0.970  worst r1/r2  14.6 /  13.9  - 
+  PMOCO published KP200, sel             sup  17.6%  uns   2.0%  ratio   8.9  HV 0.974  worst r1/r2  13.0 /  12.0  - 
+  PMOCO published KP200, arch            sup  42.6%  uns  10.8%  ratio   3.9  HV 0.993  worst r1/r2   6.6 /   7.0  beats 
+  EMNH_sel (snapped)                     sup  61.4%  uns   5.8%  ratio  10.6  HV 0.990  worst r1/r2   9.2 /   9.2  beats 
+  EMNH_arch (snapped)                    sup  69.6%  uns  24.0%  ratio   2.9  HV 0.998  worst r1/r2   4.3 /   4.2  beats 
+  NHDE-P_sel (snapped)                   sup  77.9%  uns  22.3%  ratio   3.5  HV 0.997  worst r1/r2   3.7 /   4.3  beats 
+  NSGA-II p100g400                       sup   8.9%  uns   5.6%  ratio   1.6  HV 0.916  worst r1/r2  48.5 /  46.9  - (dominating exact: 0)
+  NSGA-II p200g1000                      sup  29.3%  uns  20.6%  ratio   1.4  HV 0.961  worst r1/r2  37.5 /  34.5  - (dominating exact: 0)
+  NSGA-II p200g5000                      sup  53.6%  uns  42.1%  ratio   1.3  HV 0.983  worst r1/r2  26.0 /  25.5  - (dominating exact: 0)
+  budR-ft t2000 arch                     sup  46.8%  uns  20.2%  ratio   2.3  HV 0.994  worst r1/r2  15.7 /   5.9  - beats on 0/3 seeds
+  budR-ft t2000 greedy                   sup  11.3%  uns   2.0%  ratio   5.8  HV 0.975  worst r1/r2  25.7 /  11.3  - beats on 0/3 seeds
+  budR-ft t2000 sel                      sup  25.3%  uns   5.4%  ratio   4.7  HV 0.988  worst r1/r2  16.9 /   7.9  - beats on 0/3 seeds
+  tch-ft t2000 arch                      sup  46.0%  uns  12.4%  ratio   3.7  HV 0.994  worst r1/r2   6.9 /   6.9  beats beats on 3/3 seeds
+  tch-ft t2000 greedy                    sup  10.7%  uns   1.1%  ratio   9.8  HV 0.969  worst r1/r2  15.6 /  15.3  - beats on 0/3 seeds
+  tch-ft t2000 sel                       sup  15.6%  uns   1.9%  ratio   8.0  HV 0.974  worst r1/r2  13.5 /  12.7  - beats on 0/3 seeds
+  tchI-ft t2000 arch                     sup  52.5%  uns  30.5%  ratio   1.7  HV 0.991  worst r1/r2  17.8 /  16.4  - beats on 0/3 seeds
+  tchI-ft t2000 greedy                   sup   7.5%  uns   1.7%  ratio   4.3  HV 0.963  worst r1/r2  32.8 /  25.4  - beats on 0/3 seeds
+  tchI-ft t2000 sel                      sup  29.1%  uns   7.8%  ratio   3.7  HV 0.986  worst r1/r2  18.5 /  18.6  - beats on 0/3 seeds
+  budR-ft t5000 arch                     sup  42.3%  uns  15.4%  ratio   2.7  HV 0.992  worst r1/r2  18.1 /   7.0  - beats on 0/3 seeds
+  budR-ft t5000 greedy                   sup  14.3%  uns   2.4%  ratio   6.0  HV 0.977  worst r1/r2  27.2 /  10.8  - beats on 0/3 seeds
+  budR-ft t5000 sel                      sup  24.5%  uns   5.2%  ratio   4.7  HV 0.987  worst r1/r2  18.7 /   8.4  - beats on 0/3 seeds
+  tch-ft t5000 arch                      sup  46.1%  uns  12.1%  ratio   3.8  HV 0.994  worst r1/r2   6.7 /   7.5  beats beats on 3/3 seeds
+  tch-ft t5000 greedy                    sup  10.7%  uns   1.1%  ratio   9.6  HV 0.969  worst r1/r2  15.6 /  16.1  - beats on 0/3 seeds
+  tch-ft t5000 sel                       sup  15.7%  uns   1.9%  ratio   8.4  HV 0.973  worst r1/r2  13.4 /  13.4  - beats on 0/3 seeds
+  tchI-ft t5000 arch                     sup  55.8%  uns  23.1%  ratio   2.4  HV 0.994  worst r1/r2  12.8 /   8.7  - beats on 0/3 seeds
+  tchI-ft t5000 greedy                   sup  13.9%  uns   2.3%  ratio   6.0  HV 0.976  worst r1/r2  24.5 /  17.7  - beats on 0/3 seeds
+  tchI-ft t5000 sel                      sup  31.0%  uns   7.4%  ratio   4.2  HV 0.989  worst r1/r2  14.4 /  12.4  - beats on 0/3 seeds
+  budR-sc t160000 arch                   sup   0.3%  uns   0.1%  ratio   4.1  HV 0.865  worst r1/r2  39.8 /  34.9  - beats on 0/5 seeds
+  budR-sc t160000 greedy                 sup   0.0%  uns   0.0%  ratio   inf  HV 0.793  worst r1/r2  49.3 /  44.0  - beats on 0/5 seeds
+  budR-sc t160000 sel                    sup   0.2%  uns   0.0%  ratio   5.3  HV 0.843  worst r1/r2  44.9 /  38.0  - beats on 0/5 seeds
+  tchI-sc t160000 arch                   sup   0.0%  uns   0.0%  ratio   2.6  HV 0.828  worst r1/r2  47.3 /  40.7  - beats on 0/5 seeds
+  tchI-sc t160000 greedy                 sup   0.0%  uns   0.0%  ratio   inf  HV 0.749  worst r1/r2  56.9 /  51.4  - beats on 0/5 seeds
+  tchI-sc t160000 sel                    sup   0.0%  uns   0.0%  ratio   inf  HV 0.814  worst r1/r2  49.9 /  44.7  - beats on 0/5 seeds
+========================================================================================================================
+PREDICTIONS (design8A.md, section 6)
+========================================================================================================================
+R1a  HELD      snapping raises KP50 supported recall by >= 15 points for NHDE-P sel and EMNH sel
+R1b  HELD      NHDE-P sel (snapped) beats the exact sweep in both directions on KP50 and on TSP13
+R1c  HELD      EMNH sel: snapping lowers its KP50 worst regret by >= 1 point in both directions
+R1d  HELD      snapped supported/unsupported recall ratio >= 3 for EMNH sel and NHDE-P sel on KP50
+R1e  HELD      ours on PMOCO's law (tchI, budR front range; sel): snapping lowers worst regret by >= 1 point in at least one direction, each
+S1   HELD      PMOCO's published model (greedy, its own protocol) loses to the exact sweep in >= 1 direction at n = 100 and 200
+S2   HELD      supported/unsupported recall ratio >= 3 for PMOCO greedy, EMNH sel and NHDE-P sel at n = 100 and 200
+S3   HELD      NHDE-P sel beats the exact sweep in both directions at n = 100 and 200
+S4   NOT HELD  EMNH sel does NOT beat the exact sweep in both directions at n = 200
+S5   HELD      NSGA-II (pop 200 x 5000 generations) loses to the exact sweep in >= 1 direction at n = 200
+F1   NOT HELD  PMOCO tchI fine-tune (sel) beats the exact sweep in both directions on >= 4 of 5 seeds at n = 100
+F2   NOT HELD  PMOCO tchI fine-tune (sel) beats the exact sweep in both directions on >= 2 of 3 seeds at n = 200
+F3   NOT HELD  PMOCO budR fine-tune (sel) beats the exact sweep both ways on >= 4/5 seeds at n = 100 and >= 2/3 at n = 200
+F4   HELD      control (PMOCO's own loss, same fine-tune; greedy) beats the exact sweep both ways on <= 1 seed at each size
+F5   NOT HELD  tchI fine-tune (greedy) reaches >= 2x the unsupported recall of PMOCO's published model (greedy) at n = 100 and 200
+F6   NOT HELD  tchI fine-tune archive is within 1 point of NHDE-P sel, or better, in both directions at n = 100 and 200
+Z1   HELD      KP50-trained PMOCO tchI (from scratch) zero-shot at n = 100 (greedy) beats PMOCO's published KP100 model (greedy) both ways on >= 3 seeds

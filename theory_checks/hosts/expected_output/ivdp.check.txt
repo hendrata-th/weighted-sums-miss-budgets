@@ -1,0 +1,5 @@
+m=3 per=10 g=0.25: exact pareto 231 st 2.99 dm 4.71 | interval pareto 231 st 2.99 dm 4.71
+m=3 per=10 g=1.0: exact pareto 284 st 5.52 dm 10.66 | interval pareto 284 st 5.52 dm 10.66
+m=3 per=15 g=0.5: exact pareto 590 st 2.73 dm 7.71 | interval pareto 590 st 2.73 dm 7.71
+m=4 per=8 g=0.5: exact pareto 321 st 3.83 dm 5.19 | interval pareto 321 st 3.83 dm 5.19
+m=2 per=20 g=0.5: exact pareto 439 st 8.33 dm 10.81 | interval pareto 439 st 8.33 dm 10.81

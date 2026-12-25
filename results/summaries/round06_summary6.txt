@@ -1,0 +1,185 @@
+
+=== Item 1: PMOCO on its KP50 benchmark, from scratch at 160k steps, 5 seeds per arm (seeds 0-2 tch/tchI from round 4, 3-4 new; budR/penR from round 5)
+    oracle (lambda-sweep): anchored worst r1 18.5, r2 20.1, hv 0.973
+    group                       view    uns recall      | hv    | anc worst r1      | anc worst r2      | fails r1/r2 | beat r1/r2/both
+    budR-sc-t160000             greedy  13.1[12.0,13.9] | 0.973 | 19.5[18.5,20.5]   | 16.1[15.2,16.6]   |    33/24    | 1/5 5/5 1/5
+    budR-sc-t160000             sel     20.2[18.9,21.6] | 0.982 | 16.5[15.3,17.1]   | 13.3[12.9,13.9]   |    22/15    | 5/5 5/5 5/5
+    budR-sc-t160000             arch    27.9[26.2,30.0] | 0.986 | 14.0[12.4,14.7]   | 12.3[11.5,13.2]   |    19/14    | 5/5 5/5 5/5
+    orig                        greedy  6.3[6.3,6.3]    | 0.949 | 24.3[24.3,24.3]   | 22.7[22.7,22.7]   |    87/18    | 0/1 0/1 0/1
+    orig                        sel     9.7[9.7,9.7]    | 0.965 | 21.1[21.1,21.1]   | 18.5[18.5,18.5]   |    37/1     | 0/1 1/1 0/1
+    orig                        arch    19.9[19.9,19.9] | 0.978 | 16.9[16.9,16.9]   | 14.6[14.6,14.6]   |    37/1     | 1/1 1/1 1/1
+    penR-sc-t160000             greedy  13.2[12.4,14.0] | 0.972 | 19.4[18.5,21.0]   | 16.7[15.4,17.5]   |    36/15    | 2/5 5/5 2/5
+    penR-sc-t160000             sel     20.6[19.9,21.5] | 0.982 | 16.0[15.6,16.5]   | 13.3[12.7,13.8]   |    24/10    | 5/5 5/5 5/5
+    penR-sc-t160000             arch    28.1[26.6,29.3] | 0.986 | 13.8[13.3,14.3]   | 12.5[11.8,13.0]   |    21/9     | 5/5 5/5 5/5
+    tch-sc-t160000              greedy  7.9[7.2,8.4]    | 0.956 | 22.7[21.8,24.1]   | 21.5[19.5,23.8]   |    31/14    | 0/5 1/5 0/5
+    tch-sc-t160000              sel     11.1[10.4,12.6] | 0.969 | 18.4[17.7,19.7]   | 17.6[16.1,19.1]   |    20/4     | 4/5 5/5 4/5
+    tch-sc-t160000              arch    22.0[19.7,24.4] | 0.983 | 14.4[13.4,16.1]   | 13.7[12.3,15.4]   |    19/4     | 5/5 5/5 5/5
+    tchI-sc-t160000             greedy  16.0[15.4,16.5] | 0.978 | 16.9[15.9,18.4]   | 16.9[16.3,17.5]   |    37/26    | 5/5 5/5 5/5
+    tchI-sc-t160000             sel     24.9[24.0,25.7] | 0.987 | 13.3[12.6,14.5]   | 13.9[13.1,14.9]   |    22/12    | 5/5 5/5 5/5
+    tchI-sc-t160000             arch    32.4[31.5,32.9] | 0.990 | 11.8[11.1,13.5]   | 12.3[11.8,12.8]   |    20/11    | 5/5 5/5 5/5
+    prediction P1a: tchI-sc sel beats the sweep both ways on >= 4/5 seeds: 5/5 -> HELD
+    prediction P1b: tchI-sc greedy (PMOCO's protocol) beats the sweep both ways on >= 4/5 seeds: 5/5 -> HELD
+    prediction P1c: tch-sc greedy beats the sweep both ways on <= 1/5 seeds: 0/5 -> HELD
+    prediction P1d: tch-sc sel worst r1 is at least 3 points above tchI-sc sel (seed means): 18.4 vs 13.3 -> HELD
+    indicative: budR-sc sel worst r1 16.5 vs tchI-sc 13.3 (round 5 with 3 tchI seeds: 15.9 vs 13.0)
+
+=== Item 2: PMOCO on bi-objective TSP, n = 13, 40 instances with exact fronts (orig = published TSP20 model, zero-shot; ft = fine-tuned from it; sc = from scratch)
+    oracle (lambda-sweep): anchored worst r1 24.6, r2 22.8, hv 0.959
+    group                       view    uns recall      | hv    | anc worst r1      | anc worst r2      | fails r1/r2 | beat r1/r2/both
+    bud-ft-t10000               greedy  20.4[19.4,22.3] | 0.974 | 18.1[17.6,18.9]   | 15.1[14.8,15.5]   |    12/20    | 5/5 5/5 5/5
+    bud-ft-t10000               sel     28.5[27.3,29.8] | 0.982 | 15.7[14.9,16.1]   | 12.5[12.0,12.9]   |     8/13    | 5/5 5/5 5/5
+    bud-ft-t10000               arch    56.4[53.6,58.4] | 0.994 | 8.4[7.8,9.1]      | 8.6[8.2,8.9]      |     6/9     | 5/5 5/5 5/5
+    bud-ft-t30000               greedy  19.8[19.4,20.3] | 0.973 | 18.5[16.6,19.4]   | 16.4[15.6,17.4]   |    12/20    | 5/5 5/5 5/5
+    bud-ft-t30000               sel     27.2[26.3,28.3] | 0.980 | 16.4[15.7,17.3]   | 13.4[12.7,15.5]   |     9/14    | 5/5 5/5 5/5
+    bud-ft-t30000               arch    54.4[52.8,55.1] | 0.992 | 9.2[8.5,9.5]      | 9.2[8.6,10.6]     |     5/10    | 5/5 5/5 5/5
+    bud-sc-t30000               greedy  13.3[3.9,18.7]  | 0.929 | 23.2[18.8,35.8]   | 27.2[18.4,50.7]   |    32/158   | 4/5 3/5 3/5
+    bud-sc-t30000               sel     23.9[10.2,32.7] | 0.959 | 18.2[14.7,25.1]   | 19.7[12.9,37.5]   |    14/106   | 4/5 4/5 4/5
+    bud-sc-t30000               arch    47.6[21.5,62.0] | 0.974 | 10.9[7.6,20.0]    | 16.7[9.2,36.0]    |    10/100   | 5/5 4/5 4/5
+    bud-sc-t100000              greedy  16.2[10.3,19.1] | 0.954 | 20.4[17.5,25.9]   | 22.1[17.6,35.0]   |    22/103   | 4/5 4/5 4/5
+    bud-sc-t100000              sel     27.5[17.4,32.7] | 0.974 | 16.2[13.9,20.3]   | 15.6[12.4,26.0]   |     8/60    | 5/5 4/5 4/5
+    bud-sc-t100000              arch    55.3[33.2,63.2] | 0.987 | 9.5[7.4,14.7]     | 12.2[8.6,22.8]    |     6/57    | 5/5 4/5 4/5
+    orig                        greedy  20.4[20.4,20.4] | 0.978 | 16.0[16.0,16.0]   | 15.4[15.4,15.4]   |     5/10    | 1/1 1/1 1/1
+    orig                        sel     29.2[29.2,29.2] | 0.986 | 11.7[11.7,11.7]   | 11.8[11.8,11.8]   |     5/5     | 1/1 1/1 1/1
+    orig                        arch    59.0[59.0,59.0] | 0.995 | 8.2[8.2,8.2]      | 7.0[7.0,7.0]      |     5/5     | 1/1 1/1 1/1
+    pen-ft-t10000               greedy  21.9[21.2,23.3] | 0.976 | 17.7[16.9,19.2]   | 14.6[13.3,15.3]   |    15/15    | 5/5 5/5 5/5
+    pen-ft-t10000               sel     30.3[28.6,31.8] | 0.983 | 15.3[14.3,16.2]   | 11.8[11.0,12.2]   |     7/7     | 5/5 5/5 5/5
+    pen-ft-t10000               arch    56.9[55.4,58.3] | 0.994 | 8.8[8.4,9.5]      | 8.1[7.6,9.1]      |     5/7     | 5/5 5/5 5/5
+    pen-ft-t30000               greedy  21.4[20.2,22.9] | 0.976 | 18.2[17.7,19.8]   | 14.9[13.9,15.2]   |    11/15    | 5/5 5/5 5/5
+    pen-ft-t30000               sel     29.9[29.1,31.1] | 0.984 | 15.3[14.5,15.9]   | 11.8[10.9,12.6]   |     7/10    | 5/5 5/5 5/5
+    pen-ft-t30000               arch    56.7[55.2,58.8] | 0.994 | 8.4[8.1,8.8]      | 8.5[7.2,10.2]     |     5/7     | 5/5 5/5 5/5
+    pen-sc-t30000               greedy  16.8[7.0,20.1]  | 0.951 | 20.9[18.3,29.0]   | 21.5[15.9,37.9]   |    41/98    | 4/5 4/5 4/5
+    pen-sc-t30000               sel     29.0[17.6,32.5] | 0.973 | 16.0[13.8,22.1]   | 15.1[11.6,26.8]   |    16/60    | 5/5 4/5 4/5
+    pen-sc-t30000               arch    56.8[33.2,63.7] | 0.986 | 9.7[6.7,17.2]     | 12.0[7.9,24.9]    |    12/55    | 5/5 4/5 4/5
+    pen-sc-t100000              greedy  18.0[6.0,21.8]  | 0.953 | 21.0[16.1,33.9]   | 20.6[15.5,37.9]   |    32/80    | 4/5 4/5 4/5
+    pen-sc-t100000              sel     30.0[13.6,35.7] | 0.974 | 15.9[12.2,25.2]   | 14.5[11.0,26.8]   |    13/42    | 4/5 4/5 4/5
+    pen-sc-t100000              arch    58.6[26.2,68.1] | 0.987 | 9.2[6.8,18.5]     | 10.6[7.1,23.4]    |     8/38    | 5/5 4/5 4/5
+    tch-ft-t10000               greedy  22.0[21.4,22.6] | 0.978 | 16.5[15.9,17.0]   | 15.1[13.5,15.7]   |     8/2     | 5/5 5/5 5/5
+    tch-ft-t10000               sel     30.6[29.8,31.9] | 0.986 | 13.3[12.5,13.6]   | 11.9[11.3,12.4]   |     6/0     | 5/5 5/5 5/5
+    tch-ft-t10000               arch    56.4[54.4,58.2] | 0.994 | 9.1[8.8,9.3]      | 7.9[7.5,8.5]      |     6/0     | 5/5 5/5 5/5
+    tch-ft-t30000               greedy  22.2[21.3,23.1] | 0.979 | 16.4[15.8,17.7]   | 15.6[14.1,16.5]   |     6/4     | 5/5 5/5 5/5
+    tch-ft-t30000               sel     30.9[29.6,31.9] | 0.987 | 12.5[11.2,14.2]   | 11.9[11.0,12.4]   |     5/2     | 5/5 5/5 5/5
+    tch-ft-t30000               arch    56.5[55.2,58.1] | 0.994 | 8.7[7.9,9.6]      | 8.2[7.4,9.3]      |     5/1     | 5/5 5/5 5/5
+    tch-sc-t30000               greedy  17.5[15.9,19.9] | 0.964 | 19.6[18.6,20.6]   | 18.6[17.4,19.7]   |    16/22    | 5/5 5/5 5/5
+    tch-sc-t30000               sel     24.6[20.6,28.1] | 0.974 | 15.7[13.7,18.1]   | 15.8[13.8,17.3]   |     9/11    | 5/5 5/5 5/5
+    tch-sc-t30000               arch    48.2[40.6,55.5] | 0.988 | 10.8[8.9,13.3]    | 10.9[8.6,13.7]    |     8/10    | 5/5 5/5 5/5
+    tch-sc-t100000              greedy  19.9[18.9,20.9] | 0.973 | 17.2[16.1,17.7]   | 16.4[15.7,17.3]   |     7/12    | 5/5 5/5 5/5
+    tch-sc-t100000              sel     28.9[26.7,31.1] | 0.984 | 12.9[11.6,14.9]   | 12.9[12.4,13.3]   |     4/5     | 5/5 5/5 5/5
+    tch-sc-t100000              arch    56.0[52.6,57.9] | 0.993 | 8.3[7.5,10.1]     | 9.1[8.1,9.9]      |     3/4     | 5/5 5/5 5/5
+    tchI-ft-t10000              greedy  24.9[24.0,25.4] | 0.979 | 16.2[15.6,17.2]   | 15.3[14.8,15.9]   |    28/17    | 5/5 5/5 5/5
+    tchI-ft-t10000              sel     36.8[35.7,38.3] | 0.988 | 12.6[11.3,13.7]   | 11.7[10.9,12.7]   |    18/10    | 5/5 5/5 5/5
+    tchI-ft-t10000              arch    59.6[57.9,60.3] | 0.994 | 8.1[7.0,9.6]      | 7.6[6.8,8.3]      |    13/7     | 5/5 5/5 5/5
+    tchI-ft-t30000              greedy  26.1[25.5,26.7] | 0.979 | 16.4[15.3,17.1]   | 15.3[14.8,15.8]   |    27/18    | 5/5 5/5 5/5
+    tchI-ft-t30000              sel     36.7[35.7,37.7] | 0.988 | 12.8[12.2,13.2]   | 12.1[11.7,12.5]   |    18/9     | 5/5 5/5 5/5
+    tchI-ft-t30000              arch    58.9[57.5,60.1] | 0.994 | 8.6[8.2,8.9]      | 8.2[7.3,8.9]      |    15/6     | 5/5 5/5 5/5
+    tchI-sc-t30000              greedy  17.7[7.5,23.7]  | 0.949 | 21.7[16.5,30.0]   | 22.3[16.6,34.8]   |    57/80    | 4/5 3/5 3/5
+    tchI-sc-t30000              sel     31.3[10.9,40.4] | 0.967 | 16.4[12.0,26.7]   | 17.7[11.8,31.9]   |    39/56    | 4/5 4/5 4/5
+    tchI-sc-t30000              arch    53.0[19.1,67.2] | 0.980 | 11.7[7.2,22.5]    | 12.2[5.9,27.2]    |    25/43    | 5/5 4/5 4/5
+    tchI-sc-t100000             greedy  19.0[9.0,25.9]  | 0.955 | 20.7[14.4,28.4]   | 20.8[14.7,30.0]   |    54/55    | 3/5 3/5 3/5
+    tchI-sc-t100000             sel     34.6[20.1,42.1] | 0.978 | 15.1[10.6,20.4]   | 14.4[10.8,20.2]   |    29/29    | 5/5 5/5 5/5
+    tchI-sc-t100000             arch    57.0[36.1,68.0] | 0.988 | 10.3[6.8,16.3]    | 10.3[7.1,16.5]    |    17/19    | 5/5 5/5 5/5
+    ws-ft-t10000                greedy  7.9[6.6,8.8]    | 0.954 | 25.5[24.6,26.5]   | 24.4[22.6,25.4]   |    19/9     | 0/5 1/5 0/5
+    ws-ft-t10000                sel     7.3[6.6,8.0]    | 0.959 | 23.9[22.3,25.2]   | 23.3[22.4,24.0]   |    15/5     | 3/5 1/5 1/5
+    ws-ft-t10000                arch    59.9[59.4,60.3] | 0.995 | 8.3[7.5,9.5]      | 7.5[7.2,8.1]      |    13/4     | 5/5 5/5 5/5
+    ws-ft-t30000                greedy  7.8[6.8,8.6]    | 0.954 | 26.2[25.7,26.8]   | 24.7[23.5,25.3]   |    19/10    | 0/5 0/5 0/5
+    ws-ft-t30000                sel     7.1[6.1,8.1]    | 0.957 | 24.7[24.1,25.3]   | 24.2[22.8,25.4]   |    15/7     | 3/5 0/5 0/5
+    ws-ft-t30000                arch    59.9[58.4,61.7] | 0.995 | 8.7[8.0,9.5]      | 8.0[7.8,8.3]      |    14/5     | 5/5 5/5 5/5
+    ws-sc-t30000                greedy  10.0[8.7,11.1]  | 0.956 | 24.5[23.9,25.5]   | 23.6[22.6,24.4]   |    21/24    | 4/5 1/5 1/5
+    ws-sc-t30000                sel     9.2[8.2,9.9]    | 0.960 | 22.9[20.9,24.1]   | 22.8[21.8,24.8]   |     8/9     | 5/5 3/5 3/5
+    ws-sc-t30000                arch    66.4[65.2,69.3] | 0.995 | 6.9[6.3,7.5]      | 7.0[5.9,7.8]      |     7/8     | 5/5 5/5 5/5
+    ws-sc-t100000               greedy  7.9[7.0,8.4]    | 0.955 | 25.3[23.2,27.4]   | 23.6[22.6,24.2]   |    15/17    | 2/5 1/5 1/5
+    ws-sc-t100000               sel     7.2[6.6,8.6]    | 0.959 | 23.8[23.2,24.8]   | 22.5[21.8,23.7]   |     8/8     | 4/5 4/5 4/5
+    ws-sc-t100000               arch    66.9[64.8,70.0] | 0.996 | 6.7[5.8,7.8]      | 6.2[5.7,6.8]      |     7/6     | 5/5 5/5 5/5
+    practical sweep (extreme points only): anchored worst r1 24.6, r2 22.8
+    prediction T1: the published model and the ws arms (PMOCO's actual TSP loss): sel/greedy unsupported recall <= 15% and beat the sweep both ways on <= 1/5 seeds: orig_greedy uns 20% beat 1/1; orig_sel uns 29% beat 1/1; ws-ft-t30000_sel uns 7% beat 0/5; ws-sc-t100000_sel uns 7% beat 4/5 -> NOT HELD
+    prediction T2: fine-tuned tchI, bud and pen (sel, 30k) each beat the sweep both ways on >= 4/5 seeds: tchI 5/5, bud 5/5, pen 5/5 -> HELD
+    prediction T3: tch (reference 0) sel unsupported recall is at least 10 points below tchI's (ft, 30k): tch 31% vs tchI 37% -> NOT HELD
+    prediction T4: from scratch (100k): tchI and bud sel beat the sweep both ways on >= 4/5 seeds, ws on <= 1/5: tchI 5/5, bud 4/5, ws 4/5 -> NOT HELD
+
+=== Item 3: real networks, f(k) = k. 'exact' = MIP front (proved); 'envelope' = best known front (regrets are lower bounds)
+    host     N    edges ref       pts  uns   PCrange/C(N,2) | sweep st / dm (paper %) | sweep st (range %) | practical st/dm | solver_pen st/dm
+    case30     30    41 exact       46   11%   22.5%        |   1.4 /   1.0           |   6.1              |   2.3/ 18.0     |   6.9/ 33.0
+    case39     39    46 exact       42    7%   10.1%        |   0.3 /   2.4           |   2.7              |   1.1/ 17.1     |   2.8/ 48.8
+    case57     57    78 exact       71   21%   13.1%        |   0.7 /   1.8           |   5.3              |   0.7/ 11.8     |   2.8/ 30.6
+    case118   118   179 envelope    66   50%   18.8%        |   0.8 /  15.1           |   4.3              |   1.1/ 15.1     |   9.4/ 21.4
+    case300   300   409 envelope    79   68%   43.4%        |   5.1 /  17.9           |  11.8              |   5.1/ 17.9     |  81.9/ 17.9
+    karate     34    78 envelope   126   67%   94.1%        |  23.0 /   4.0           |  24.4              |  23.0/  4.7     |  34.4/ 25.0
+    lesmis     77   254 envelope   128   70%   80.2%        |   5.7 /  11.5           |   7.1              |   5.7/ 11.5     |  11.8/ 27.4
+    learned attackers (worst regret over budgets, range units for st; mean over seeds; beat = both st and dm below the sweep's)
+      case30   bigNF-bud-t12000_arch        st 69.0[64.3,70.4]  dm 20.4[19.0,21.0]  beat 0/5
+      case30   bigNF-bud-t12000_sel         st 73.7[68.4,88.8]  dm 47.0[34.0,51.0]  beat 0/5
+      case30   bigNF-pen-t12000_arch        st 79.4[61.2,88.8]  dm 20.4[19.0,22.0]  beat 0/5
+      case30   bigNF-pen-t12000_sel         st 81.6[68.4,88.8]  dm 44.8[39.0,51.0]  beat 0/5
+      case30   sparse-bud-t12000_arch       st 71.6[56.1,106.1] dm 10.8[9.0,13.0]   beat 0/5
+      case30   sparse-bud-t12000_sel        st 72.7[56.1,106.1] dm 40.4[30.0,51.0]  beat 0/5
+      case30   sparse-pen-t12000_arch       st 55.1[37.8,62.2]  dm 16.4[11.0,24.0]  beat 0/5
+      case30   sparse-pen-t12000_sel        st 60.8[37.8,79.6]  dm 41.6[27.0,51.0]  beat 0/5
+      case30   sparse-ws-t12000_arch        st 61.8[56.1,70.4]  dm 9.8[8.0,14.0]    beat 0/5
+      case30   sparse-ws-t12000_sel         st 65.9[56.1,70.4]  dm 24.2[23.0,27.0]  beat 0/5
+      case39   bigNF-bud-t12000_arch        st 198.1[160.0,320.0] dm 19.3[18.3,22.0]  beat 0/5
+      case39   bigNF-bud-t12000_sel         st 209.1[164.0,345.3] dm 55.6[48.8,64.6]  beat 0/5
+      case39   bigNF-pen-t12000_arch        st 342.4[158.7,424.0] dm 22.0[20.7,23.2]  beat 0/5
+      case39   bigNF-pen-t12000_sel         st 362.4[158.7,453.3] dm 59.3[54.9,67.1]  beat 0/5
+      case39   sparse-bud-t12000_arch       st 205.1[114.7,285.3] dm 19.3[17.1,23.2]  beat 0/5
+      case39   sparse-bud-t12000_sel        st 205.9[116.0,288.0] dm 58.0[48.8,69.5]  beat 0/5
+      case39   sparse-pen-t12000_arch       st 142.7[68.0,320.0] dm 19.5[15.9,26.8]  beat 0/5
+      case39   sparse-pen-t12000_sel        st 163.7[84.0,345.3] dm 57.3[43.9,67.1]  beat 0/5
+      case39   sparse-ws-t12000_arch        st 274.9[249.3,281.3] dm 19.3[15.9,22.0]  beat 0/5
+      case39   sparse-ws-t12000_sel         st 277.9[249.3,296.0] dm 30.5[26.8,35.4]  beat 0/5
+      case57   bigNF-bud-t12000_arch        st 209.4[168.4,238.8] dm 32.8[31.2,36.5]  beat 0/5
+      case57   bigNF-bud-t12000_sel         st 230.2[168.4,267.5] dm 65.2[50.0,71.2]  beat 0/5
+      case57   bigNF-pen-t12000_arch        st 242.9[232.5,257.9] dm 38.7[27.1,58.2]  beat 0/5
+      case57   bigNF-pen-t12000_sel         st 265.5[232.5,276.1] dm 58.5[48.8,77.6]  beat 0/5
+      case57   sparse-bud-t12000_arch       st 226.1[135.4,296.7] dm 33.3[28.8,37.1]  beat 0/5
+      case57   sparse-bud-t12000_sel        st 241.6[135.4,323.9] dm 52.8[44.7,62.9]  beat 0/5
+      case57   sparse-pen-t12000_arch       st 257.0[198.1,296.7] dm 27.2[22.9,37.1]  beat 0/5
+      case57   sparse-pen-t12000_sel        st 265.2[212.4,307.7] dm 53.5[47.1,66.5]  beat 0/5
+      case57   sparse-ws-t12000_arch        st 211.4[168.4,241.1] dm 22.4[18.2,27.1]  beat 0/5
+      case57   sparse-ws-t12000_sel         st 232.1[221.1,258.4] dm 28.9[23.5,35.3]  beat 0/5
+      case118  bigNF-bud-t12000_arch        st 226.5[217.1,250.0] dm 38.5[34.8,42.4]  beat 0/5
+      case118  bigNF-bud-t12000_sel         st 231.7[217.1,250.0] dm 66.4[61.3,76.2]  beat 0/5
+      case118  bigNF-pen-t12000_arch        st 245.5[236.0,264.4] dm 46.2[39.1,66.8]  beat 0/5
+      case118  bigNF-pen-t12000_sel         st 249.2[236.0,264.4] dm 62.2[57.0,67.4]  beat 0/5
+      case118  sparse-bud-t12000_arch       st 229.0[210.2,245.4] dm 46.4[41.1,50.3]  beat 0/5
+      case118  sparse-bud-t12000_sel        st 240.7[229.1,264.4] dm 66.4[60.3,70.3]  beat 0/5
+      case118  sparse-pen-t12000_arch       st 229.9[217.8,238.2] dm 43.5[37.5,50.9]  beat 0/5
+      case118  sparse-pen-t12000_sel        st 229.9[217.8,238.2] dm 60.0[52.8,65.0]  beat 0/5
+      case118  sparse-ws-t12000_arch        st 251.2[245.3,260.0] dm 29.2[25.5,35.6]  beat 0/5
+      case118  sparse-ws-t12000_sel         st 261.9[245.3,278.9] dm 36.7[29.3,41.5]  beat 0/5
+      case300  bigNF-bud-t12000_arch        st 71.9[66.8,77.6]  dm 40.8[38.6,46.1]  beat 0/5
+      case300  bigNF-bud-t12000_sel         st 75.1[66.8,82.3]  dm 56.0[51.2,69.4]  beat 0/5
+      case300  bigNF-pen-t12000_arch        st 74.8[65.2,80.1]  dm 45.1[38.8,52.6]  beat 0/5
+      case300  bigNF-pen-t12000_sel         st 77.5[65.2,82.9]  dm 64.1[59.6,70.9]  beat 0/5
+      case300  sparse-bud-t12000_arch       st 46.3[44.1,50.7]  dm 40.2[35.2,45.4]  beat 0/5
+      case300  sparse-bud-t12000_sel        st 49.8[46.3,53.7]  dm 63.8[57.5,69.3]  beat 0/5
+      case300  sparse-pen-t12000_arch       st 45.3[38.8,55.1]  dm 44.0[41.2,46.4]  beat 0/5
+      case300  sparse-pen-t12000_sel        st 47.8[38.8,55.1]  dm 64.5[59.7,72.4]  beat 0/5
+      case300  sparse-ws-t12000_arch        st 51.1[45.6,57.5]  dm 29.6[23.9,39.8]  beat 0/5
+      case300  sparse-ws-t12000_sel         st 55.4[47.4,61.8]  dm 37.3[33.4,45.6]  beat 0/5
+      karate   bigNF-bud-t12000_arch        st 15.0[13.3,17.0]  dm 16.8[14.0,18.4]  beat 0/5
+      karate   bigNF-bud-t12000_sel         st 16.9[14.2,19.7]  dm 32.2[30.3,35.8]  beat 0/5
+      karate   bigNF-pen-t12000_arch        st 15.6[13.3,17.0]  dm 16.9[14.4,18.6]  beat 0/5
+      karate   bigNF-pen-t12000_sel         st 16.9[14.2,18.6]  dm 33.8[30.7,36.0]  beat 0/5
+      karate   sparse-bud-t12000_arch       st 15.6[13.3,22.9]  dm 14.1[11.4,15.5]  beat 0/5
+      karate   sparse-bud-t12000_sel        st 16.8[13.3,22.9]  dm 33.0[28.2,36.0]  beat 0/5
+      karate   sparse-pen-t12000_arch       st 13.6[13.3,15.2]  dm 15.1[12.5,18.2]  beat 0/5
+      karate   sparse-pen-t12000_sel        st 14.0[13.3,15.2]  dm 31.8[30.7,33.0]  beat 0/5
+      karate   sparse-ws-t12000_arch        st 13.3[13.3,13.6]  dm 13.9[11.0,15.3]  beat 0/5
+      karate   sparse-ws-t12000_sel         st 18.0[15.2,22.0]  dm 26.7[22.5,35.0]  beat 0/5
+      lesmis   bigNF-bud-t12000_arch        st 11.8[9.9,15.5]   dm 16.2[12.6,20.7]  beat 0/5
+      lesmis   bigNF-bud-t12000_sel         st 14.5[12.4,17.0]  dm 30.8[26.0,35.1]  beat 0/5
+      lesmis   bigNF-pen-t12000_arch        st 16.2[13.4,17.8]  dm 20.0[15.2,30.0]  beat 0/5
+      lesmis   bigNF-pen-t12000_sel         st 18.4[17.5,20.6]  dm 43.4[37.4,47.2]  beat 0/5
+      lesmis   sparse-bud-t12000_arch       st 16.4[11.8,25.1]  dm 17.1[12.5,21.9]  beat 0/5
+      lesmis   sparse-bud-t12000_sel        st 19.2[17.8,25.1]  dm 38.5[31.5,47.0]  beat 0/5
+      lesmis   sparse-pen-t12000_arch       st 11.4[9.7,15.0]   dm 20.8[18.6,22.7]  beat 0/5
+      lesmis   sparse-pen-t12000_sel        st 13.6[11.0,17.8]  dm 35.7[35.2,36.5]  beat 0/5
+      lesmis   sparse-ws-t12000_arch        st 32.9[25.1,37.4]  dm 15.3[11.0,23.8]  beat 0/5
+      lesmis   sparse-ws-t12000_sel         st 32.9[25.1,37.4]  dm 26.8[16.9,31.8]  beat 0/5
+    prediction G1: on every power grid the generous sweep's worst stealth regret is <= 5% of pairs (paper units) and the unsupported share <= 30%: case30 1.4% / 11%, case39 0.3% / 7%, case57 0.7% / 21%, case118 0.8% / 50%, case300 5.1% / 68% -> NOT HELD
+    prediction G2: on at least one social graph the sweep's worst stealth regret is >= 10% (paper units): karate 23.0%, lesmis 5.7% -> HELD
+    prediction G3: the sparse-trained bud attacker (arch) is within 1 point of the sweep or better, in both directions (range units), on >= 4/5 seeds on every host: case30 sparse 0/5; case30 bigNF 0/5; case39 sparse 0/5; case39 bigNF 0/5; case57 sparse 0/5; case57 bigNF 0/5; case118 sparse 0/5; case118 bigNF 0/5; case300 sparse 0/5; case300 bigNF 0/5; karate sparse 0/5; karate bigNF 0/5; lesmis sparse 0/5; lesmis bigNF 0/5 -> NOT HELD
+
+=== Diagnostics
+    TSP training: 50 logs, minutes per run 89.6[14.5,217.2]
+    sparse graph arm: 20 logs, minutes per run 9.0[3.1,26.3]
+    PMOCO knapsack: 4 logs, minutes per run 302.0[296.6,308.4]

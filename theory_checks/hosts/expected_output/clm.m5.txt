@@ -1,0 +1,7 @@
+checks passed (m-type DP = 2-type DP; equal weights = K_N)
+m=5 n=40 gamma=0.25 hmax/hmin=1.73 pareto 403 uns 79.9% ext 63 generous st 2.3 dm 2.8 practical st 2.3 dm 6.9 HV 0.60% (123s)
+   worst st at budget 0.469 Smax: opt [(8, 8, 3, 0, 0), (0, 0, 5, 1, 0), (0, 0, 0, 2, 0), (0, 0, 0, 0, 1)] sweep [(8, 8, 4, 0, 0), (0, 0, 4, 2, 0), (0, 0, 0, 0, 1), (0, 0, 0, 0, 1)]
+m=5 n=40 gamma=0.50 hmax/hmin=3.00 pareto 530 uns 88.5% ext 52 generous st 3.8 dm 4.4 practical st 3.8 dm 11.4 HV 0.67% (122s)
+   worst st at budget 0.183 Smax: opt [(8, 8, 8, 1, 0), (0, 0, 0, 5, 0), (0, 0, 0, 0, 1), (0, 0, 0, 0, 1)] sweep [(8, 8, 8, 2, 0), (0, 0, 0, 6, 0), (0, 0, 0, 0, 1), (0, 0, 0, 0, 1)]
+m=5 n=40 gamma=1.00 hmax/hmin=9.00 pareto 533 uns 91.6% ext 39 generous st 4.5 dm 9.2 practical st 4.5 dm 19.7 HV 0.21% (121s)
+   worst st at budget 0.007 Smax: opt [(8, 8, 8, 8, 4), (0, 0, 0, 0, 2), (0, 0, 0, 0, 1), (0, 0, 0, 0, 1)] sweep [(8, 8, 8, 8, 5), (0, 0, 0, 0, 1), (0, 0, 0, 0, 1), (0, 0, 0, 0, 1)]

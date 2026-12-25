@@ -1,0 +1,181 @@
+== Part 1: three objectives. 40 instances, 1105 preferences (105 grid + 1000 random), 45 learned checkpoints ==
+
+Exact solvers (random preferences unless 'grid'); 'window' = estimated window share (Monte Carlo), 'in window' = random preferences inside it
+scalarisation                 window in window interior  int|in grid hits all hits     HV0   HVnad viol beaten
+far (tch: 0, raw)             0.0231      15.0   0.0032   0.210       0.6      3.8  0.9987  0.9367    0      0
+idealR (tchU: U, raw)         0.9419     929.7   0.2716   0.292      23.2    145.1  0.9999  0.9976    0      0
+farS (tchS: 0, scaled)        0.0232      13.5   0.0031   0.229       0.3      3.4  0.9987  0.9381    0      0
+ideal (tchI: U, scaled)       0.9424     930.1   0.2713   0.292      22.9    144.0  0.9999  0.9977    0      2
+union of interior Pareto points found by anything: 334.6 per instance
+exact solvers' recall of that union (Pareto-optimal interior answers, all preferences): far 0.011, idealR 0.471, farS 0.010, ideal 0.469
+
+Learned, per checkpoint (mean over instances): interior answers (random prefs), grid, distinct interior hits, recall, HV0, HVnad
+  tchI-t10000_s0         greedy   0.2866  0.245   25.8  0.085  0.9850  0.9527
+  tchI-t10000_s0         sel      0.3017  0.254   46.1  0.149  0.9890  0.9725
+  tchI-t10000_s0         arch        nan    nan   78.9  0.248  0.9903  0.9806
+  tchI-t20000_s0         greedy   0.2907  0.252   32.2  0.104  0.9907  0.9636
+  tchI-t20000_s0         sel      0.3126  0.269   53.2  0.168  0.9942  0.9786
+  tchI-t20000_s0         arch        nan    nan   91.7  0.283  0.9951  0.9852
+  tchI-t30000_s0         greedy   0.2595  0.217   38.7  0.124  0.9937  0.9688
+  tchI-t30000_s0         sel      0.2816  0.240   65.7  0.209  0.9961  0.9833
+  tchI-t30000_s0         arch        nan    nan  117.7  0.359  0.9973  0.9901
+  tchI-t10000_s1         greedy   0.2459  0.217   29.9  0.097  0.9894  0.9612
+  tchI-t10000_s1         sel      0.2710  0.231   55.1  0.174  0.9938  0.9798
+  tchI-t10000_s1         arch        nan    nan   97.9  0.301  0.9948  0.9871
+  tchI-t20000_s1         greedy   0.2940  0.249   35.5  0.116  0.9918  0.9660
+  tchI-t20000_s1         sel      0.3062  0.265   60.1  0.193  0.9951  0.9820
+  tchI-t20000_s1         arch        nan    nan  102.4  0.318  0.9957  0.9878
+  tchI-t30000_s1         greedy   0.2853  0.247   35.2  0.114  0.9905  0.9663
+  tchI-t30000_s1         sel      0.3005  0.256   57.9  0.184  0.9941  0.9809
+  tchI-t30000_s1         arch        nan    nan   97.8  0.300  0.9947  0.9868
+  tchI-t10000_s2         greedy   0.2984  0.254   30.3  0.100  0.9869  0.9603
+  tchI-t10000_s2         sel      0.3043  0.257   54.7  0.175  0.9924  0.9790
+  tchI-t10000_s2         arch        nan    nan   95.7  0.299  0.9931  0.9856
+  tchI-t20000_s2         greedy   0.2865  0.246   34.2  0.110  0.9910  0.9652
+  tchI-t20000_s2         sel      0.3038  0.259   58.5  0.187  0.9941  0.9803
+  tchI-t20000_s2         arch        nan    nan   99.8  0.313  0.9949  0.9867
+  tchI-t30000_s2         greedy   0.2896  0.249   38.0  0.123  0.9889  0.9658
+  tchI-t30000_s2         sel      0.3057  0.255   64.1  0.206  0.9943  0.9823
+  tchI-t30000_s2         arch        nan    nan  111.8  0.345  0.9950  0.9886
+  tchP-t10000_s0         greedy   0.0468  0.054   10.2  0.035  0.9930  0.9076
+  tchP-t10000_s0         sel      0.0410  0.049   17.2  0.060  0.9966  0.9370
+  tchP-t10000_s0         arch        nan    nan   77.4  0.259  0.9987  0.9805
+  tchP-t20000_s0         greedy   0.0214  0.021    7.7  0.026  0.9935  0.8888
+  tchP-t20000_s0         sel      0.0221  0.025   11.6  0.039  0.9964  0.9198
+  tchP-t20000_s0         arch        nan    nan   58.7  0.188  0.9988  0.9719
+  tchP-t30000_s0         greedy   0.0261  0.027    7.8  0.027  0.9938  0.8986
+  tchP-t30000_s0         sel      0.0256  0.025   11.2  0.036  0.9968  0.9252
+  tchP-t30000_s0         arch        nan    nan   52.6  0.171  0.9988  0.9726
+  tchP-t10000_s1         greedy   0.0314  0.030    9.5  0.033  0.9937  0.9069
+  tchP-t10000_s1         sel      0.0272  0.030   12.9  0.044  0.9965  0.9294
+  tchP-t10000_s1         arch        nan    nan   64.8  0.220  0.9989  0.9776
+  tchP-t20000_s1         greedy   0.0331  0.030    9.5  0.033  0.9942  0.9097
+  tchP-t20000_s1         sel      0.0315  0.033   14.8  0.052  0.9968  0.9341
+  tchP-t20000_s1         arch        nan    nan   64.1  0.216  0.9986  0.9780
+  tchP-t30000_s1         greedy   0.0400  0.037    8.8  0.028  0.9948  0.9123
+  tchP-t30000_s1         sel      0.0389  0.039   13.1  0.042  0.9970  0.9336
+  tchP-t30000_s1         arch        nan    nan   55.4  0.175  0.9989  0.9768
+  tchP-t10000_s2         greedy   0.0262  0.025    9.7  0.034  0.9936  0.9061
+  tchP-t10000_s2         sel      0.0293  0.035   14.8  0.051  0.9966  0.9314
+  tchP-t10000_s2         arch        nan    nan   69.9  0.236  0.9988  0.9774
+  tchP-t20000_s2         greedy   0.0396  0.039   11.0  0.037  0.9940  0.9165
+  tchP-t20000_s2         sel      0.0348  0.041   15.6  0.052  0.9967  0.9369
+  tchP-t20000_s2         arch        nan    nan   64.5  0.207  0.9987  0.9772
+  tchP-t30000_s2         greedy   0.0322  0.032    9.2  0.031  0.9945  0.9105
+  tchP-t30000_s2         sel      0.0318  0.029   12.9  0.041  0.9969  0.9282
+  tchP-t30000_s2         arch        nan    nan   61.7  0.201  0.9989  0.9776
+  tch-t10000_s0          greedy   0.0681  0.066   11.1  0.040  0.9927  0.9102
+  tch-t10000_s0          sel      0.0532  0.054   18.7  0.066  0.9961  0.9394
+  tch-t10000_s0          arch        nan    nan   70.7  0.242  0.9981  0.9787
+  tch-t20000_s0          greedy   0.0385  0.038    7.4  0.026  0.9917  0.8808
+  tch-t20000_s0          sel      0.0399  0.039   12.8  0.042  0.9950  0.9168
+  tch-t20000_s0          arch        nan    nan   49.8  0.167  0.9977  0.9683
+  tch-t30000_s0          greedy   0.0490  0.048   10.1  0.035  0.9930  0.9084
+  tch-t30000_s0          sel      0.0447  0.045   14.9  0.050  0.9960  0.9327
+  tch-t30000_s0          arch        nan    nan   57.5  0.190  0.9982  0.9759
+  tch-t10000_s1          greedy   0.0420  0.035    9.8  0.034  0.9931  0.9079
+  tch-t10000_s1          sel      0.0388  0.043   16.8  0.057  0.9963  0.9367
+  tch-t10000_s1          arch        nan    nan   66.8  0.221  0.9984  0.9780
+  tch-t20000_s1          greedy   0.0174  0.018    6.4  0.021  0.9924  0.8691
+  tch-t20000_s1          sel      0.0171  0.016   10.4  0.035  0.9957  0.9087
+  tch-t20000_s1          arch        nan    nan   50.6  0.174  0.9985  0.9676
+  tch-t30000_s1          greedy   0.0365  0.036    8.5  0.030  0.9927  0.8985
+  tch-t30000_s1          sel      0.0314  0.032   11.8  0.040  0.9957  0.9271
+  tch-t30000_s1          arch        nan    nan   44.0  0.145  0.9977  0.9684
+  tch-t10000_s2          greedy   0.0312  0.030    8.7  0.028  0.9932  0.8943
+  tch-t10000_s2          sel      0.0255  0.023   13.6  0.044  0.9965  0.9258
+  tch-t10000_s2          arch        nan    nan   61.5  0.201  0.9985  0.9731
+  tch-t20000_s2          greedy   0.0268  0.030    8.4  0.028  0.9931  0.8957
+  tch-t20000_s2          sel      0.0240  0.028   12.5  0.041  0.9964  0.9246
+  tch-t20000_s2          arch        nan    nan   56.9  0.186  0.9987  0.9727
+  tch-t30000_s2          greedy   0.0237  0.027    8.7  0.029  0.9932  0.8978
+  tch-t30000_s2          sel      0.0248  0.028   12.6  0.042  0.9962  0.9242
+  tch-t30000_s2          arch        nan    nan   49.6  0.164  0.9983  0.9691
+  tchS-t10000_s0         greedy   0.0929  0.088   11.0  0.040  0.9927  0.9090
+  tchS-t10000_s0         sel      0.0790  0.100   18.7  0.064  0.9960  0.9393
+  tchS-t10000_s0         arch        nan    nan   73.6  0.248  0.9985  0.9805
+  tchS-t20000_s0         greedy   0.0585  0.062    9.7  0.033  0.9917  0.8994
+  tchS-t20000_s0         sel      0.0628  0.086   17.1  0.060  0.9953  0.9347
+  tchS-t20000_s0         arch        nan    nan   59.4  0.199  0.9978  0.9746
+  tchS-t30000_s0         greedy   0.0558  0.053    9.2  0.033  0.9925  0.9021
+  tchS-t30000_s0         sel      0.0481  0.065   16.4  0.056  0.9963  0.9387
+  tchS-t30000_s0         arch        nan    nan   63.6  0.212  0.9982  0.9773
+  tchS-t10000_s1         greedy   0.0665  0.066    7.5  0.026  0.9914  0.8795
+  tchS-t10000_s1         sel      0.0579  0.071   15.7  0.055  0.9956  0.9212
+  tchS-t10000_s1         arch        nan    nan   63.2  0.215  0.9980  0.9726
+  tchS-t20000_s1         greedy   0.0508  0.054    8.0  0.028  0.9923  0.8918
+  tchS-t20000_s1         sel      0.0405  0.061   13.5  0.049  0.9954  0.9180
+  tchS-t20000_s1         arch        nan    nan   53.6  0.184  0.9979  0.9699
+  tchS-t30000_s1         greedy   0.0485  0.053    8.6  0.029  0.9923  0.8941
+  tchS-t30000_s1         sel      0.0354  0.060   14.4  0.046  0.9963  0.9294
+  tchS-t30000_s1         arch        nan    nan   56.0  0.181  0.9983  0.9727
+  tchS-t10000_s2         greedy   0.0635  0.057    8.7  0.029  0.9909  0.8927
+  tchS-t10000_s2         sel      0.0530  0.068   17.0  0.057  0.9958  0.9339
+  tchS-t10000_s2         arch        nan    nan   71.2  0.239  0.9981  0.9772
+  tchS-t20000_s2         greedy   0.0442  0.041    8.1  0.027  0.9924  0.8928
+  tchS-t20000_s2         sel      0.0339  0.051   14.1  0.047  0.9962  0.9214
+  tchS-t20000_s2         arch        nan    nan   57.5  0.191  0.9985  0.9725
+  tchS-t30000_s2         greedy   0.0619  0.065   10.8  0.037  0.9932  0.9153
+  tchS-t30000_s2         sel      0.0517  0.071   16.7  0.054  0.9964  0.9397
+  tchS-t30000_s2         arch        nan    nan   60.2  0.199  0.9982  0.9768
+  tchU-t10000_s0         greedy   0.2954  0.259   27.0  0.089  0.9873  0.9554
+  tchU-t10000_s0         sel      0.3137  0.270   52.7  0.170  0.9920  0.9760
+  tchU-t10000_s0         arch        nan    nan   90.9  0.280  0.9930  0.9830
+  tchU-t20000_s0         greedy   0.2956  0.255   32.9  0.107  0.9892  0.9630
+  tchU-t20000_s0         sel      0.3162  0.270   58.4  0.187  0.9940  0.9811
+  tchU-t20000_s0         arch        nan    nan   97.1  0.304  0.9950  0.9872
+  tchU-t30000_s0         greedy   0.2783  0.241   36.9  0.121  0.9904  0.9655
+  tchU-t30000_s0         sel      0.3015  0.262   62.7  0.200  0.9946  0.9822
+  tchU-t30000_s0         arch        nan    nan  111.0  0.337  0.9954  0.9884
+  tchU-t10000_s1         greedy   0.3185  0.269   30.9  0.102  0.9886  0.9599
+  tchU-t10000_s1         sel      0.3253  0.276   52.9  0.170  0.9928  0.9784
+  tchU-t10000_s1         arch        nan    nan   95.0  0.298  0.9934  0.9855
+  tchU-t20000_s1         greedy   0.2661  0.231   36.5  0.117  0.9913  0.9662
+  tchU-t20000_s1         sel      0.2824  0.235   63.5  0.199  0.9947  0.9822
+  tchU-t20000_s1         arch        nan    nan  109.6  0.333  0.9954  0.9886
+  tchU-t30000_s1         greedy   0.3235  0.283   37.6  0.124  0.9888  0.9643
+  tchU-t30000_s1         sel      0.3321  0.278   61.8  0.197  0.9933  0.9799
+  tchU-t30000_s1         arch        nan    nan  107.6  0.331  0.9938  0.9863
+  tchU-t10000_s2         greedy   0.2792  0.243   28.2  0.093  0.9854  0.9567
+  tchU-t10000_s2         sel      0.3032  0.256   51.0  0.163  0.9901  0.9753
+  tchU-t10000_s2         arch        nan    nan   88.5  0.270  0.9920  0.9833
+  tchU-t20000_s2         greedy   0.2790  0.235   34.4  0.114  0.9892  0.9634
+  tchU-t20000_s2         sel      0.2905  0.249   58.6  0.187  0.9939  0.9803
+  tchU-t20000_s2         arch        nan    nan  102.0  0.315  0.9945  0.9870
+  tchU-t30000_s2         greedy   0.3011  0.250   37.2  0.120  0.9900  0.9658
+  tchU-t30000_s2         sel      0.3115  0.265   63.5  0.203  0.9940  0.9822
+  tchU-t30000_s2         arch        nan    nan  108.7  0.335  0.9947  0.9879
+
+Learned at 30000 steps, mean over seeds
+  tch   greedy interior answers 0.0364  hits    9.1  recall 0.032  HV0 0.9930  HVnad 0.9015
+  tch   sel    interior answers 0.0336  hits   13.1  recall 0.044  HV0 0.9960  HVnad 0.9280
+  tch   arch   interior answers nan  hits   50.4  recall 0.166  HV0 0.9981  HVnad 0.9711
+  tch   greedy interior answers per seed: 0.0490, 0.0365, 0.0237
+  tchU  greedy interior answers 0.3009  hits   37.2  recall 0.122  HV0 0.9897  HVnad 0.9652
+  tchU  sel    interior answers 0.3150  hits   62.7  recall 0.200  HV0 0.9940  HVnad 0.9815
+  tchU  arch   interior answers nan  hits  109.1  recall 0.335  HV0 0.9947  HVnad 0.9875
+  tchU  greedy interior answers per seed: 0.2783, 0.3235, 0.3011
+  tchS  greedy interior answers 0.0554  hits    9.6  recall 0.033  HV0 0.9927  HVnad 0.9038
+  tchS  sel    interior answers 0.0450  hits   15.9  recall 0.052  HV0 0.9963  HVnad 0.9359
+  tchS  arch   interior answers nan  hits   59.9  recall 0.197  HV0 0.9982  HVnad 0.9756
+  tchS  greedy interior answers per seed: 0.0558, 0.0485, 0.0619
+  tchI  greedy interior answers 0.2781  hits   37.3  recall 0.120  HV0 0.9910  HVnad 0.9670
+  tchI  sel    interior answers 0.2959  hits   62.6  recall 0.200  HV0 0.9949  HVnad 0.9822
+  tchI  arch   interior answers nan  hits  109.1  recall 0.335  HV0 0.9956  HVnad 0.9885
+  tchI  greedy interior answers per seed: 0.2595, 0.2853, 0.2896
+  tchP  greedy interior answers 0.0328  hits    8.6  recall 0.029  HV0 0.9944  HVnad 0.9071
+  tchP  sel    interior answers 0.0321  hits   12.4  recall 0.040  HV0 0.9969  HVnad 0.9290
+  tchP  arch   interior answers nan  hits   56.5  recall 0.182  HV0 0.9989  HVnad 0.9757
+  tchP  greedy interior answers per seed: 0.0261, 0.0400, 0.0322
+
+Exact-part facts (re-checked)
+F1: HELD      exact interior answers outside the estimated window (open simplex): {'far': 0, 'idealR': 0, 'farS': 0, 'ideal': 0}; at zero-component weights: {'far': 0, 'idealR': 0, 'farS': 0, 'ideal': 0}
+F3: HELD      exact answers beaten by a point found by anything (1e-8 relative): {'far': 0, 'idealR': 0, 'farS': 0, 'ideal': 2}; beyond round 10's 2 known tie-break drifts: {'far': 0, 'idealR': 0, 'farS': 0, 'ideal': 0}
+F4: HELD      exact interior share is set by the reference point: far 0.0032, farS 0.0031; ideal 0.2713, idealR 0.2716
+
+Pre-stated predictions, three objectives (greedy view, final step, mean over seeds)
+T0: HELD      greedy HV0: tch 0.9930, tchU 0.9897, tchS 0.9927, tchI 0.9910
+T1: HELD      pair B (scaled, augmented): tchI 0.2781 vs tchS 0.0554 (ratio 5.0)
+T2: HELD      pair A (raw, no augmentation): tchU 0.3009 vs tch 0.0364 (ratio 8.3)
+T3: HELD      same reference, other treatment: tchS/tch factor 1.52, tchU/tchI factor 1.08
+T4: HELD      replication of round 10: tch 0.0364 (round 10: 0.036), tchI 0.2781 (round 10: 0.278)

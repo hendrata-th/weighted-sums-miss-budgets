@@ -1,0 +1,7 @@
+PMOCO's KP50 test instances: 40 exact fronts; U_i = LP bound of objective i; means over instances
+front range in units of U_i: a/U = 0.774, 0.771; b/U = 0.997, 0.996      (paper: about [0.77, 1])
+Lemma 20(2) at t = 0.77, Delta_1 = Delta_2 = 0.23: W(t) = 0.1299, window [0.4350, 0.5650], upper bound (D1 + D2)/(4t) + D1 D2/(4t^2) = 0.1717      (paper: 13%, [0.435, 0.565])
+Lemma 20(3), budgets z2 >= c U2 with c uniform on [0, 1]: share Delta_2/U_2 = 0.226      (paper: 23%)
+Lemma 20(3), budgets uniform on the front's range [l, U_2]: share 0.807, worst instance 0.495; l lies above the front's low end on 3 of 40 instances      (paper: 81%)
+Pareto values per instance: 46.4; interior (without the two endpoints): 44.4      (paper: 46, 44)
+Corollary 22 at W = 0.1299: G = 101 equally spaced weights return at most W (G - 1) + 1 = 14.0 distinct interior points; k = 44 interior points need G >= 1 + (k - 1)/W = 331.9 weights      (paper: about 14, at least about 330)

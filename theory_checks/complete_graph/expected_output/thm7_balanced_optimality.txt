@@ -1,0 +1,1 @@
+optimal partitions checked: 13217 violations: 0

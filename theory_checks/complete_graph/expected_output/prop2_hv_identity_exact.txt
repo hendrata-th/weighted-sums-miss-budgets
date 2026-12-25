@@ -1,0 +1,4 @@
+N=10: HV(F)-HV(S)=0.017901  int r_st=0.017901  int r_dm=0.017901  equal=True  HV loss ratio=0.0289  HV(F)=0.6191  Pareto means st/dm=0.0241/0.0211
+N=20: HV(F)-HV(S)=0.024714  int r_st=0.024714  int r_dm=0.024714  equal=True  HV loss ratio=0.0389  HV(F)=0.6350  Pareto means st/dm=0.0335/0.0328
+N=40: HV(F)-HV(S)=0.025285  int r_st=0.025285  int r_dm=0.025285  equal=True  HV loss ratio=0.0395  HV(F)=0.6405  Pareto means st/dm=0.0308/0.0329
+N=100: HV(F)-HV(S)=0.025105  int r_st=0.025105  int r_dm=0.025105  equal=True  HV loss ratio=0.0390  HV(F)=0.6430  Pareto means st/dm=0.0261/0.0319
